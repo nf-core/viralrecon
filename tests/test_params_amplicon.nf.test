@@ -97,6 +97,12 @@ nextflow_pipeline {
             params: [
                 primer_set_version: '5.3.2'
             ]
+        ],
+        [
+            name: "-profile test --min_mapped_reads 1000",
+            params: [
+                min_mapped_reads: 1000
+            ]
         ]
     ]
 

@@ -18,6 +18,12 @@ nextflow_pipeline {
             params: [
                 genome: "NC_045512.2"
             ]
+        ],
+        [
+            name: "-profile test_metagenomic --min_mapped_reads 1000",
+            params: [
+                min_mapped_reads: 1000
+            ]
         ]
     ]
 

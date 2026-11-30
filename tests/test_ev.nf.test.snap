@@ -289,10 +289,10 @@
                 "multiqc_quast_quast_spades.yaml:md5,d8d4dd92149a983cddaaa3bb10cd8b0c"
             ]
         ],
+        "timestamp": "2026-10-28T16:40:22.465595703",
         "meta": {
             "nf-test": "0.9.3",
             "nextflow": "26.04.0"
-        },
-        "timestamp": "2026-10-28T16:40:22.465595703"
+        }
     }
 }
