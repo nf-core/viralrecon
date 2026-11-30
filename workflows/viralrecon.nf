@@ -522,7 +522,7 @@ workflow VIRALRECON {
         if (!params.skip_variants && !params.skip_freyja) {
             BAM_VARIANT_DEMIX_BOOT_FREYJA(
                 ch_bam,
-                genome.fasta,
+                ch_reference_fasta_fai,
                 params.skip_freyja_boot,
                 params.freyja_repeats,
                 params.freyja_db_name,
@@ -1231,7 +1231,7 @@ workflow VIRALRECON {
         if (!params.skip_freyja) {
             BAM_VARIANT_DEMIX_BOOT_FREYJA(
                 ch_filtered_bam_nanopore,
-                genome.fasta,
+                ch_fasta_fai_nanopore,
                 params.skip_freyja_boot,
                 params.freyja_repeats,
                 params.freyja_db_name,
