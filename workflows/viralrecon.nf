@@ -1241,8 +1241,8 @@ workflow VIRALRECON {
                 ch_consensus,
                 ch_pango_database_for_run
             )
-            ch_pangolin_multiqc = PANGOLIN_RUN.out.report
-            ch_multiqc_files    = ch_multiqc_files.mix(ch_pangolin_multiqc.collect{_meta, pangolin_multiqc -> pangolin_multiqc}.ifEmpty([]))
+            ch_pangolin_report = PANGOLIN_RUN.out.report
+            ch_multiqc_files    = ch_multiqc_files.mix(ch_pangolin_report.collect{_meta, pangolin_multiqc -> pangolin_multiqc}.ifEmpty([]))
         }
 
         //
@@ -1334,7 +1334,7 @@ workflow VIRALRECON {
                 ch_vcf,
                 ch_tbi,
                 ch_snpsift_txt,
-                ch_pangolin_multiqc
+                ch_pangolin_report
             )
         }
 
@@ -1360,7 +1360,7 @@ workflow VIRALRECON {
                 ch_tbi,
                 genome.fasta,
                 ch_annot,
-                ch_pangolin_multiqc
+                ch_pangolin_report
 
             )
         }
