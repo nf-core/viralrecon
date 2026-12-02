@@ -2420,7 +2420,7 @@
                 "multiqc_fastqc.yaml:md5,be95ef7ef18240505f9e77eeeb8e6017",
                 "multiqc_kraken.yaml:md5,8355afff337993f7bd71d9a4671fcac9",
                 "multiqc_nextclade_clade.yaml:md5,8cea6e2cb0edc3025e69e6ed13522238",
-                "multiqc_pangolin.yaml:md5,c209ac9ff88227ac7cee6b0d8e9c5864",
+                "multiqc_pangolin.yaml:md5,3a41d0704677815712bf99486887be3c",
                 "multiqc_quast_quast_minia.yaml:md5,520981b14300ee87748719606bcc8297",
                 "multiqc_quast_quast_spades.yaml:md5,a4d02e59421d165483cee173a85bd046",
                 "multiqc_quast_quast_variants.yaml:md5,3a30d03382509953ce52a4c51ad97887",

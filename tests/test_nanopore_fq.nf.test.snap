@@ -20,15 +20,6 @@
                 "COLLAPSE_PRIMERS": {
                     "python": "3.13.2"
                 },
-                "FREYJA_DEMIX": {
-                    "freyja": "2.0.6"
-                },
-                "FREYJA_UPDATE": {
-                    "freyja": "2.0.6"
-                },
-                "FREYJA_VARIANTS": {
-                    "freyja": "2.0.6"
-                },
                 "GUNZIP_FASTA": {
                     "gunzip": 1.13
                 },
@@ -57,9 +48,6 @@
                 "NANOPLOT": {
                     "NanoPlot": "1.48.0"
                 },
-                "PANGOLIN_RUN": {
-                    "pangolin": 4.4
-                },
                 "PLOT_MOSDEPTH_REGIONS_AMPLICON": {
                     "r-base": "4.2.0"
                 },
@@ -73,16 +61,16 @@
                     "samtools": 1.24
                 },
                 "SAMTOOLS_FLAGSTAT": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_IDXSTATS": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_STATS": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_VIEW": {
                     "samtools": 1.24
@@ -100,9 +88,6 @@
                     "untar": 1.34
                 },
                 "UNTAR_KRAKEN2_DB": {
-                    "untar": 1.34
-                },
-                "UNTAR_PANGODB": {
                     "untar": 1.34
                 },
                 "VCFLIB_VCFUNIQ": {
@@ -341,38 +326,6 @@
                 "artic/bcftools_stats/SAMPLE_07.bcftools_stats.txt",
                 "artic/bcftools_stats/SAMPLE_08.bcftools_stats.txt",
                 "artic/bcftools_stats/SAMPLE_09.bcftools_stats.txt",
-                "artic/freyja",
-                "artic/freyja/SARS-CoV-2",
-                "artic/freyja/SARS-CoV-2/curated_lineages.json",
-                "artic/freyja/SARS-CoV-2/lineages.yml",
-                "artic/freyja/SARS-CoV-2/pathogen_config.yml",
-                "artic/freyja/SARS-CoV-2/usher_barcodes.feather",
-                "artic/freyja/demix",
-                "artic/freyja/demix/SAMPLE_01.tsv",
-                "artic/freyja/demix/SAMPLE_02.tsv",
-                "artic/freyja/demix/SAMPLE_03.tsv",
-                "artic/freyja/demix/SAMPLE_04.tsv",
-                "artic/freyja/demix/SAMPLE_05.tsv",
-                "artic/freyja/demix/SAMPLE_06.tsv",
-                "artic/freyja/demix/SAMPLE_07.tsv",
-                "artic/freyja/demix/SAMPLE_09.tsv",
-                "artic/freyja/variants",
-                "artic/freyja/variants/SAMPLE_01.depth.tsv",
-                "artic/freyja/variants/SAMPLE_01.variants.tsv",
-                "artic/freyja/variants/SAMPLE_02.depth.tsv",
-                "artic/freyja/variants/SAMPLE_02.variants.tsv",
-                "artic/freyja/variants/SAMPLE_03.depth.tsv",
-                "artic/freyja/variants/SAMPLE_03.variants.tsv",
-                "artic/freyja/variants/SAMPLE_04.depth.tsv",
-                "artic/freyja/variants/SAMPLE_04.variants.tsv",
-                "artic/freyja/variants/SAMPLE_05.depth.tsv",
-                "artic/freyja/variants/SAMPLE_05.variants.tsv",
-                "artic/freyja/variants/SAMPLE_06.depth.tsv",
-                "artic/freyja/variants/SAMPLE_06.variants.tsv",
-                "artic/freyja/variants/SAMPLE_07.depth.tsv",
-                "artic/freyja/variants/SAMPLE_07.variants.tsv",
-                "artic/freyja/variants/SAMPLE_09.depth.tsv",
-                "artic/freyja/variants/SAMPLE_09.variants.tsv",
                 "artic/mosdepth",
                 "artic/mosdepth/amplicon",
                 "artic/mosdepth/amplicon/SAMPLE_01.mosdepth.coverage.pdf",
@@ -438,16 +391,6 @@
                 "artic/nextclade/SAMPLE_07.csv",
                 "artic/nextclade/SAMPLE_08.csv",
                 "artic/nextclade/SAMPLE_09.csv",
-                "artic/pangolin",
-                "artic/pangolin/SAMPLE_01.pangolin.csv",
-                "artic/pangolin/SAMPLE_02.pangolin.csv",
-                "artic/pangolin/SAMPLE_03.pangolin.csv",
-                "artic/pangolin/SAMPLE_04.pangolin.csv",
-                "artic/pangolin/SAMPLE_05.pangolin.csv",
-                "artic/pangolin/SAMPLE_06.pangolin.csv",
-                "artic/pangolin/SAMPLE_07.pangolin.csv",
-                "artic/pangolin/SAMPLE_08.pangolin.csv",
-                "artic/pangolin/SAMPLE_09.pangolin.csv",
                 "artic/quast",
                 "artic/quast/aligned_stats",
                 "artic/quast/aligned_stats/NAx_plot.pdf",
@@ -752,7 +695,6 @@
                 "kraken2/SAMPLE_09.unclassified.fastq.gz",
                 "multiqc",
                 "multiqc/multiqc_data",
-                "multiqc/multiqc_data/Freyja_plot.yaml",
                 "multiqc/multiqc_data/bcftools-stats-subtypes.yaml",
                 "multiqc/multiqc_data/bcftools_stats_indel-lengths.yaml",
                 "multiqc/multiqc_data/bcftools_stats_vqc_Count_Indels.yaml",
@@ -778,18 +720,15 @@
                 "multiqc/multiqc_data/multiqc_bcftools_stats.yaml",
                 "multiqc/multiqc_data/multiqc_citations.yaml",
                 "multiqc/multiqc_data/multiqc_data.json",
-                "multiqc/multiqc_data/multiqc_fail_mapped_samples_nanopore.yaml",
-                "multiqc/multiqc_data/multiqc_freyja.yaml",
+                "multiqc/multiqc_data/multiqc_fail_mapped_samples_nanopore_table.yaml",
                 "multiqc/multiqc_data/multiqc_kraken.yaml",
                 "multiqc/multiqc_data/multiqc_nextclade_clade.yaml",
-                "multiqc/multiqc_data/multiqc_pangolin.yaml",
                 "multiqc/multiqc_data/multiqc_quast.yaml",
                 "multiqc/multiqc_data/multiqc_samtools_flagstat.yaml",
                 "multiqc/multiqc_data/multiqc_snpeff.yaml",
                 "multiqc/multiqc_data/multiqc_software_versions.yaml",
                 "multiqc/multiqc_data/multiqc_sources.yaml",
                 "multiqc/multiqc_data/multiqc_summary_variants_metrics_plot_table.yaml",
-                "multiqc/multiqc_data/pangolin_run_table.yaml",
                 "multiqc/multiqc_data/quast_num_contigs.yaml",
                 "multiqc/multiqc_data/quast_table.yaml",
                 "multiqc/multiqc_data/samtools-flagstat-pct-table.yaml",
@@ -974,21 +913,19 @@
                 "mosdepth_perchrom.yaml:md5,ced2580d593ef240d12312d1ab13335d",
                 "multiqc_amplicon_heatmap.yaml:md5,d61d51f694aa88aff6811157fc2ce9dc",
                 "multiqc_bcftools_stats.yaml:md5,4cbfd6ce6a5071ec628f4fc3d643e4cc",
-                "multiqc_citations.yaml:md5,93642a6dfb9c72b0f9eb36eb0fbd5b49",
-                "multiqc_fail_mapped_samples_nanopore.yaml:md5,60ac646e6d248e9fd52c687e2adb9f1d",
+                "multiqc_citations.yaml:md5,6cfb04b69ad3b464cecc98df05b26d2e",
+                "multiqc_fail_mapped_samples_nanopore_table.yaml:md5,9a295684e48e5f13718765e768a90069",
                 "multiqc_kraken.yaml:md5,7396b17b46925e178581dd7c25bc1420",
                 "multiqc_nextclade_clade.yaml:md5,cf5a1379e07f4414d64414738dfd2b16",
-                "multiqc_pangolin.yaml:md5,084250ab4cee8c591212517a64c03af4",
                 "multiqc_quast.yaml:md5,8cadb76521768c3ad7c1d6cc05033b49",
                 "multiqc_summary_variants_metrics_plot_table.yaml:md5,1d43187c88e4ea455778e01c3158a6e5",
-                "pangolin_run_table.yaml:md5,837bf50f8200a0a9df68c3cf98b6069b",
                 "snpeff_variant_effects_class.yaml:md5,8cfbab9e218fafb203bdf718e312141b"
             ]
         ],
-        "timestamp": "2026-11-17T11:44:05.239724805",
+        "timestamp": "2026-12-01T15:47:39.680283763",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.6"
+            "nextflow": "26.10.4"
         }
     }
 }
