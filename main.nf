@@ -20,7 +20,6 @@ params.gff           = getGenomeAttribute('gff')
 params.bowtie2_index = getGenomeAttribute('bowtie2')
 
 params.nextclade_dataset_name      = getGenomeAttribute('nextclade_dataset_name')
-params.nextclade_dataset_tag       = getGenomeAttribute('nextclade_dataset_tag_v3pl')
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -60,6 +59,10 @@ workflow NFCORE_VIRALRECON {
     def valid_platforms = ["illumina","nanopore"]
     if( !(params.platform in valid_platforms) ) {
         error "Invalid value for --platform: '${params.platform}'. Allowed values: ${valid_platforms.join(', ')}"
+    }
+
+    if (!params.skip_nextclade && !params.nextclade_dataset && !params.nextclade_dataset_tag) {
+        error "Nextclade requires either --nextclade_dataset or --nextclade_dataset_tag when Nextclade is enabled. Provide one of these parameters or set --skip_nextclade."
     }
 
     if (params.consensus_caller == 'bcftools' && params.min_allele_freq_consensus < 0.5) {
