@@ -46,6 +46,7 @@ Thank you to everyone else that has contributed by reporting bugs, enhancements 
 - [[PR #613](https://github.com/nf-core/viralrecon/pull/613)] - Addition of variant and consensus frequency and depth thresholds
 - [[PR #611](https://github.com/nf-core/viralrecon/pull/611)] - Improve the HIV drug resistance detection
 - [[PR #649](https://github.com/nf-core/viralrecon/pull/649)] - Update `freyja/variants` module (now takes fasta + fai)
+- [[PR #650](https://github.com/nf-core/viralrecon/pull/650)] - Add `--no-same-owner` to `UNTAR_PANGODB`
 
 ### Parameters
 
