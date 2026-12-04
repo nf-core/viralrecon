@@ -126,7 +126,7 @@ def parse_args(args: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--nextclade_dataset_tag",
         default="",
-        help="Nextclade dataset tag, for example 2025-09-09--12-13-13Z.",
+        help="Nextclade dataset tag, for example 2026-04-14--11-55-23Z.",
     )
     parser.add_argument("--pipeline_version", default="dev", help="nf-core/viralrecon pipeline version.")
     return parser.parse_args(args)
