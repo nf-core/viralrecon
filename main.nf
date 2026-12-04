@@ -78,7 +78,7 @@ workflow NFCORE_VIRALRECON {
         log.warn "The default value of --min_allele_freq_consensus (0.75) works differently with iVar than with BCFtools consensus: iVar will introduce ambiguous nucleotides when no single base reaches this threshold. Consider changing the default value depending on your analysis needs."
     }
 
-    if (params.platform == 'illumina' && params.consensus_caller == 'ivar' && params.variant_caller == 'ivar' && !params.skip_variants) {
+    if (params.platform == 'illumina' && params.consensus_caller == 'ivar' && params.variant_caller == 'ivar' && !params.skip_variants && params.min_allele_freq_consensus != 0.75) {
         log.warn "IVAR_VARIANTS_TO_VCF uses a fixed --consensus_af 0.75 when --consensus_caller is 'ivar'. --min_allele_freq_consensus does not change the threshold used by this conversion step as it needs more testing."
     }
 
