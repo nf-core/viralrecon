@@ -65,6 +65,11 @@ workflow NFCORE_VIRALRECON {
         error "Nextclade requires either --nextclade_dataset or --nextclade_dataset_tag when Nextclade is enabled. Provide one of these parameters or set --skip_nextclade."
     }
 
+    if (params.skip_variants && !params.skip_nextclade) {
+        params.skip_nextclade = true
+        log.warn "Nextclade is only executed in variant calling mode. Since --skip_variants is set, Nextclade will be skipped as well."
+    }
+
     if (params.consensus_caller == 'bcftools' && params.min_allele_freq_consensus < 0.5) {
         error "Parameter --min_allele_freq_consensus cannot be less than 0.5 when --consensus_caller is 'bcftools' (current value: ${params.min_allele_freq_consensus}). BCFtools consensus cannot use this threshold to call ambiguous positions; it can only selects the major allele. The minimum possible value is 0.5."
     }
