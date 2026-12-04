@@ -935,10 +935,10 @@
                 "multiqc_fail_mapped_samples_nanopore_table.yaml:md5,9a295684e48e5f13718765e768a90069",
                 "multiqc_kraken.yaml:md5,7396b17b46925e178581dd7c25bc1420",
                 "multiqc_nextclade_clade.yaml:md5,cf5a1379e07f4414d64414738dfd2b16",
-                "multiqc_pangolin.yaml:md5,3be210cb0f000ee989d12010794307e2",
+                "multiqc_pangolin.yaml:md5,084250ab4cee8c591212517a64c03af4",
                 "multiqc_quast.yaml:md5,8cadb76521768c3ad7c1d6cc05033b49",
                 "multiqc_summary_variants_metrics_plot_table.yaml:md5,1d43187c88e4ea455778e01c3158a6e5",
-                "pangolin_run_table.yaml:md5,c5e53cffc1d3a84db7b181f6d29bed02",
+                "pangolin_run_table.yaml:md5,837bf50f8200a0a9df68c3cf98b6069b",
                 "snpeff_variant_effects_class.yaml:md5,8cfbab9e218fafb203bdf718e312141b"
             ]
         ],
