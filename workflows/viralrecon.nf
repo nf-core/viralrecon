@@ -151,7 +151,7 @@ workflow VIRALRECON {
     if (params.taxidlist)             { ch_taxidlist      = file(params.taxidlist)             } else { ch_taxidlist = []                               }
 
     // If protocol amplicon you must provide primer set information
-    if (params.protocol == 'amplicon' && !params.skip_variants && !params.primer_bed) {
+    if (params.protocol == 'amplicon' && !params.skip_variants && !ch_primer_bed) {
         error("To perform variant calling in amplicon mode please provide a valid primer BED file e.g. '--primer_bed primers.bed'.")
     }
 
