@@ -451,7 +451,7 @@ The following parameters have been added to handle **HIV resistance detection** 
 The following default parameters are used in the `--genome codfreq` and `--genome 'NC_001802.1'` for **Nextclade HIV-1 analysis**. Make sure to update `nextclade_dataset_tag` to the latest one so the pipeline can download it.
 
 ```bash
-nextclade_dataset_tag  = '2025-09-09--12-13-13Z'
+nextclade_dataset_tag  = '2026-04-14--11-55-23Z'
 nextclade_dataset_name = 'neherlab/hiv-1'
 nextclade_dataset      = false
 ```
