@@ -47,6 +47,7 @@ Thank you to everyone else that has contributed by reporting bugs, enhancements 
 - [[PR #611](https://github.com/nf-core/viralrecon/pull/611)] - Improve the HIV drug resistance detection
 - [[PR #649](https://github.com/nf-core/viralrecon/pull/649)] - Update `freyja/variants` module (now takes fasta + fai)
 - [[PR #650](https://github.com/nf-core/viralrecon/pull/650)] - Add `--no-same-owner` to `UNTAR_PANGODB`
+- [[PR #646](https://github.com/nf-core/viralrecon/pull/646)] - Fixed multiple issues (#598, #604, #642, #643).
 
 ### Parameters
 
@@ -91,20 +92,20 @@ Note, since the pipeline is now using Nextflow DSL2, each process will be run wi
 | `cutadapt`          | 5.0         | 5.2              |
 | `fastp`             | 1.0.1       | 1.4.0            |
 | `Freyja`            | 2.0.1       | 2.0.6            |
-| `htslib`            | 1.22        | 1.24             |
+| `htslib`            | 1.22        | 1.25             |
 | `liftoff`           |             | 1.6.3            |
 | `minia`             | 3.2.6       | 3.2.6=h22625ea_6 |
 | `minimap2`          |             | 2.30             |
 | `mosdepth`          | 0.3.11      | 0.3.14           |
 | `multiqc`           | 1.34        | 1.35             |
 | `nanoplot`          | 1.46.1      | 1.48.0           |
-| `nextclade`         | 3.11.0      | 3.21.2           |
+| `nextclade`         | 3.11.0      | 3.29.1           |
 | `pangolin`          | 4.3.1       | 4.4              |
 | `pangolin-data`     | 1.32        | 1.39             |
 | `parallel`          |             | 20210222         |
 | `picard`            | 3.4.0       | 3.5.0            |
 | `pysam`             |             | 0.23.3           |
-| `samtools`          | 1.22.1      | 1.24             |
+| `samtools`          | 1.22.1      | 1.25             |
 | `sierra-local`      |             | 0.4.3            |
 | `snakemake`         | 7.32.4      |                  |
 | `snakemake-minimal` |             | 9.21.1           |
