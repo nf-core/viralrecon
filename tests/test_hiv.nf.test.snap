@@ -75,7 +75,7 @@
                 },
                 "NEXTCLADE_DATASETGET": {
                     "nextclade": "3.29.1",
-                    "nextclade-dataset": "2025-09-09--12-13-13Z"
+                    "nextclade-dataset": "2026-04-14--11-55-23Z"
                 },
                 "PICARD_COLLECTMULTIPLEMETRICS": {
                     "picard": "3.5.0"
@@ -572,13 +572,13 @@
                 "multiqc_nextclade_clade.yaml:md5,9acf3d4a4b35cf58df39ffbcef25f9e8",
                 "multiqc_quast_quast_variants.yaml:md5,1ae4462a9f07a70f5f03fa4dc5d001b8",
                 "snpeff_variant_effects_class.yaml:md5,5d2d300a8baab636cf606144a13150ed",
-                "CHANGELOG.md:md5,e51168eee0bc2a213a7382c198f44893",
+                "CHANGELOG.md:md5,9a56760589cd24d02db7d2a143a4dcc8",
                 "README.md:md5,e029ded293961c99d1a5d58f34a70017",
                 "genome_annotation.gff3:md5,dbc49e5f16a70495bdfec06407fe192b",
-                "pathogen.json:md5,3e42a13b68718496a0b0b82dcb738433",
+                "pathogen.json:md5,684cd7ef492cf28af393cf6ae32713ad",
                 "reference.fasta:md5,0a750989cc2a2139104453cdcd173acc",
                 "sequences.fasta:md5,b7d8f3f19115e6668d4d4b16084c80c8",
-                "tree.json:md5,3fdf0843196b31e4f47802604fb5beab",
+                "tree.json:md5,554090a222edaa9453fae56d80a1b40f",
                 "DRR030302.bowtie2.log:md5,9333859bea34f09b39c6ab30a6acf4b3",
                 "SRR4071760.bowtie2.log:md5,08b0019272ed758e78922d9378911e38",
                 "SRR6937100.bowtie2.log:md5,8bdbb752563033b9e73fd4a62d677440",
@@ -716,7 +716,7 @@
                 },
                 "NEXTCLADE_DATASETGET": {
                     "nextclade": "3.29.1",
-                    "nextclade-dataset": "2025-09-09--12-13-13Z"
+                    "nextclade-dataset": "2026-04-14--11-55-23Z"
                 },
                 "PICARD_COLLECTMULTIPLEMETRICS": {
                     "picard": "3.5.0"
@@ -1199,13 +1199,13 @@
                 "multiqc_nextclade_clade.yaml:md5,9acf3d4a4b35cf58df39ffbcef25f9e8",
                 "multiqc_quast_quast_variants.yaml:md5,0099b6f7d114d93ed03630ea03bfb50c",
                 "snpeff_variant_effects_class.yaml:md5,9f3e2bedc0d1c82ff8940f946bcca3be",
-                "CHANGELOG.md:md5,e51168eee0bc2a213a7382c198f44893",
+                "CHANGELOG.md:md5,9a56760589cd24d02db7d2a143a4dcc8",
                 "README.md:md5,e029ded293961c99d1a5d58f34a70017",
                 "genome_annotation.gff3:md5,dbc49e5f16a70495bdfec06407fe192b",
-                "pathogen.json:md5,3e42a13b68718496a0b0b82dcb738433",
+                "pathogen.json:md5,684cd7ef492cf28af393cf6ae32713ad",
                 "reference.fasta:md5,0a750989cc2a2139104453cdcd173acc",
                 "sequences.fasta:md5,b7d8f3f19115e6668d4d4b16084c80c8",
-                "tree.json:md5,3fdf0843196b31e4f47802604fb5beab",
+                "tree.json:md5,554090a222edaa9453fae56d80a1b40f",
                 "DRR030302.bowtie2.log:md5,d5f0407c09649797bb0732acca84ba0f",
                 "SRR4071760.bowtie2.log:md5,d8407ef3e4af28858ea8081273c9cdca",
                 "SRR6937100.bowtie2.log:md5,7aad58fe913919972b6db310553103fd",
@@ -1336,7 +1336,7 @@
                 },
                 "NEXTCLADE_DATASETGET": {
                     "nextclade": "3.29.1",
-                    "nextclade-dataset": "2025-09-09--12-13-13Z"
+                    "nextclade-dataset": "2026-04-14--11-55-23Z"
                 },
                 "PICARD_COLLECTMULTIPLEMETRICS": {
                     "picard": "3.5.0"
@@ -1829,13 +1829,13 @@
                 "multiqc_nextclade_clade.yaml:md5,9acf3d4a4b35cf58df39ffbcef25f9e8",
                 "multiqc_quast_quast_variants.yaml:md5,0099b6f7d114d93ed03630ea03bfb50c",
                 "snpeff_variant_effects_class.yaml:md5,9f3e2bedc0d1c82ff8940f946bcca3be",
-                "CHANGELOG.md:md5,e51168eee0bc2a213a7382c198f44893",
+                "CHANGELOG.md:md5,9a56760589cd24d02db7d2a143a4dcc8",
                 "README.md:md5,e029ded293961c99d1a5d58f34a70017",
                 "genome_annotation.gff3:md5,dbc49e5f16a70495bdfec06407fe192b",
-                "pathogen.json:md5,3e42a13b68718496a0b0b82dcb738433",
+                "pathogen.json:md5,684cd7ef492cf28af393cf6ae32713ad",
                 "reference.fasta:md5,0a750989cc2a2139104453cdcd173acc",
                 "sequences.fasta:md5,b7d8f3f19115e6668d4d4b16084c80c8",
-                "tree.json:md5,3fdf0843196b31e4f47802604fb5beab",
+                "tree.json:md5,554090a222edaa9453fae56d80a1b40f",
                 "DRR030302.bowtie2.log:md5,d5f0407c09649797bb0732acca84ba0f",
                 "SRR4071760.bowtie2.log:md5,d8407ef3e4af28858ea8081273c9cdca",
                 "SRR6937100.bowtie2.log:md5,7aad58fe913919972b6db310553103fd",
