@@ -61,13 +61,13 @@ workflow NFCORE_VIRALRECON {
         error "Invalid value for --platform: '${params.platform}'. Allowed values: ${valid_platforms.join(', ')}"
     }
 
-    if (!params.skip_nextclade && !params.nextclade_dataset && !params.nextclade_dataset_tag) {
-        error "Nextclade requires either --nextclade_dataset or --nextclade_dataset_tag when Nextclade is enabled. Provide one of these parameters or set --skip_nextclade."
-    }
-
     if (params.skip_variants && !params.skip_nextclade) {
         params.skip_nextclade = true
         log.warn "Nextclade is only executed in variant calling mode. Since --skip_variants is set, Nextclade will be skipped as well."
+    }
+
+    if (!params.skip_nextclade && !params.nextclade_dataset && !params.nextclade_dataset_tag) {
+        error "Nextclade requires either --nextclade_dataset or --nextclade_dataset_tag when Nextclade is enabled. Provide one of these parameters or set --skip_nextclade."
     }
 
     if (params.consensus_caller == 'bcftools' && params.min_allele_freq_consensus < 0.5) {
