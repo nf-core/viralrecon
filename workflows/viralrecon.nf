@@ -128,7 +128,7 @@ workflow VIRALRECON {
     // Check input path parameters to see if they exist
     if (params.platform == 'illumina') {
         checkPathParamList = [
-            params.input, params.fasta, ch_genome_gff, params.bowtie2_index,
+            params.input, ch_genome_fasta, ch_genome_gff, params.bowtie2_index,
             params.kraken2_db, params.primer_bed, params.primer_fasta,
             params.blast_db, params.spades_hmm, params.multiqc_config,
             params.freyja_barcodes, params.freyja_lineages_meta, params.freyja_lineages_topology, params.additional_annotation
@@ -155,15 +155,23 @@ workflow VIRALRECON {
         error("To perform variant calling in amplicon mode please provide a valid primer BED file e.g. '--primer_bed primers.bed'.")
     }
 
-    def denovo_without_reference = params.platform == 'illumina' && params.skip_variants && !params.skip_assembly
-    if (!params.fasta && !denovo_without_reference) {
-        error("Genome fasta file not specified with e.g. '--fasta genome.fa' or via a detectable config file.")
-    }
-    if (denovo_without_reference && params.trim_primers && !params.skip_cutadapt && !params.primer_fasta) {
-        error("Primer trimming without a reference FASTA requires '--primer_fasta' or '--skip_cutadapt'.")
-    }
-    if (denovo_without_reference && !params.fasta) {
-        log.warn "No reference FASTA provided; reference-dependent assembly analyses (QUAST, ABACAS, and PlasmidID) will be skipped. BLAST will run only if a custom --blast_db is provided."
+    if (params.platform == 'illumina') {
+        if (!ch_genome_fasta && !params.skip_variants && !params.genome) {
+            error("Genome fasta file not specified with e.g. '--fasta genome.fa' or via '--genome <GENOME>'")
+        }
+        if (!params.skip_assembly && params.skip_variants && !ch_genome_fasta) {
+            log.warn "No reference FASTA provided; reference-dependent assembly analyses (QUAST, ABACAS, and PlasmidID) will be skipped. BLAST will run only if a custom --blast_db is provided."
+        }
+        if (!params.skip_assembly && params.skip_variants && !ch_genome_fasta && params.trim_primers && !params.skip_cutadapt && !params.primer_fasta) {
+            error("Primer trimming without a reference FASTA requires '--primer_fasta' or '--skip_cutadapt'.")
+        }
+    } else {
+        if (params.mapper_nanopore == "minimap2" && !ch_genome_fasta) {
+            error("Genome fasta file not specified with e.g. '--fasta genome.fa' or via --genome 'GENOME'")
+        }
+        if (params.mapper_nanopore == "minimap2" && params.trim_primers && !ch_primer_bed) {
+            error("Primer trimming without a reference FASTA requires '--primer_bed' or '--genome <GENOME>'. If you don't want to perform primer trimming set '--trim_primers false'.")
+        }
     }
 
     if (!params.skip_kraken2 && !params.kraken2_db) {
