@@ -155,8 +155,15 @@ workflow VIRALRECON {
         error("To perform variant calling in amplicon mode please provide a valid primer BED file e.g. '--primer_bed primers.bed'.")
     }
 
-    if (!params.fasta) {
+    def denovo_without_reference = params.platform == 'illumina' && params.skip_variants && !params.skip_assembly
+    if (!params.fasta && !denovo_without_reference) {
         error("Genome fasta file not specified with e.g. '--fasta genome.fa' or via a detectable config file.")
+    }
+    if (denovo_without_reference && params.trim_primers && !params.skip_cutadapt && !params.primer_fasta) {
+        error("Primer trimming without a reference FASTA requires '--primer_fasta' or '--skip_cutadapt'.")
+    }
+    if (denovo_without_reference && !params.fasta) {
+        log.warn "No reference FASTA provided; reference-dependent assembly analyses (QUAST, ABACAS, and PlasmidID) will be skipped. BLAST will run only if a custom --blast_db is provided."
     }
 
     if (!params.skip_kraken2 && !params.kraken2_db) {
@@ -223,16 +230,18 @@ workflow VIRALRECON {
         // ILLUMINA WORKFLOW
         //
 
-        def ch_reference_fasta_fai = genome.fasta
+        def ch_reference_fasta_fai = params.fasta ? genome.fasta
             .combine(genome.fai)
             .map { fasta_file, fai_file -> [ [:], fasta_file, fai_file ] }
             .collect(flat: false)
-            .map { fasta_fai -> fasta_fai[0] }
+            .map { fasta_fai -> fasta_fai[0] } : channel.empty()
 
         // Check genome fasta only contains a single contig
-        genome
-            .fasta
-            .map { fasta_file -> isMultiFasta(fasta_file, log) }
+        if (params.fasta) {
+            genome
+                .fasta
+                .map { fasta_file -> isMultiFasta(fasta_file, log) }
+        }
 
         if (params.trim_primers && !params.skip_variants) {
             // Check primer BED file only contains suffixes provided --primer_left_suffix / --primer_right_suffix
