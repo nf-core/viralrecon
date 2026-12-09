@@ -1238,9 +1238,23 @@
                 "SRR11140750.sorted.bam.flagstat:md5,b3dd1cba348c0f22fe71245d6289df63",
                 "SRR11140750.sorted.bam.idxstats:md5,afb83ab4932278c2b98bea310f53ce17",
                 "SRR11140750.sorted.bam.stats:md5,937d395b9f6e731780f04ac1f79b36b0"
-            ]
+            ],
+            {
+                "variants/bcftools/SRR11140744.vcf.gz": 2,
+                "variants/bcftools/SRR11140744_norm.vcf.gz": 2,
+                "variants/bcftools/SRR11140746.vcf.gz": 2,
+                "variants/bcftools/SRR11140746_norm.vcf.gz": 2,
+                "variants/bcftools/SRR11140748.vcf.gz": 2,
+                "variants/bcftools/SRR11140748_norm.vcf.gz": 2,
+                "variants/bcftools/consensus/bcftools/SRR11140744.filtered.vcf.gz": 2,
+                "variants/bcftools/consensus/bcftools/SRR11140746.filtered.vcf.gz": 2,
+                "variants/bcftools/consensus/bcftools/SRR11140748.filtered.vcf.gz": 2,
+                "variants/bcftools/snpeff/SRR11140744.snpeff.vcf.gz": 2,
+                "variants/bcftools/snpeff/SRR11140746.snpeff.vcf.gz": 2,
+                "variants/bcftools/snpeff/SRR11140748.snpeff.vcf.gz": 2
+            }
         ],
-        "timestamp": "2026-11-30T09:45:05.38247849",
+        "timestamp": "2026-12-09T11:08:40.745063506",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
