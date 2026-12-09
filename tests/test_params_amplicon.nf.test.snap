@@ -991,9 +991,20 @@
                 "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,f60e68e48fc0bca588a2fb1bb9576b85",
                 "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,63e2ca3cd6372f95362e6bf3c5622601",
                 "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,9e57202bccab4c194a98394545b313a2"
-            ]
+            ],
+            {
+                "variants/ivar/SAMPLE1_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE2_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE3_SE.vcf.gz": 12,
+                "variants/ivar/consensus/bcftools/SAMPLE1_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE2_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE3_SE.filtered.vcf.gz": 2,
+                "variants/ivar/snpeff/SAMPLE1_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE2_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE3_SE.snpeff.vcf.gz": 12
+            }
         ],
-        "timestamp": "2026-11-30T12:33:27.532359273",
+        "timestamp": "2026-12-09T14:12:35.283738505",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -1666,9 +1677,20 @@
                 "SAMPLE3_SE.sorted.bam.flagstat:md5,0ae9908cf4840b0ec4ae74afbd395244",
                 "SAMPLE3_SE.sorted.bam.idxstats:md5,184d8ad417ee4242377f18880675165b",
                 "SAMPLE3_SE.sorted.bam.stats:md5,88e43b8fd363641d727a0eb74717ef3d"
-            ]
+            ],
+            {
+                "variants/bcftools/SAMPLE1_PE.vcf.gz": 7,
+                "variants/bcftools/SAMPLE1_PE_norm.vcf.gz": 7,
+                "variants/bcftools/SAMPLE2_PE.vcf.gz": 8,
+                "variants/bcftools/SAMPLE2_PE_norm.vcf.gz": 8,
+                "variants/bcftools/SAMPLE3_SE.vcf.gz": 2,
+                "variants/bcftools/SAMPLE3_SE_norm.vcf.gz": 2,
+                "variants/bcftools/snpeff/SAMPLE1_PE.snpeff.vcf.gz": 7,
+                "variants/bcftools/snpeff/SAMPLE2_PE.snpeff.vcf.gz": 8,
+                "variants/bcftools/snpeff/SAMPLE3_SE.snpeff.vcf.gz": 2
+            }
         ],
-        "timestamp": "2026-12-03T14:02:38.652298278",
+        "timestamp": "2026-12-09T14:05:20.540993472",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -2741,9 +2763,20 @@
                 "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,f60e68e48fc0bca588a2fb1bb9576b85",
                 "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,63e2ca3cd6372f95362e6bf3c5622601",
                 "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,9e57202bccab4c194a98394545b313a2"
-            ]
+            ],
+            {
+                "variants/ivar/SAMPLE1_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE2_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE3_SE.vcf.gz": 12,
+                "variants/ivar/consensus/bcftools/SAMPLE1_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE2_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE3_SE.filtered.vcf.gz": 2,
+                "variants/ivar/snpeff/SAMPLE1_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE2_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE3_SE.snpeff.vcf.gz": 12
+            }
         ],
-        "timestamp": "2026-12-03T17:57:00.261294475",
+        "timestamp": "2026-12-09T15:09:13.588949341",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -4726,9 +4759,20 @@
                 "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,f60e68e48fc0bca588a2fb1bb9576b85",
                 "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,63e2ca3cd6372f95362e6bf3c5622601",
                 "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,9e57202bccab4c194a98394545b313a2"
-            ]
+            ],
+            {
+                "variants/ivar/SAMPLE1_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE2_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE3_SE.vcf.gz": 12,
+                "variants/ivar/consensus/bcftools/SAMPLE1_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE2_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE3_SE.filtered.vcf.gz": 2,
+                "variants/ivar/snpeff/SAMPLE1_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE2_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE3_SE.snpeff.vcf.gz": 12
+            }
         ],
-        "timestamp": "2026-12-03T14:54:41.86964354",
+        "timestamp": "2026-12-09T14:45:18.093444762",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -5845,9 +5889,23 @@
                 "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,f60e68e48fc0bca588a2fb1bb9576b85",
                 "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,63e2ca3cd6372f95362e6bf3c5622601",
                 "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,9e57202bccab4c194a98394545b313a2"
-            ]
+            ],
+            {
+                "variants/ivar/SAMPLE1_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE2_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE3_SE.vcf.gz": 12,
+                "variants/ivar/additional_annotation/snpeff/SAMPLE1_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/additional_annotation/snpeff/SAMPLE2_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/additional_annotation/snpeff/SAMPLE3_SE.snpeff.vcf.gz": 12,
+                "variants/ivar/consensus/bcftools/SAMPLE1_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE2_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE3_SE.filtered.vcf.gz": 2,
+                "variants/ivar/snpeff/SAMPLE1_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE2_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE3_SE.snpeff.vcf.gz": 12
+            }
         ],
-        "timestamp": "2026-12-03T15:03:41.119129061",
+        "timestamp": "2026-12-09T14:53:29.165568692",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -6893,9 +6951,20 @@
                 "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,f60e68e48fc0bca588a2fb1bb9576b85",
                 "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,63e2ca3cd6372f95362e6bf3c5622601",
                 "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,9e57202bccab4c194a98394545b313a2"
-            ]
+            ],
+            {
+                "variants/ivar/SAMPLE1_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE2_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE3_SE.vcf.gz": 12,
+                "variants/ivar/consensus/bcftools/SAMPLE1_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE2_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE3_SE.filtered.vcf.gz": 2,
+                "variants/ivar/snpeff/SAMPLE1_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE2_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE3_SE.snpeff.vcf.gz": 12
+            }
         ],
-        "timestamp": "2026-12-03T14:31:15.891927643",
+        "timestamp": "2026-12-09T14:29:26.966169683",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -7887,9 +7956,17 @@
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
                 "SAMPLE2_PE.variant_counts.log:md5,3e36a199838f298a5db0e86f360d394e",
                 "SAMPLE3_SE.variant_counts.log:md5,bff4c9669df21990ba1eb566a9e6682d"
-            ]
+            ],
+            {
+                "variants/ivar/SAMPLE1_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE2_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE3_SE.vcf.gz": 12,
+                "variants/ivar/consensus/bcftools/SAMPLE1_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE2_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE3_SE.filtered.vcf.gz": 2
+            }
         ],
-        "timestamp": "2026-12-03T14:22:38.751889961",
+        "timestamp": "2026-12-09T14:21:19.076005354",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -8965,9 +9042,20 @@
                 "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,f60e68e48fc0bca588a2fb1bb9576b85",
                 "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,63e2ca3cd6372f95362e6bf3c5622601",
                 "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,9e57202bccab4c194a98394545b313a2"
-            ]
+            ],
+            {
+                "variants/ivar/SAMPLE1_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE2_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE3_SE.vcf.gz": 12,
+                "variants/ivar/consensus/bcftools/SAMPLE1_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE2_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE3_SE.filtered.vcf.gz": 2,
+                "variants/ivar/snpeff/SAMPLE1_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE2_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE3_SE.snpeff.vcf.gz": 12
+            }
         ],
-        "timestamp": "2026-12-03T18:05:29.996624211",
+        "timestamp": "2026-12-09T15:17:44.887640125",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -10051,7 +10139,18 @@
                 "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,f60e68e48fc0bca588a2fb1bb9576b85",
                 "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,63e2ca3cd6372f95362e6bf3c5622601",
                 "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,9e57202bccab4c194a98394545b313a2"
-            ]
+            ],
+            {
+                "variants/ivar/SAMPLE1_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE2_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE3_SE.vcf.gz": 12,
+                "variants/ivar/consensus/bcftools/SAMPLE1_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE2_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE3_SE.filtered.vcf.gz": 2,
+                "variants/ivar/snpeff/SAMPLE1_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE2_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE3_SE.snpeff.vcf.gz": 12
+            }
         ],
         "timestamp": "2026-12-03T18:13:54.347580114",
         "meta": {
@@ -11679,9 +11778,17 @@
                 "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,f60e68e48fc0bca588a2fb1bb9576b85",
                 "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,63e2ca3cd6372f95362e6bf3c5622601",
                 "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,9e57202bccab4c194a98394545b313a2"
-            ]
+            ],
+            {
+                "variants/ivar/SAMPLE1_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE2_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE3_SE.vcf.gz": 12,
+                "variants/ivar/snpeff/SAMPLE1_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE2_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE3_SE.snpeff.vcf.gz": 12
+            }
         ],
-        "timestamp": "2026-12-03T13:56:42.937241511",
+        "timestamp": "2026-12-09T13:59:39.715429355",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -14006,9 +14113,20 @@
                 "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,f60e68e48fc0bca588a2fb1bb9576b85",
                 "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,63e2ca3cd6372f95362e6bf3c5622601",
                 "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,9e57202bccab4c194a98394545b313a2"
-            ]
+            ],
+            {
+                "variants/ivar/SAMPLE1_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE2_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE3_SE.vcf.gz": 12,
+                "variants/ivar/consensus/bcftools/SAMPLE1_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE2_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE3_SE.filtered.vcf.gz": 2,
+                "variants/ivar/snpeff/SAMPLE1_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE2_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE3_SE.snpeff.vcf.gz": 12
+            }
         ],
-        "timestamp": "2026-12-03T15:12:24.644196668",
+        "timestamp": "2026-12-09T15:02:05.621291733",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
