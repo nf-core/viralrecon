@@ -31,6 +31,13 @@ nextflow_pipeline {
                 skip_markduplicates: false,
                 filter_duplicates: true
             ]
+        ],
+        [
+            name: "-profile test_metagenomic --genome null --skip_variants",
+            params: [
+                genome: null,
+                skip_variants: true
+            ]
         ]
     ]
 
