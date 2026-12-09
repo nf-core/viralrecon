@@ -25,6 +25,13 @@ nextflow_pipeline {
                 min_mapped_reads: 1000
             ]
         ]
+        [
+            name: "-profile test_metagenomic --skip_markduplicates false --filter_duplicates",
+            params: [
+                skip_markduplicates: false
+                filter_duplicates: true
+            ]
+        ]
     ]
 
     // Loop through scenarios and generate tests dynamically
