@@ -396,6 +396,43 @@ process {
 }
 ```
 
+### West Nile virus for Illumina sequencing
+
+This example runs West Nile virus data with Illumina reads with **probe capture enrichment** using the NCIBI `JF719067.1` genome as reference for FASTA and GFF annotation. Since West Nile virus is not currently available as a built-in `--genome` option, provide both files explicitly with `--fasta` and `--gff`. We plan to make this genome available among the `--genome` options in the future. Paper references where viralrecon has been used succesfully to generate the WestNile virus genomes: [Ruiz-López, María José et al. 2023](https://pubmed.ncbi.nlm.nih.gov/38140614/), [Ruiz-López, María José et al. 2023](https://pubmed.ncbi.nlm.nih.gov/36851481/).
+
+Run the pipeline with the reference, annotation, and samplesheet:
+
+```console
+nextflow run main.nf \
+    -c viralrecon.config \
+    -profile <conda,singularity,docker> \
+    --input samplesheet.csv \
+    --outdir viralrecon \
+    --platform 'illumina' \
+    --trim_primers=false \
+    --fasta JF719067.1.fa \
+    --gff JF719067.1.gff \
+    --nextclade_dataset_tag <latest> \
+    --nextclade_dataset_name 'nextstrain/wnv/all-lineages' \
+    --variant_caller 'ivar' \
+    --consensus_caller 'bcftools' \
+    --skip_assembly \
+    -resume
+```
+
+These are the settings used in the `viralrecon.config`. We suggest to use latest container builds for Nextclade:
+
+```groovy title="viralrecon.config"
+process {
+    withName: 'NEXTCLADE_DATASETGET' {
+        container = 'https://depot.galaxyproject.org/singularity/nextclade:3.30.0--h9ee0642_0'
+    }
+    withName: 'NEXTCLADE_RUN' {
+        container = 'https://depot.galaxyproject.org/singularity/nextclade:3.30.0--h9ee0642_0'
+    }
+}
+```
+
 ### Enterovirus
 
 `nf-core/viralrecon` has been extended to support **Enterovirus typing** through optimized BLASTN searches with taxonomic ID filtering.
