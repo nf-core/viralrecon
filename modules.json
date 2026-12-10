@@ -231,12 +231,12 @@
                     },
                     "pangolin/run": {
                         "branch": "master",
-                        "git_sha": "d2ff09bbe2ca0f95fc70aee020a126549c3585de",
+                        "git_sha": "b1a9f042af295eb2ed0712b6d8fc682cde3ba6c1",
                         "installed_by": ["modules"]
                     },
                     "pangolin/updatedata": {
                         "branch": "master",
-                        "git_sha": "d2ff09bbe2ca0f95fc70aee020a126549c3585de",
+                        "git_sha": "b1a9f042af295eb2ed0712b6d8fc682cde3ba6c1",
                         "installed_by": ["modules"]
                     },
                     "picard/collectmultiplemetrics": {

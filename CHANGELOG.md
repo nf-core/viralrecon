@@ -104,7 +104,7 @@ Note, since the pipeline is now using Nextflow DSL2, each process will be run wi
 | `nanoplot`          | 1.46.1      | 1.48.0           |
 | `nextclade`         | 3.11.0      | 3.29.1           |
 | `pangolin`          | 4.3.1       | 4.4              |
-| `pangolin-data`     | 1.32        | 1.39             |
+| `pangolin-data`     | 1.32        | 1.41             |
 | `parallel`          |             | 20210222         |
 | `picard`            | 3.4.0       | 3.5.0            |
 | `pysam`             |             | 0.23.3           |
