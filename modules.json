@@ -179,7 +179,7 @@
                     },
                     "kraken2/kraken2": {
                         "branch": "master",
-                        "git_sha": "d67d33d5925fcec4691b499670fa2bd926fd2be5",
+                        "git_sha": "e9d938d57e8cdc95cbbe66234f91a2353312427f",
                         "installed_by": ["modules"]
                     },
                     "liftoff": {

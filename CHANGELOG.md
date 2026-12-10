@@ -95,6 +95,7 @@ Note, since the pipeline is now using Nextflow DSL2, each process will be run wi
 | `fastp`             | 1.0.1       | 1.4.0            |
 | `Freyja`            | 2.0.1       | 2.0.6            |
 | `htslib`            | 1.22        | 1.25             |
+| `kraken2`           | 2.1.6       | 2.17.2           |
 | `liftoff`           |             | 1.6.3            |
 | `minia`             | 3.2.6       | 3.2.6=h22625ea_6 |
 | `minimap2`          |             | 2.30             |
