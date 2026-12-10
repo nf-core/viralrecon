@@ -164,17 +164,17 @@
                     },
                     "ivar/consensus": {
                         "branch": "master",
-                        "git_sha": "3dd0d7a2ab0e2333bcf198c7bf0b8744c24413dc",
+                        "git_sha": "2f45df71443baf77cd04992a6ad547b2c28b51c4",
                         "installed_by": ["modules"]
                     },
                     "ivar/trim": {
                         "branch": "master",
-                        "git_sha": "3dd0d7a2ab0e2333bcf198c7bf0b8744c24413dc",
+                        "git_sha": "f0f695ec23b9e0a97144d72dd6192e267c8dbb6e",
                         "installed_by": ["modules"]
                     },
                     "ivar/variants": {
                         "branch": "master",
-                        "git_sha": "3dd0d7a2ab0e2333bcf198c7bf0b8744c24413dc",
+                        "git_sha": "2f45df71443baf77cd04992a6ad547b2c28b51c4",
                         "installed_by": ["modules"]
                     },
                     "kraken2/kraken2": {
