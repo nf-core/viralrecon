@@ -112,6 +112,7 @@ Note, since the pipeline is now using Nextflow DSL2, each process will be run wi
 | `sierra-local`      |             | 0.4.3            |
 | `snakemake`         | 7.32.4      |                  |
 | `snakemake-minimal` |             | 9.21.1           |
+| `spades`            | 4.1.0       | 4.3.0            |
 | `tabix`             | 1.21        |                  |
 | `xz`                |             | 5.8.3            |
 
