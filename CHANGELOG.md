@@ -47,7 +47,7 @@ Thank you to everyone else that has contributed by reporting bugs, enhancements 
 - [[PR #611](https://github.com/nf-core/viralrecon/pull/611)] - Improve the HIV drug resistance detection
 - [[PR #649](https://github.com/nf-core/viralrecon/pull/649)] - Update `freyja/variants` module (now takes fasta + fai)
 - [[PR #650](https://github.com/nf-core/viralrecon/pull/650)] - Add `--no-same-owner` to `UNTAR_PANGODB`
-- [[PR #646](https://github.com/nf-core/viralrecon/pull/646)] - Fixed multiple issues (#598, #604, #642, #643).
+- [[PR #646](https://github.com/nf-core/viralrecon/pull/646)] - Fixed multiple issues (#598, #604, #642, #643, #598, #567).
 
 ### Parameters
 
