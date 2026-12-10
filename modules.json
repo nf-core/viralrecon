@@ -266,7 +266,7 @@
                     },
                     "samtools/faidx": {
                         "branch": "master",
-                        "git_sha": "5f344f0e41fdfaf2506f89400e42a2689d6ab323",
+                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
                         "installed_by": ["modules"]
                     },
                     "samtools/flagstat": {
@@ -296,7 +296,7 @@
                     },
                     "samtools/view": {
                         "branch": "master",
-                        "git_sha": "5f344f0e41fdfaf2506f89400e42a2689d6ab323",
+                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
                         "installed_by": ["modules"]
                     },
                     "spades": {
