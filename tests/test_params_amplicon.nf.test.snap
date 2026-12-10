@@ -12500,7 +12500,7 @@
                 "variants/ivar/snpeff/SAMPLE2_PE.snpeff.vcf.gz": 8,
                 "variants/ivar/snpeff/SAMPLE3_SE.snpeff.vcf.gz": 12
             }
-        ]
+        ],
         "timestamp": "2026-12-03T14:37:21.151388795",
         "meta": {
             "nf-test": "0.9.5",
