@@ -39,9 +39,10 @@ nextflow_pipeline {
             ]
         ],
         [
-            name: "-profile test_nanopore --mapper_nanopore 'minimap2'",
+            name: "-profile test_nanopore --mapper_nanopore 'minimap2' --primer_bed https://raw.githubusercontent.com/artic-network/primer-schemes/refs/heads/master/nCoV-2019/V4.1/SARS-CoV-2.primer.bed",
             params: [
-                mapper_nanopore: 'minimap2'
+                mapper_nanopore: 'minimap2',
+                primer_bed: 'https://raw.githubusercontent.com/artic-network/primer-schemes/refs/heads/master/nCoV-2019/V4.1/SARS-CoV-2.primer.bed'
             ]
         ]
     ]
