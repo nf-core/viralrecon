@@ -216,7 +216,7 @@
                     },
                     "nanoplot": {
                         "branch": "master",
-                        "git_sha": "c50a9a357df7406d7fc7d4d63e2f868ca79cc5ad",
+                        "git_sha": "e9d938d57e8cdc95cbbe66234f91a2353312427f",
                         "installed_by": ["modules"]
                     },
                     "nextclade/datasetget": {
