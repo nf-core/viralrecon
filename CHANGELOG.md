@@ -114,6 +114,7 @@ Note, since the pipeline is now using Nextflow DSL2, each process will be run wi
 | `snakemake-minimal` |             | 9.21.1           |
 | `spades`            | 4.1.0       | 4.3.0            |
 | `tabix`             | 1.21        |                  |
+| `tar`               | 1.34        | 1.35             |
 | `xz`                |             | 5.8.3            |
 
 > **NB:** Dependency has been **updated** if both old and new version information is present.
