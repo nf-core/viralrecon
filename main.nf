@@ -61,7 +61,7 @@ workflow NFCORE_VIRALRECON {
         error "Invalid value for --platform: '${params.platform}'. Allowed values: ${valid_platforms.join(', ')}"
     }
 
-    if (params.genome in ['NC_045512.2', 'MN908947.3'] && (!params.skip_pangolin || !params.skip_freyja)) {
+    if (params.genome in ['NC_045512.2', 'MN908947.3'] && (params.skip_pangolin || params.skip_freyja)) {
         log.warn "Pangolin and Freyja are disabled by default. To enable them, create a params.yml file with:skip_pangolin: false and skip_freyja: false."
     }
 
