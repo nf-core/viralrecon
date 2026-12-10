@@ -478,10 +478,10 @@ The modified version of codfreq produces a codon frequency table in the _CodFreq
 | :-------------------- | :------------------------------------------------------------------ |
 | `gene`                | HIV gene (PR, RT, or IN)                                            |
 | `position`            | Codon position at protein level                                     |
-| `total`               | Total reads covering that position (triplet)                         |
+| `total`               | Total reads covering that position (triplet)                        |
 | `codon`               | Nucleotide triplet or INDELS                                        |
 | `count`               | Total reads supporting that codon                                   |
-| `total_quality_score` | Quality score of that codon assigned by codfreq                    |
+| `total_quality_score` | Quality score of that codon assigned by codfreq                     |
 | `aa_codon`            | If the codon is multiple of 3, the corresponding aminoacid sequence |
 
 This format enables codon-level analysis of intra-sample diversity.

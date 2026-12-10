@@ -1083,10 +1083,10 @@ To obtain codon frequency information, `nf-core/viralrecon` integrates a modifie
 | :-------------------- | :------------------------------------------------------------------ |
 | `gene`                | HIV gene (PR, RT, or IN)                                            |
 | `position`            | Codon position at protein level                                     |
-| `total`               | Total reads covering that position (triplet)                         |
+| `total`               | Total reads covering that position (triplet)                        |
 | `codon`               | Nucleotide triplet or INDELS                                        |
 | `count`               | Total reads supporting that codon                                   |
-| `total_quality_score` | Quality score of that codon assigned by codfreq                    |
+| `total_quality_score` | Quality score of that codon assigned by codfreq                     |
 | `aa_codon`            | If the codon is multiple of 3, the corresponding aminoacid sequence |
 
 ### Custom HIV Resistance Reports
