@@ -71,8 +71,8 @@ workflow NFCORE_VIRALRECON {
         log.warn "Nextclade is only executed in variant calling mode. Since --skip_variants is set, Nextclade will be skipped as well."
     }
 
-    if (!nextclade_disabled && !params.nextclade_dataset && !params.nextclade_dataset_tag) {
-        error "Nextclade requires either --nextclade_dataset or --nextclade_dataset_tag when Nextclade is enabled. Provide one of these parameters or set --skip_nextclade."
+    if (!nextclade_disabled && (!params.nextclade_dataset || (!params.nextclade_dataset_tag && !params.nextclade_dataset_name))) {
+        error "Nextclade requires either --nextclade_dataset or --nextclade_dataset_tag and --nextclade_dataset_name when Nextclade is enabled. Provide one of these parameters or set --skip_nextclade."
     }
 
     if (params.consensus_caller == 'bcftools' && params.min_allele_freq_consensus < 0.5) {
