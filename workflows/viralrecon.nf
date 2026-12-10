@@ -373,13 +373,13 @@ workflow VIRALRECON {
                     ch_min_mapped_reads = ch_pass_reads
                         .combine(genome.fai)
                         .map { meta, _reads, json, _pass, fai ->
-                            tuple(meta, estimateMinMappedReads(getFastpRead1MeanLength(json), fai, params.min_depth_consensus, meta.single_end ? 1 : 2))
+                            tuple(meta, estimateMinMappedReads(getFastpRead1MeanLength(json), fai, params.min_depth_consensus))
                         }
                 } else {
                     ch_min_mapped_reads = ch_variants_fastq
                         .combine(genome.fai)
                         .map { meta, reads, fai ->
-                            tuple(meta, estimateMinMappedReads(getMeanReadLength(reads), fai, params.min_depth_consensus, meta.single_end ? 1 : 2))
+                            tuple(meta, estimateMinMappedReads(getMeanReadLength(reads), fai, params.min_depth_consensus))
                         }
                 }
             } else {
@@ -1053,7 +1053,7 @@ workflow VIRALRECON {
                     .filter { _meta, fastq -> fastq.countFastq() > min_guppyplex_reads }
                     .combine(genome.fai)
                     .map { meta, reads, fai ->
-                        tuple(meta, estimateMinMappedReads(getMeanReadLength(reads), fai, params.min_depth_consensus, 1))
+                        tuple(meta, estimateMinMappedReads(getMeanReadLength(reads), fai, params.min_depth_consensus))
                     }
             } else {
                 ch_min_mapped_reads_nanopore = ARTIC_GUPPYPLEX.out.fastq
@@ -1085,7 +1085,7 @@ workflow VIRALRECON {
                     .filter { _meta, fastq -> fastq.countFastq() > min_guppyplex_reads }
                     .combine(genome.fai)
                     .map { meta, reads, fai ->
-                        tuple(meta, estimateMinMappedReads(getMeanReadLength(reads), fai, params.min_depth_consensus, 1))
+                        tuple(meta, estimateMinMappedReads(getMeanReadLength(reads), fai, params.min_depth_consensus))
                     }
             } else {
                 ch_min_mapped_reads_nanopore = ARTIC_GUPPYPLEX.out.fastq

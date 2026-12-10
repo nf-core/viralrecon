@@ -510,9 +510,9 @@ def getReferenceLength(fai_file) {
 //
 // Estimate the minimum mapped-read count needed to reach the requested depth
 //
-def estimateMinMappedReads(read_length, fai_file, min_depth, reads_per_fragment) {
+def estimateMinMappedReads(read_length, fai_file, min_depth) {
     def reference_length = getReferenceLength(fai_file)
-    return Math.ceil((reference_length * min_depth) / (reads_per_fragment * read_length)).toLong()
+    return Math.ceil((reference_length * min_depth) / read_length).toLong()
 }
 
 
