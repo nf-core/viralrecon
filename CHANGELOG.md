@@ -90,7 +90,7 @@ Note, since the pipeline is now using Nextflow DSL2, each process will be run wi
 | `bcftools`          | 1.22        | 1.23.1           |
 | `blast`             | 2.16.0      | 2.17.0           |
 | `bowtie2`           | 2.5.4       | 2.5.5            |
-| `clair3`            |             | 2.0.0            |
+| `clair3`            |             | 2.0.5            |
 | `cutadapt`          | 5.0         | 5.2              |
 | `fastp`             | 1.0.1       | 1.4.0            |
 | `Freyja`            | 2.0.1       | 2.0.6            |
