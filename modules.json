@@ -159,7 +159,7 @@
                     },
                     "htslib/bgziptabix": {
                         "branch": "master",
-                        "git_sha": "37f69c8ca3eb3d038a5d44f33a329e49f44bd4f2",
+                        "git_sha": "e316df2a11df4c74988d68a1147878d76c5972a0",
                         "installed_by": ["modules"]
                     },
                     "ivar/consensus": {
