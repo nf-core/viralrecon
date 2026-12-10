@@ -3293,7 +3293,10 @@
                 "multiqc_fastqc.yaml:md5,1ac251e5ac31acbf3ffb3558ddc0473a",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_quast_quast_spades.yaml:md5,643e56cdc671346f027c8e713d9d76fd"
-            ]
+            ],
+            {
+
+            }
         ],
         "timestamp": "2026-10-27T15:53:18.531950629",
         "meta": {
@@ -8975,10 +8978,10 @@
                 "multiqc_ivar_variants.yaml:md5,22a1b3904671b16aace3b5f73a907614",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,5f84b58fecd0eef6f97e3fd42bcefaa3",
+                "multiqc_pangolin.yaml:md5,d38e1f13e78e13c3bb34cdc6bc9dd1dd",
                 "multiqc_quast_quast_spades.yaml:md5,f8d4cc6d02791961c2b29dd39837d029",
                 "multiqc_quast_quast_variants.yaml:md5,f95aa9e825febbb3f9857b3798fd5258",
-                "pangolin_run_table.yaml:md5,898b10ac33b85a3ae2f7f09f77f1804c",
+                "pangolin_run_table.yaml:md5,14d4e5a59ced5e04f042e66926eddc62",
                 "snpeff_variant_effects_class.yaml:md5,5f31369f0e087d4fe7eddc14d908f11f",
                 "SAMPLE1_PE.bowtie2.log:md5,20e68f8b6b41da0dffeccbb49e867be2",
                 "SAMPLE1_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -9033,7 +9036,7 @@
                 "SAMPLE2_PE.csv:md5,e7afa9b22fcd954306756abe022b906e",
                 "SAMPLE3_SE.csv:md5,7e018a2eb93a302920c484a4330da78b",
                 "SAMPLE1_PE.pangolin.csv:md5,f86666cdf29f625ff8650d8ce7bc69cc",
-                "SAMPLE2_PE.pangolin.csv:md5,e9512a35bf593aedcfd2b89f358f7c48",
+                "SAMPLE2_PE.pangolin.csv:md5,00d3ab4dd5b86ec61cdaf39809c66c46",
                 "SAMPLE3_SE.pangolin.csv:md5,f2d5605d3c82d17bbd26bd3eb3f00306",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
@@ -10713,7 +10716,10 @@
                 "multiqc_fastqc.yaml:md5,1ac251e5ac31acbf3ffb3558ddc0473a",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_quast_quast_spades.yaml:md5,cb9b2122a8d6fd4aef51da97bdc5180d"
-            ]
+            ],
+            {
+                
+            }
         ],
         "timestamp": "2026-10-27T15:22:58.77800219",
         "meta": {
@@ -12482,8 +12488,19 @@
                 "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,f60e68e48fc0bca588a2fb1bb9576b85",
                 "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,63e2ca3cd6372f95362e6bf3c5622601",
                 "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,9e57202bccab4c194a98394545b313a2"
-            ]
-        ],
+            ],
+            {
+                "variants/ivar/SAMPLE1_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE2_PE.vcf.gz": 8,
+                "variants/ivar/SAMPLE3_SE.vcf.gz": 12,
+                "variants/ivar/consensus/bcftools/SAMPLE1_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE2_PE.filtered.vcf.gz": 6,
+                "variants/ivar/consensus/bcftools/SAMPLE3_SE.filtered.vcf.gz": 2,
+                "variants/ivar/snpeff/SAMPLE1_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE2_PE.snpeff.vcf.gz": 8,
+                "variants/ivar/snpeff/SAMPLE3_SE.snpeff.vcf.gz": 12
+            }
+        ]
         "timestamp": "2026-12-03T14:37:21.151388795",
         "meta": {
             "nf-test": "0.9.5",
@@ -13035,7 +13052,10 @@
                 "multiqc_fastqc.yaml:md5,1ac251e5ac31acbf3ffb3558ddc0473a",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_quast_quast_spades.yaml:md5,ec740ef0ff76eeada46968abb1850534"
-            ]
+            ],
+            {
+                
+            }
         ],
         "timestamp": "2026-10-27T15:49:14.678754641",
         "meta": {
