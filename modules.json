@@ -108,7 +108,7 @@
                     },
                     "cat/fastq": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "00fdf569ffa4f4157e6a93317032d0acf1cbdd93",
                         "installed_by": ["modules"]
                     },
                     "clair3": {
