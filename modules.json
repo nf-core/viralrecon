@@ -184,7 +184,7 @@
                     },
                     "liftoff": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "2f45df71443baf77cd04992a6ad547b2c28b51c4",
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/liftoff/liftoff.diff"
                     },

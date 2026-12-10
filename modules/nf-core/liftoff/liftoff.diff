@@ -1,9 +1,9 @@
 Changes in component 'nf-core/liftoff'
-'modules/nf-core/liftoff/environment.yml' is unchanged
+'modules/nf-core/liftoff/meta.yml' is unchanged
 Changes in 'liftoff/main.nf':
 --- modules/nf-core/liftoff/main.nf
 +++ modules/nf-core/liftoff/main.nf
-@@ -14,7 +14,7 @@
+@@ -17,7 +17,7 @@
      path ref_db
  
      output:
@@ -12,7 +12,7 @@ Changes in 'liftoff/main.nf':
      tuple val(meta), path("*.polished.gff3")    , emit: polished_gff3, optional: true
      tuple val(meta), path("*.unmapped.txt")     , emit: unmapped_txt
      tuple val("${task.process}"), val('liftoff'), eval('liftoff --version | sed "s/v//"'), emit: versions_liftoff, topic: versions
-@@ -48,7 +48,7 @@
+@@ -51,7 +51,7 @@
          $arg_g \\
          $arg_db \\
          -p $task.cpus \\
@@ -22,7 +22,9 @@ Changes in 'liftoff/main.nf':
          $args \\
          target.fasta \\
 
-'modules/nf-core/liftoff/meta.yml' is unchanged
+'modules/nf-core/liftoff/environment.yml' is unchanged
+'modules/nf-core/liftoff/.conda-lock/linux_arm64-bd-db47142ceeb98fef_1.txt' is unchanged
+'modules/nf-core/liftoff/.conda-lock/linux_amd64-bd-ef367fab3c5cff4f_1.txt' is unchanged
 'modules/nf-core/liftoff/tests/main.nf.test' is unchanged
 'modules/nf-core/liftoff/tests/main.nf.test.snap' is unchanged
 'modules/nf-core/liftoff/tests/nextflow.config' is unchanged
