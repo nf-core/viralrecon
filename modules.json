@@ -251,7 +251,7 @@
                     },
                     "plasmidid": {
                         "branch": "master",
-                        "git_sha": "972faf6f783fe9685267220965a91690741465f9",
+                        "git_sha": "f0f695ec23b9e0a97144d72dd6192e267c8dbb6e",
                         "installed_by": ["modules"]
                     },
                     "pycoqc": {
