@@ -103,7 +103,7 @@
                     },
                     "bowtie2/build": {
                         "branch": "master",
-                        "git_sha": "8278e3c8a48427f7c26754128eba4907b8318878",
+                        "git_sha": "796f2973ba567710522580d4d8e4ab18ce8a08cc",
                         "installed_by": ["modules"]
                     },
                     "cat/fastq": {
