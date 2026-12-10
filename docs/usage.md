@@ -472,6 +472,43 @@ process {
 }
 ```
 
+### Hantavirus (Andes virus)
+
+This example runs Illumina **probe capture enrichment** sequencing for Andes virus (ANDV) during the 2026 Hondious outbreak. The `AND_VNRC_2018.fasta` and `ANDV_NRC_2018.gff` files form a compendium of the three ANDV NRC/2018 genome segments (GenBank accessions `MN258159.1`, `MN258192.1`, and `MN258226.1`). As this reference is not yet available as a built-in `--genome` option, provide the FASTA and GFF files explicitly. We plan to make it available through `--genome` in the future. Paper reference where viralrecon has been used succesfully to generate the Hantavirus genomes: [Oude Munnink, Bas B et al. 2026](https://pubmed.ncbi.nlm.nih.gov/43019393/) (Cases 10 and 13).
+
+```console
+nextflow run main.nf \
+    -c viralrecon.config \
+    -profile <conda,singularity,docker> \
+    --input samplesheet.csv \
+    --outdir viralrecon \
+    --platform illumina \
+    --trim_primers=false \
+    --fasta AND_VNRC_2018.fasta \
+    --gff ANDV_NRC_2018.gff \
+    --nextclade_dataset_tag <latest> \
+    --nextclade_dataset_name 'nextstrain/orthohantavirus/andv/l' \
+    --variant_caller ivar \
+    --consensus_caller bcftools \
+    --skip_assembly \
+    --min_depth_variants 5 \
+    --min_depth_consensus 5 \
+    -resume
+```
+
+These are the settings used in the `viralrecon.config`. We suggest to use latest container builds for Nextclade:
+
+```groovy title="viralrecon.config"
+process {
+    withName: 'NEXTCLADE_DATASETGET' {
+        container = 'https://depot.galaxyproject.org/singularity/nextclade:3.30.0--h9ee0642_0'
+    }
+    withName: 'NEXTCLADE_RUN' {
+        container = 'https://depot.galaxyproject.org/singularity/nextclade:3.30.0--h9ee0642_0'
+    }
+}
+```
+
 ### Enterovirus
 
 `nf-core/viralrecon` has been extended to support **Enterovirus typing** through optimized BLASTN searches with taxonomic ID filtering.
