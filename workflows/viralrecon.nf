@@ -147,7 +147,7 @@ workflow VIRALRECON {
     if (params.additional_annotation) { ch_additional_gtf = file(params.additional_annotation) } else { ch_additional_gtf = channel.empty()             }
     if (params.taxidlist)             { ch_taxidlist      = file(params.taxidlist)             } else { ch_taxidlist = []                               }
 
-    // If protocol amplicon you must provide primer set information
+    // Primer trimming before variant calling requires a primer BED file
     if (params.trim_primers && !params.skip_variants && !params.primer_bed) {
         error("To perform variant calling in amplicon mode please provide a valid primer BED file e.g. '--primer_bed primers.bed'.")
     }
