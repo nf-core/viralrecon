@@ -17,15 +17,14 @@
                     },
                     "artic/guppyplex": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "20589bc3f9aa401f9fc33d0e8cb6945ddd45f5a8",
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/artic/guppyplex/artic-guppyplex.diff"
                     },
                     "artic/minion": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
-                        "installed_by": ["modules"],
-                        "patch": "modules/nf-core/artic/minion/artic-minion.diff"
+                        "git_sha": "861a4a72f074e9181bd38fc05cf89980fb74c491",
+                        "installed_by": ["modules"]
                     },
                     "bandage/image": {
                         "branch": "master",
