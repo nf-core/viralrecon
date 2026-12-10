@@ -28,7 +28,7 @@
                     },
                     "bandage/image": {
                         "branch": "master",
-                        "git_sha": "54e41f4ed3aead45054380a9befeb927612ffc91",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
                     "bcftools/consensus": {
@@ -73,27 +73,27 @@
                     },
                     "bedtools/getfasta": {
                         "branch": "master",
-                        "git_sha": "06054b469d0997aa3442ba1373e17a641260f451",
+                        "git_sha": "be3c61e25408f7f388ae00408cff73077e04f98c",
                         "installed_by": ["modules"]
                     },
                     "bedtools/maskfasta": {
                         "branch": "master",
-                        "git_sha": "06054b469d0997aa3442ba1373e17a641260f451",
+                        "git_sha": "be3c61e25408f7f388ae00408cff73077e04f98c",
                         "installed_by": ["modules"]
                     },
                     "bedtools/merge": {
                         "branch": "master",
-                        "git_sha": "06054b469d0997aa3442ba1373e17a641260f451",
+                        "git_sha": "be3c61e25408f7f388ae00408cff73077e04f98c",
                         "installed_by": ["modules"]
                     },
                     "blast/blastn": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
                     "blast/makeblastdb": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
                     "bowtie2/align": {
@@ -113,23 +113,23 @@
                     },
                     "clair3": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "d1a5a967403f20f740c6bea3ce8e5079c8b74400",
                         "installed_by": ["modules"]
                     },
                     "cutadapt": {
                         "branch": "master",
-                        "git_sha": "4e4a8680826951a2e9992dd081ee8470b7360289",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/cutadapt/cutadapt.diff"
                     },
                     "fastp": {
                         "branch": "master",
-                        "git_sha": "1e31555fd8e5f4e959283d6db859a1f3a17fe25f",
+                        "git_sha": "697192edd1bd7a330a5edbc4eb2f0f69ecfbb6ce",
                         "installed_by": ["modules"]
                     },
                     "fastqc": {
                         "branch": "master",
-                        "git_sha": "2c2d159951605a1e815f1236616201353138c073",
+                        "git_sha": "e53065dc88b45d4764d0149f32d76e6270e1c9d6",
                         "installed_by": ["modules"]
                     },
                     "freyja/boot": {
@@ -154,7 +154,7 @@
                     },
                     "gunzip": {
                         "branch": "master",
-                        "git_sha": "0902eac3012baaf4f9ab6513c8c55acc9353c96c",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
                     "htslib/bgziptabix": {
@@ -190,27 +190,27 @@
                     },
                     "minia": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
                     "minimap2/align": {
                         "branch": "master",
-                        "git_sha": "135d883a43b1a2324b4112cd270cf22e20835533",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
                     "minimap2/index": {
                         "branch": "master",
-                        "git_sha": "135d883a43b1a2324b4112cd270cf22e20835533",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
                     "mosdepth": {
                         "branch": "master",
-                        "git_sha": "999b9db1d6b8bdc591e1168e183f4cc87d6606f9",
+                        "git_sha": "4bb3a64846ec51065b2b275b813ce27f8afae10c",
                         "installed_by": ["modules"]
                     },
                     "multiqc": {
                         "branch": "master",
-                        "git_sha": "98403d15b0e50edae1f3fec5eae5e24982f1fade",
+                        "git_sha": "868791e991feaaeff234b79f7910b6b442627529",
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/multiqc/multiqc.diff"
                     },
@@ -241,7 +241,7 @@
                     },
                     "picard/collectmultiplemetrics": {
                         "branch": "master",
-                        "git_sha": "467c847035812fc17db844c6f37615b415b75eb3",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
                     "picard/markduplicates": {
@@ -261,7 +261,7 @@
                     },
                     "quast": {
                         "branch": "master",
-                        "git_sha": "9a034dd2c5df2c9b283e09ddf2667d9118b4ccd7",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
                     "samtools/faidx": {
@@ -306,7 +306,7 @@
                     },
                     "unicycler": {
                         "branch": "master",
-                        "git_sha": "2551201070036afe35ae6cb1a0903812665c1f01",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
                     "untar": {
@@ -316,7 +316,7 @@
                     },
                     "vcflib/vcfuniq": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "f35f6bb138c4b67cc6e9dda45fd8f07738c5955a",
                         "installed_by": ["modules"]
                     }
                 }

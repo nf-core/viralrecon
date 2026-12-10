@@ -87,9 +87,9 @@ Note, since the pipeline is now using Nextflow DSL2, each process will be run wi
 | `artic/aligntrim`   | 1.0.2       | 1.2.0            |
 | `artic/guppyplex`   | 1.6.2       | 1.12.1           |
 | `artic/minion`      | 1.6.2       | 1.12.1           |
-| `bcftools`          | 1.22        | 1.23.1           |
+| `bcftools`          | 1.22        | 1.25             |
 | `blast`             | 2.16.0      | 2.17.0           |
-| `bowtie2`           | 2.5.4       | 2.5.5            |
+| `bowtie2`           | 2.5.4       | 2.5.5=*_2        |
 | `clair3`            |             | 2.0.5            |
 | `cutadapt`          | 5.0         | 5.2              |
 | `fastp`             | 1.0.1       | 1.4.0            |
