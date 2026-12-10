@@ -65,7 +65,7 @@ workflow NFCORE_VIRALRECON {
         log.warn "Pangolin and Freyja are disabled by default. To enable them, create a params.yml file with:skip_pangolin: false and skip_freyja: false."
     }
 
-    def nextclade_disabled = params.skip_nextclade || (params.platform == 'illumina' && params.skip_variants || params.skip_consensus)
+    def nextclade_disabled = params.skip_nextclade || (params.platform == 'illumina' && (params.skip_variants || params.skip_consensus))
 
     if (params.platform == 'illumina' && params.skip_variants && !params.skip_nextclade) {
         log.warn "Nextclade is only executed in variant calling mode. Since --skip_variants is set, Nextclade will be skipped as well."
