@@ -101,7 +101,7 @@ nextflow run nf-core/viralrecon \
 
 ## Primer BED file format
 
-As you may already know, one of nf-core/viralrecon's steps is primer trimming, using a BED file with primer coordinates. If you are running the pipeline in amplicon mode (`--protocol amplicon`), you will then need to supply a BED file containing the primer positions by means of the `--primer_bed` parameter. This file is used by iVar for Illumina data and by `artic minion` for Nanopore data (if using `--mapper_nanopore artic`), but these two tools have different requirements:
+As you may already know, one of nf-core/viralrecon's steps is primer trimming, using a BED file with primer coordinates. If you are running the pipeline in amplicon mode (`--trim_primers true`), you will then need to supply a BED file containing the primer positions by means of the `--primer_bed` parameter. This file is used by iVar for Illumina data and by `artic minion` for Nanopore data (if using `--mapper_nanopore artic`), but these two tools have different requirements:
 
 - **Illumina data**: iVar accepts the file in either BED6 or BED7 format. Only the first 6 columns (chrom, start, end, name, score, strand) are required to soft clip primer sequences from the aligned BAM file.
 - **Nanopore data**: `artic minion` requires the file to be in **BED7** format, since this is required at the same time by [primalbedtools' bedfiles.py](https://github.com/ChrisgKent/primalbedtools/blob/main/primalbedtools/bedfiles.py), which artic minion relies on for BED file processing. The 7th column indicates the primer sequence.
@@ -143,7 +143,7 @@ nextflow run nf-core/viralrecon \
     --input samplesheet.csv \
     --outdir <OUTDIR> \
     --platform illumina \
-    --protocol amplicon \
+    --trim_primers true \
     --genome 'MN908947.3' \
     --primer_set artic \
     --primer_set_version 3 \
@@ -162,7 +162,7 @@ nextflow run nf-core/viralrecon \
     --input samplesheet.csv \
     --outdir <OUTDIR> \
     --platform illumina \
-    --protocol amplicon \
+    --trim_primers true \
     --genome 'MN908947.3' \
     --primer_bed swift_primers.bed \
     --primer_left_suffix '_F' \
@@ -179,6 +179,8 @@ The typical command for running the pipeline is as follows:
 ```bash
 nextflow run nf-core/viralrecon --input samplesheet.csv --outdir <OUTDIR> --genome 'MN908947.3' -profile docker
 ```
+
+`--trim_primers` determines the default variant caller: `ivar` when `--trim_primers true` (amplicon data) and `bcftools` when `--trim_primers false` (metagenomic/shotgun or pre-trimmed data). We recommend also setting `--variant_caller` explicitly.
 
 This will launch the pipeline with the `docker` configuration profile. See below for more information about profiles.
 
@@ -308,7 +310,7 @@ To learn how to provide additional arguments to a particular tool of the pipelin
 
 #### Freyja
 
-[Freyja](https://github.com/andersen-lab/Freyja) relies on a dataset of barcodes that use lineage defining mutations (see [UShER](https://usher-wiki.readthedocs.io/en/latest/#)). By default the most recent barcodes will be downloaded and used. However, if analyses need to be compared across multiple datasets, it might be of interest to re-use the same barcodes, or to rerun all Freyja analyses with the most recent dataset. To do this, specify the barcodes and lineages using the `--freyja_barcodes`, `--freyja_lineages` parameters, respectivly. The boostrapping of Freyja can be skipped by specifying `--skip_freyja_boot`.
+[Freyja](https://github.com/andersen-lab/Freyja) relies on a dataset of barcodes that use lineage defining mutations (see [UShER](https://usher-wiki.readthedocs.io/en/latest/#)). By default the most recent barcodes will be downloaded and used. However, if analyses need to be compared across multiple datasets, it might be of interest to re-use the same barcodes, or to rerun all Freyja analyses with the most recent dataset. To do this, specify the barcodes and lineages using the `--freyja_barcodes`, `--freyja_lineages_meta --freyja_lineages_topology` parameters, respectivly. The bootstrapping of Freyja can be skipped by specifying `--skip_freyja_boot`.
 
 ### Cutadapt
 
@@ -350,49 +352,6 @@ We recommend adding the following line to your environment to limit this (typica
 NXF_OPTS='-Xms1g -Xmx4g'
 ```
 
-## Enterovirus
-
-`nf-core/viralrecon` has been extended to support **Enterovirus typing** through optimized BLASTN searches with taxonomic ID filtering.
-
-The goal of this addition is to enable rapid and accurate **Enterovirus strain/genotype identification** directly from consensus sequences in the de novo assembly track, reducing BLASTN runtime while maintaining high typing accuracy.
-
-### Enterovirus profile and recommended params
-
-The Enterovirus profile introduces specific adjustments compared to a standard `viralrecon` run, primarily to optimize **strain/genotype typing**.
-
-By default, variant calling is deactivated for enterovirus typing because de novo assembly performs better through assembled contigs and BLAST comparison.
-
-#### De novo assembly
-
-De novo assembly is performed using **spades** and/or **unicycler** to generate contigs for BLASTN typing.
-Note that **minia** is not a default assembler for enterovirus.
-
-#### BLASTN
-
-Typing through **blastn** is performed through supplying a blast database with taxid mapping and a taxidlist, to improve typing specificity and reduce runtime.
-The new optional parameter, `--taxidlist`, allows users to provide a list of **NCBI Taxonomy IDs** corresponding to Enterovirus taxa of interest.
-
-Taxonomy IDs related to enterovirus can be retriewed through // Add command here
-
-Example usage:
-
-```bash
---blastdb path/to/blastdb
---taxidlist path/to/taxidlist_taxids.txt
---profile test_ev
-```
-
-#### Reference genome
-
-The default reference used in the enterovirus config of `nf-core/viralrecon` is the REFSEQ genome [NC_002058.3](https://www.ncbi.nlm.nih.gov/nuccore/NC_002058.3/) from NCBI of Enterovirus C. Given that a blast database is supplied, this reference is not significant for the de novo assembly. However, if no blast database is supplied, the reference genome will be used as reference for blast searches.
-
-Users may provide their **own custom reference genomes** using the parameters:
-
-```bash
---fasta <path_to_reference.fasta>
---gff   <path_to_annotation.gff>
-```
-
 ## HIV
 
 `nf-core/viralrecon` has been optimized to support **HIV genome reconstruction and resistance detection**.
@@ -401,11 +360,11 @@ This implementation takes inspiration from the parameterization used in the [**H
 
 The goal is to adapt the viralrecon framework to ensure accurate minor variant calling, reliable consensus sequence generation, and compatibility with resistance analysis tools for HIV.
 
-### HIV profile and recomended params
+### HIV profile and recommended params
 
 The HIV profile (`-profile hiv`) introduces specific adjustments compared to a standard `viralrecon` run, mainly in the variant calling and consensus generation steps, to align with the requirements of HIV resistance interpretation pipelines.
 
-⚠️ By default, de novo assembly is deactivated for HIV as the resistance detection is only performed for the consensus genome through mapping approach, which has been already benchmarked agains Stanford's [HIVdb](https://hivdb.stanford.edu/hivdb/by-reads/) results.
+⚠️ By default, de novo assembly is deactivated for HIV as the resistance detection is only performed for the consensus genome through mapping approach, which has been already benchmarked against Stanford's [HIVdb](https://hivdb.stanford.edu/hivdb/by-reads/) results.
 
 #### **Reference genome**
 
@@ -429,7 +388,7 @@ When a custom reference is supplied, all variant calling, consensus generation, 
 Two HIV genome references are distributed with viralrecon and can be selected using the `--genome` parameter:
 
 - `--genome codfreq`: The codfreq-derived reference (DEFAULT), generated from the original codfreq JSON annotation files. This reference ensures that codon-level frequency tables and coverage results are fully compatible with HIVdb and sierra-local resistance prediction outputs.
-- `--genome 'NC_001802.1'`: nextclade refeence, based on NC_001802.1 (HXB2 genome, K03455), the reference used by Nextclade for HIV-1 analysis.
+- `--genome 'NC_001802.1'`: nextclade reference, based on NC_001802.1 (HXB2 genome, K03455), the reference used by Nextclade for HIV-1 analysis.
 
 #### **HIV-specific parameters**
 
@@ -438,7 +397,7 @@ The following parameters have been added to handle **HIV resistance detection** 
 - General HIV resistance options:
   - **`perform_hiv_resistance`**: Whether to perform HIV resistance analysis or not.
   - **`split_hiv_fragments`**: Split the consensus genome into the `PR_RT` and `IN` pol fragments before running a second Nextclade analysis for subtype comparison. The HIV profile enables this option by default. When disabled, the pipeline uses the whole-genome consensus and whole-genome Nextclade result only.
-- Options related with files required by `sierra-local` software for resistance detecton in HIV. If not provided, the files included with the software will be used.
+- Options related with files required by `sierra-local` software for resistance detection in HIV. If not provided, the files included with the software will be used.
   - **`hivdb_xml`**: Path to the HIVdb ASI2 XML file. Updated files can be found [here](https://github.com/hivdb/hivfacts/tree/main/data/algorithms), where the different algorithm versions are stored. The one included in the software is the one with `HIVDB_9.8.xml` name.
   - **`apobec_drm`**: Path to the JSON HIVdb APOBEC DRM file. Updated files can be found [here](https://github.com/hivdb/hivfacts/tree/main/data/apobecs) with the `apobec_drms.json` name.
   - **`apobec_csv`**: Path to the CSV APOBEC file. Updated files can be found [here](https://github.com/hivdb/hivfacts/tree/main/data/apobecs) with the `apobecs.csv` name.
@@ -464,34 +423,30 @@ _Variant calling_
 
 Variant calling is performed using **iVar variants** with parameters optimized for HIV intra-host diversity:
 
-- **Variant frequency threshold:** `0.01`: Variants are called if their allele frequency is at least 1%, allowing detection of minority variants relevant for resistance analysis.
+- **Variant frequency threshold:** `0.01` (`--min_allele_freq_variants`): Variants are called if their allele frequency is at least 1%, allowing detection of minority variants relevant for resistance analysis.
 - **Minimum base quality:** `30`: Ensures reliability of detected variants.
-- **Minimum depth of coverage:** `50`: Matches the minimum coverage used in HIVdb protocols to support robust variant calling.
+- **Minimum depth of coverage:** `50`(`--min_depth_variants`): Matches the minimum coverage used in HIVdb protocols to support robust variant calling.
 
 _Consensus generation_
 
-Consensus sequences are generated using **iVar consensus**, which supports ambiguous nucleotide codes, a key feature for HIV resistance interpretation tools.  
+Consensus sequences are generated using **iVar consensus**, which supports ambiguous nucleotide codes, a key feature for HIV resistance interpretation tools.
 The parameters are defined as follows:
 
-- **Frequency threshold:** `0.9`: A variant is included in the consensus until a position's allele frequency is representing at least 90% of the allele frequency. This means that variants with frequencies below 50% may still be incorporated if necessary to achieve the 90% threshold in a given position.
+- **Frequency threshold:** `0.9` (`--min_allele_freq_consensus`): A variant is included in the consensus until a position's allele frequency is representing at least 90% of the allele frequency. This means that variants with frequencies below 50% may still be incorporated if necessary to achieve the 90% threshold in a given position.
 - **Minimum base quality:** `30`
-- **Minimum depth of coverage:** `50`
-- **Low coverage regions:**: Positions with fewer than 10 reads are masked as `N`.
+- **Minimum depth of coverage:** `50` (`--min_depth_consensus`): Positions with fewer than 50 reads are masked as `N`.
 
-The user can change this configuration by providing a custom config file with `-c` param. This config file should contain this piece of code with the specific configuration for `IVAR_VARIANTS` and `IVAR_CONSENSUS`. `RESISTANCE_REPORT`'s `ext.args2` should be the same as `IVAR_CONSENSUS`'s `ext.args` for the final report to contain the appropriate information.
+These thresholds can be changed with the `--min_allele_freq_variants`, `--min_depth_variants`, `--min_allele_freq_consensus` and `--min_depth_consensus` parameters, provided on the command line or in a `-params-file` (not in a `-c` config file). The same values are passed automatically to `IVAR_VARIANTS`, `IVAR_CONSENSUS`, `RESISTANCE_TABLES` and `RESISTANCE_REPORT`, so the final report always reflects the settings used. For example:
 
 ```bash
-process {
-    withName: 'IVAR_CONSENSUS' {
-        ext.args = '-t 0.9 -q 30 -m 50 -n N'
-    }
-    withName: 'IVAR_VARIANTS' {
-        ext.args = '-t 0.01 -q 30 -m 50'
-    }
-    withName: 'RESISTANCE_REPORT' {
-        ext.args2 = '-t 0.9 -q 30 -m 50 -n N'
-    }
-}
+nextflow run nf-core/viralrecon \
+    -profile hiv,docker \
+    --input samplesheet.csv \
+    --outdir <OUTDIR> \
+    --min_allele_freq_variants 0.05 \
+    --min_depth_variants 100 \
+    --min_allele_freq_consensus 0.75 \
+    --min_depth_consensus 100
 ```
 
 ### HIV resistance detection protocol
@@ -510,7 +465,7 @@ It allows laboratories to generate **HIV-1 drug resistance predictions locally**
 
 Within the HIV module of `nf-core/viralrecon`, sierra-local is executed using the consensus .FASTA file generated for each sample. The output is a `.json` file containing the main resistance data.
 
-However, sierra-local operates at the **codon level**, and its JSON output does not include **codon-level frequencies** or **codon depth information**.  
+However, sierra-local operates at the **codon level**, and its JSON output does not include **codon-level frequencies** or **codon depth information**.
 These additional metrics are crucial for resistance reporting and neeed consistency with other viralrecon outputs, which are based on nucleotide-level variant calls.
 
 #### **2. Codon-level frequency analysis with codfreq**
@@ -523,10 +478,10 @@ The modified version of codfreq produces a codon frequency table in the _CodFreq
 | :-------------------- | :------------------------------------------------------------------ |
 | `gene`                | HIV gene (PR, RT, or IN)                                            |
 | `position`            | Codon position at protein level                                     |
-| `total`               | Total reads covering that position (tiplet)                         |
+| `total`               | Total reads covering that position (triplet)                         |
 | `codon`               | Nucleotide triplet or INDELS                                        |
 | `count`               | Total reads supporting that codon                                   |
-| `total_quality_score` | Qualituy score of that codon assigned by codfreq                    |
+| `total_quality_score` | Quality score of that codon assigned by codfreq                    |
 | `aa_codon`            | If the codon is multiple of 3, the corresponding aminoacid sequence |
 
 This format enables codon-level analysis of intra-sample diversity.
@@ -549,7 +504,7 @@ This automated workflow guarantees that the codfreq JSON file always matches the
 
 #### **4. Integration of codfreq with mapped reads**
 
-Once the annotation JSON is generated, the **mapped BAM files** and the **codfreq JSON** are processed using a **modified version of codfreq** within the pipeline.  
+Once the annotation JSON is generated, the **mapped BAM files** and the **codfreq JSON** are processed using a **modified version of codfreq** within the pipeline.
 This version has been adapted to work seamlessly with `nf-core/viralrecon` output formats and file structures.
 
 The result is a set of `.codfreq` tables containing codon-level read frequencies for PR, RT, and IN genes, harmonized with the annotation used by Sierra-local.
