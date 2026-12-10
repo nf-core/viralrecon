@@ -350,13 +350,59 @@ We recommend adding the following line to your environment to limit this (typica
 NXF_OPTS='-Xms1g -Xmx4g'
 ```
 
-## Enterovirus
+## Different virus usage examples and documentation
+
+### SARS-CoV-2 for Illumina sequencing using artic amplicon primer enrichment
+
+The following configuration has been used successfully for SARS-CoV-2 Illumina amplicon data. It calls variants with iVar, generates the consensus with BCFtools, and skips de novo assembly. Paper references where viralrecon has been used succesfully to generate the SARS-CoV-2 genomes: [Garcia-Vidal, Carolina et al. 2022](https://pubmed.ncbi.nlm.nih.gov/35308337/), [Díez-Fuertes, Francisco et al., 2021](https://pubmed.ncbi.nlm.nih.gov/33127745/).
+
+This is an example of a standard pipeline run, not a separate profile, where the `-c` option is for Nextflow configuration such as process containers; pipeline parameters belong in `params.yaml` or on the command line.
+
+```console
+nextflow run main.nf \
+    -c viralrecon.config \
+    -params-file params.yaml \
+    -profile <conda,singularity,docker> \
+    --input samplesheet.csv \
+    --outdir viralrecon \
+    --platform 'illumina' \
+    --trim_primers \
+    --genome 'MN908947.3' \
+    --primer_set 'artic' \
+    --primer_set_version 3 \
+    --nextclade_dataset_tag <latest> \
+    --variant_caller 'ivar' \
+    --consensus_caller 'bcftools' \
+    --skip_assembly \
+    -resume
+```
+
+We suggest to use latest container builds for Pangolin or Nextclade and provide them through `viralrecon.config`. For example, for the singularity images:
+
+```groovy title="viralrecon.config"
+process {
+    withName: 'PANGOLIN_RUN' {
+        container = 'https://depot.galaxyproject.org/singularity/pangolin:4.4--pyhdfd78af_1'
+    }
+    withName: 'PANGOLIN_UPDATEDATA' {
+        container = 'https://depot.galaxyproject.org/singularity/pangolin:4.4--pyhdfd78af_1'
+    }
+    withName: 'NEXTCLADE_DATASETGET' {
+        container = 'https://depot.galaxyproject.org/singularity/nextclade:3.30.0--h9ee0642_0'
+    }
+    withName: 'NEXTCLADE_RUN' {
+        container = 'https://depot.galaxyproject.org/singularity/nextclade:3.30.0--h9ee0642_0'
+    }
+}
+```
+
+### Enterovirus
 
 `nf-core/viralrecon` has been extended to support **Enterovirus typing** through optimized BLASTN searches with taxonomic ID filtering.
 
 The goal of this addition is to enable rapid and accurate **Enterovirus strain/genotype identification** directly from consensus sequences in the de novo assembly track, reducing BLASTN runtime while maintaining high typing accuracy.
 
-### Enterovirus profile and recommended params
+#### Enterovirus profile and recommended params
 
 The Enterovirus profile introduces specific adjustments compared to a standard `viralrecon` run, primarily to optimize **strain/genotype typing**.
 
@@ -393,7 +439,7 @@ Users may provide their **own custom reference genomes** using the parameters:
 --gff   <path_to_annotation.gff>
 ```
 
-## HIV
+### HIV
 
 `nf-core/viralrecon` has been optimized to support **HIV genome reconstruction and resistance detection**.
 
@@ -401,13 +447,13 @@ This implementation takes inspiration from the parameterization used in the [**H
 
 The goal is to adapt the viralrecon framework to ensure accurate minor variant calling, reliable consensus sequence generation, and compatibility with resistance analysis tools for HIV.
 
-### HIV profile and recomended params
+#### HIV profile and recomended params
 
 The HIV profile (`-profile hiv`) introduces specific adjustments compared to a standard `viralrecon` run, mainly in the variant calling and consensus generation steps, to align with the requirements of HIV resistance interpretation pipelines.
 
 ⚠️ By default, de novo assembly is deactivated for HIV as the resistance detection is only performed for the consensus genome through mapping approach, which has been already benchmarked agains Stanford's [HIVdb](https://hivdb.stanford.edu/hivdb/by-reads/) results.
 
-#### **Reference genome**
+##### **Reference genome**
 
 The default reference used in the HIV config of `nf-core/viralrecon` is the one **derived from the codfreq JSON profile**. This reference has been specifically generated from the [codfreq .json profile](https://github.com/hivdb/codfreq/blob/main/profiles/HIV1.json). By aligning to this codfreq-based reference, the resulting codon frequencies and codon coverages are directly comparable to those produced by [**HIVdb**](https://hivdb.stanford.edu/hivdb/by-reads/), ensuring accurate interpretation of resistance data.
 
@@ -424,14 +470,14 @@ When a custom reference is supplied, all variant calling, consensus generation, 
 
 > **Important**: When performing HIV resistance detection, an annotation file (.gff) is mandatory. The GFF file is required to correctly annotate the pol gene regions (PR, RT and IN), which are essential for both sierra-local and codfreq analyses.
 
-#### **Available genome options**
+##### **Available genome options**
 
 Two HIV genome references are distributed with viralrecon and can be selected using the `--genome` parameter:
 
 - `--genome codfreq`: The codfreq-derived reference (DEFAULT), generated from the original codfreq JSON annotation files. This reference ensures that codon-level frequency tables and coverage results are fully compatible with HIVdb and sierra-local resistance prediction outputs.
 - `--genome 'NC_001802.1'`: nextclade refeence, based on NC_001802.1 (HXB2 genome, K03455), the reference used by Nextclade for HIV-1 analysis.
 
-#### **HIV-specific parameters**
+##### **HIV-specific parameters**
 
 The following parameters have been added to handle **HIV resistance detection** and related tools.
 
@@ -446,7 +492,7 @@ The following parameters have been added to handle **HIV resistance detection** 
   - **`sdrms_csv`**: Path to the CSV file used to define SDRM mutations. Updated files can be found [here](https://github.com/hivdb/hivfacts/tree/main/data/) with the `sdrms_hiv1.csv` name.
   - **`mutation_csv`**: Path to the CSV file defining mutation types. Updated files can be found [here](https://github.com/hivdb/hivfacts/tree/main/data/) with the `mutation-type-pairs_hiv1.csv` name.
 
-#### **Nextclade configuration**
+##### **Nextclade configuration**
 
 The following default parameters are used in the `--genome codfreq` and `--genome 'NC_001802.1'` for **Nextclade HIV-1 analysis**. Make sure to update `nextclade_dataset_tag` to the latest one so the pipeline can download it.
 
@@ -456,7 +502,7 @@ nextclade_dataset_name = 'neherlab/hiv-1'
 nextclade_dataset      = false
 ```
 
-#### **HIV-specific configuration**
+##### **HIV-specific configuration**
 
 When using `--genome 'codfreq'` or `--genome 'NC_001802.1'` or `--perform_hiv_resistance`, which are activated in the `-profile hiv` configuration, the following configuration is activated by default.
 
@@ -494,13 +540,13 @@ process {
 }
 ```
 
-### HIV resistance detection protocol
+#### HIV resistance detection protocol
 
 The detection of HIV drug resistance in `nf-core/viralrecon` is performed using the [**sierra-local**](https://github.com/PoonLab/sierra-local/) software, complemented with codon-level frequency analysis generated by a modified version of [**codfreq**](https://github.com/hivdb/codfreq/).
 
 This integrated approach ensures that both **mutation interpretation** and **codon frequency information** are available for downstream resistance reporting.
 
-#### **1. Sierra-local: HIV resistance prediction**
+##### **1. Sierra-local: HIV resistance prediction**
 
 [**sierra-local**](https://github.com/PoonLab/sierra-local/) is a Python3 implementation of the [Stanford University HIV Drug Resistance Database](https://hivdb.stanford.edu/) (HIVdb) [Sierra web service](https://hivdb.stanford.edu/page/webservice/).
 
@@ -513,7 +559,7 @@ Within the HIV module of `nf-core/viralrecon`, sierra-local is executed using th
 However, sierra-local operates at the **codon level**, and its JSON output does not include **codon-level frequencies** or **codon depth information**.  
 These additional metrics are crucial for resistance reporting and neeed consistency with other viralrecon outputs, which are based on nucleotide-level variant calls.
 
-#### **2. Codon-level frequency analysis with codfreq**
+##### **2. Codon-level frequency analysis with codfreq**
 
 To obtain codon frequency information, `nf-core/viralrecon` integrates a modified version of [**codfreq**](https://github.com/hivdb/codfreq/) tool.
 
@@ -533,7 +579,7 @@ This format enables codon-level analysis of intra-sample diversity.
 
 However, codfreq requires a **custom JSON file** that describes the HIV gene structure (PR, RT, and IN). To generate this JSON dynamically according to the user’s selected reference genome, several preprocessing steps are performed.
 
-#### **3. Generation of codfreq annotation JSON**
+##### **3. Generation of codfreq annotation JSON**
 
 The generation of the required JSON file for codfreq involves the following steps:
 
@@ -547,14 +593,14 @@ The generation of the required JSON file for codfreq involves the following step
 
 This automated workflow guarantees that the codfreq JSON file always matches the user-defined HIV reference, maintaining compatibility with both sierra-local and the consensus sequence data.
 
-#### **4. Integration of codfreq with mapped reads**
+##### **4. Integration of codfreq with mapped reads**
 
 Once the annotation JSON is generated, the **mapped BAM files** and the **codfreq JSON** are processed using a **modified version of codfreq** within the pipeline.  
 This version has been adapted to work seamlessly with `nf-core/viralrecon` output formats and file structures.
 
 The result is a set of `.codfreq` tables containing codon-level read frequencies for PR, RT, and IN genes, harmonized with the annotation used by Sierra-local.
 
-#### **5. Integration and final reporting**
+##### **5. Integration and final reporting**
 
 Finally, the outputs from **sierra-local** (`.json`) and **codfreq** (`.codfreq`) are merged to produce custom HIV resistance summary tables.
 
