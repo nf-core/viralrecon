@@ -464,7 +464,7 @@ def getMeanReadLength(fastq_files) {
     def files = fastq_files instanceof Collection ? fastq_files : [fastq_files]
 
     files.each { fastq ->
-        def input_stream = new File(fastq.toString()).newInputStream()
+        def input_stream = java.nio.file.Files.newInputStream(file(fastq))
         if (fastq.toString().endsWith('.gz')) {
             input_stream = new java.util.zip.GZIPInputStream(input_stream)
         }
@@ -504,7 +504,7 @@ def getFastpRead1MeanLength(json_file) {
 // Calculate the total nucleotide length of a reference from its FAI index
 //
 def getReferenceLength(fai_file) {
-    return new File(fai_file.toString()).readLines().sum { line -> line.split('\t')[1].toLong() }
+    return java.nio.file.Files.readAllLines(file(fai_file)).sum { line -> line.split('\t')[1].toLong() }
 }
 
 //
