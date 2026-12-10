@@ -509,6 +509,32 @@ process {
 }
 ```
 
+### Other arboviruses: CHIKV, DENV, MAYV, OROV and related viruses
+
+This is a general reference-based workflow template for Illumina metagenomic data; it is not a virus-specific profile or a claim that every virus has been validated with these settings. Provide a FASTA reference and matching GFF annotation for the virus being analysed. If a reference is available through `--genome`, use that parameter instead of `--fasta` and `--gff`.
+
+When a clear, well-defined reference genome is available, de novo assembly is skipped and reads are analysed by mapping to that reference. The example calls variants and generates a consensus, while also skipping tools that may not have a dataset for the selected virus. Remove `--skip_assembly` when de novo assembly is also needed, for example to recover sequence not adequately represented by the reference.
+
+```console
+nextflow run main.nf \
+    -profile <conda,singularity,docker> \
+    --input samplesheet.csv \
+    --outdir viralrecon \
+    --platform illumina \
+    --trim_primers=false \
+    --fasta <reference.fa> \
+    --gff <annotation.gff> \
+    --variant_caller ivar \
+    --consensus_caller bcftools \
+    --skip_assembly \
+    --skip_nextclade \
+    -resume
+```
+
+Only run Nextclade when a dataset is available for the virus and reference. In that case, remove `--skip_nextclade` and provide the matching dataset name and tag with `--nextclade_dataset_name` and `--nextclade_dataset_tag`. Pangolin and Freyja should likewise only be enabled when their datasets and analyses support the virus.
+
+For segmented viruses such as Oropouche virus (OROV), make sure the FASTA contains the segments being analysed and that the GFF uses matching contig names and coordinates.
+
 ### Enterovirus
 
 `nf-core/viralrecon` has been extended to support **Enterovirus typing** through optimized BLASTN searches with taxonomic ID filtering.
