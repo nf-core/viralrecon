@@ -356,7 +356,7 @@ NXF_OPTS='-Xms1g -Xmx4g'
 
 ### SARS-CoV-2 for Illumina sequencing using artic amplicon primer enrichment
 
-The following configuration has been used successfully for SARS-CoV-2 Illumina amplicon data. It calls variants with iVar, generates the consensus with BCFtools, and skips de novo assembly. Paper references where viralrecon has been used succesfully to generate the SARS-CoV-2 genomes: [Garcia-Vidal, Carolina et al. 2022](https://pubmed.ncbi.nlm.nih.gov/35308337/), [Díez-Fuertes, Francisco et al., 2021](https://pubmed.ncbi.nlm.nih.gov/33127745/).
+The following configuration has been used successfully for SARS-CoV-2 Illumina amplicon data. It calls variants with iVar, generates the consensus with BCFtools, and skips de novo assembly. Paper references where viralrecon has been used successfully to generate the SARS-CoV-2 genomes: [Garcia-Vidal, Carolina et al. 2022](https://pubmed.ncbi.nlm.nih.gov/35308337/), [Díez-Fuertes, Francisco et al., 2021](https://pubmed.ncbi.nlm.nih.gov/33127745/).
 
 This is an example of a standard pipeline run, not a separate profile, where the `-c` option is for Nextflow configuration such as process containers; pipeline parameters belong in `params.yaml` or on the command line.
 
@@ -400,7 +400,7 @@ process {
 
 ### West Nile virus for Illumina sequencing
 
-This example runs West Nile virus data with Illumina reads with **probe capture enrichment** using the NCIBI `JF719067.1` genome as reference for FASTA and GFF annotation. Since West Nile virus is not currently available as a built-in `--genome` option, provide both files explicitly with `--fasta` and `--gff`. We plan to make this genome available among the `--genome` options in the future. Paper references where viralrecon has been used succesfully to generate the WestNile virus genomes: [Ruiz-López, María José et al. 2023](https://pubmed.ncbi.nlm.nih.gov/38140614/), [Ruiz-López, María José et al. 2023](https://pubmed.ncbi.nlm.nih.gov/36851481/).
+This example runs West Nile virus data with Illumina reads with **probe capture enrichment** using the NCIB `JF719067.1` genome as reference for FASTA and GFF annotation. Since West Nile virus is not currently available as a built-in `--genome` option, provide both files explicitly with `--fasta` and `--gff`. We plan to make this genome available among the `--genome` options in the future. Paper references where viralrecon has been used successfully to generate the West Nile virus genomes: [Ruiz-López, María José et al. 2023](https://pubmed.ncbi.nlm.nih.gov/38140614/), [Ruiz-López, María José et al. 2023](https://pubmed.ncbi.nlm.nih.gov/36851481/).
 
 Run the pipeline with the reference, annotation, and samplesheet:
 
@@ -437,7 +437,7 @@ process {
 
 ### Monkeypox virus for Illumina sequencing
 
-The following configuration has been used for Monkeypox virus analysis with Illumina reads with **probe capture enrichment**. The MPXV genome is rich in homopolymer runs, so this run overrides the default FASTP arguments and omits `--trim_poly_x`. This is a FASTP option configured through `ext.args`, not a pipeline parameter to pass on the command line. The following Monkeypox references are available through `--genome`: `ON563414.3`, `MT903344.1`, and `NC_063383.1`. Paper references where viralrecon has been used succesfully to generate the MPXV virus genomes during the 2022 outbreak in Maspalomas, Spain: [Orviz, Eva et al. 2022](https://pubmed.ncbi.nlm.nih.gov/35830908/), [Monzón, Sara et al. 2024](https://pubmed.ncbi.nlm.nih.gov/38637500/).
+The following configuration has been used for Monkeypox virus analysis with Illumina reads with **probe capture enrichment**. The MPXV genome is rich in homopolymer runs, so this run overrides the default FASTP arguments and omits `--trim_poly_x`. This is a FASTP option configured through `ext.args`, not a pipeline parameter to pass on the command line. The following Monkeypox references are available through `--genome`: `ON563414.3`, `MT903344.1`, and `NC_063383.1`. Paper references where viralrecon has been used successfully to generate the MPXV virus genomes during the 2022 outbreak in Maspalomas, Spain: [Orviz, Eva et al. 2022](https://pubmed.ncbi.nlm.nih.gov/35830908/), [Monzón, Sara et al. 2024](https://pubmed.ncbi.nlm.nih.gov/38637500/).
 
 Run the pipeline using, for example, the `NC_063383.1` reference:
 
@@ -476,7 +476,7 @@ process {
 
 ### Hantavirus (Andes virus)
 
-This example runs Illumina **probe capture enrichment** sequencing for Andes virus (ANDV) during the 2026 Hondious outbreak. The `AND_VNRC_2018.fasta` and `ANDV_NRC_2018.gff` files form a compendium of the three ANDV NRC/2018 genome segments (GenBank accessions `MN258159.1`, `MN258192.1`, and `MN258226.1`). As this reference is not yet available as a built-in `--genome` option, provide the FASTA and GFF files explicitly. We plan to make it available through `--genome` in the future. Paper reference where viralrecon has been used succesfully to generate the Hantavirus genomes: [Oude Munnink, Bas B et al. 2026](https://pubmed.ncbi.nlm.nih.gov/43019393/) (Cases 10 and 13).
+This example runs Illumina **probe capture enrichment** sequencing for Andes virus (ANDV) during the 2026 Hondious outbreak. The `AND_VNRC_2018.fasta` and `ANDV_NRC_2018.gff` files form a compendium of the three ANDV NRC/2018 genome segments (GenBank accessions `MN258159.1`, `MN258192.1`, and `MN258226.1`). As this reference is not yet available as a built-in `--genome` option, provide the FASTA and GFF files explicitly. We plan to make it available through `--genome` in the future. Paper reference where viralrecon has been used successfully to generate the Hantavirus genomes: [Oude Munnink, Bas B et al. 2026](https://pubmed.ncbi.nlm.nih.gov/43019393/) (Cases 10 and 13).
 
 ```console
 nextflow run main.nf \
