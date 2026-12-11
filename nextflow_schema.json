@@ -29,13 +29,6 @@
                     "description": "NGS platform used to sequence the samples.",
                     "enum": ["illumina", "nanopore"]
                 },
-                "protocol": {
-                    "type": "string",
-                    "description": "Specifies the type of protocol used for sequencing. **DEPRECATED: use --trim_primers instead**.",
-                    "fa_icon": "fas fa-vials",
-                    "enum": ["metagenomic", "amplicon"],
-                    "hidden": true
-                },
                 "trim_primers": {
                     "type": "boolean",
                     "fa_icon": "fas fa-scissors",
@@ -117,7 +110,7 @@
                     "format": "file-path",
                     "mimetype": "text/plain",
                     "pattern": "^\\S+\\.bed(\\.gz)?$",
-                    "description": "If the '--protocol amplicon' parameter is provided then iVar is used, when working with Illumina data, to trim primer sequences after read alignment and before variant calling. This BED file will also be used by ARTIC minion for the same purpose (if using --mapper_nanopore artic), in the case of Nanopore data.",
+                    "description": "When --trim_primers true, iVar uses this BED file to trim primer sequences after Illumina read alignment and before variant calling. For Nanopore data, this BED file is used by ARTIC minion (--mapper_nanopore artic) and by ARTIC align_trim when primer trimming is enabled in the minimap2 workflow (--mapper_nanopore minimap2).",
                     "help_text": "For Illumina data, iVar uses the primer positions relative to the viral genome supplied in this file to soft clip primer sequences from a coordinate sorted BAM file. The same procedure is done by ARTIC's align_trim tool. When using iVar, the file can be in either BED6 or BED7 format, but it must be in BED7 format when running ARTIC minion with Nanopore data.\n\nBED6 (chrom, start, end, name, score, strand):\n\n```\nMN908947.3\t30\t54\tnCoV-2019_1_LEFT\t60\t-\nMN908947.3\t385\t410\tnCoV-2019_1_RIGHT\t60\t+\nMN908947.3\t320\t342\tnCoV-2019_2_LEFT\t60\t-\nMN908947.3\t704\t726\tnCoV-2019_2_RIGHT\t60\t+\n```\n\nBED7 (as above, plus a 7th column indicating the primer sequence):\n\n```\nMN908947.3\t30\t54\tnCoV-2019_1_LEFT\t60\t-\tACCAACCAACTTTCGATCTCTTGT\nMN908947.3\t385\t410\tnCoV-2019_1_RIGHT\t60\t+\tCATCTTTAAGATGTTGACGTGCCTC\nMN908947.3\t320\t342\tnCoV-2019_2_LEFT\t60\t-\tCTGTTTTACAGGTTCGCGACGT\nMN908947.3\t704\t726\tnCoV-2019_2_RIGHT\t60\t+\tTAAGGATCAGTGCCAAGCTCGT\n```",
                     "fa_icon": "fas fa-stream"
                 },
@@ -126,7 +119,7 @@
                     "format": "file-path",
                     "mimetype": "text/plain",
                     "pattern": "^\\S+\\.fn?a(sta)?(\\.gz)?$",
-                    "description": "If the '--protocol amplicon' parameter is provided then Cutadapt is used to trim primer sequences from FastQ files before de novo assembly.",
+                    "description": "When --trim_primers true, Cutadapt trims primer sequences from Illumina FASTQ files before de novo assembly.",
                     "help_text": "This file must contain amplicon primer sequences in Fasta format. An example is shown below:\n\n```\n>nCoV-2019_1_LEFT\nACCAACCAACTTTCGATCTCTTGT\n>nCoV-2019_1_RIGHT\nCATCTTTAAGATGTTGACGTGCCTC\n>nCoV-2019_2_LEFT\nCTGTTTTACAGGTTCGCGACGT\n>nCoV-2019_2_RIGHT\nTAAGGATCAGTGCCAAGCTCGT\n```",
                     "fa_icon": "fas fa-stream"
                 },
@@ -400,7 +393,7 @@
                 },
                 "skip_cutadapt": {
                     "type": "boolean",
-                    "description": "Skip the amplicon trimming step with Cutadapt when using --protocol amplicon.",
+                    "description": "Skip primer trimming with Cutadapt before de novo assembly when --trim_primers true.",
                     "fa_icon": "fas fa-fast-forward"
                 }
             },
@@ -415,7 +408,7 @@
                 "variant_caller": {
                     "type": "string",
                     "fa_icon": "fas fa-phone-volume",
-                    "description": "Specify which variant calling algorithm you would like to use. Available options are 'ivar' (default for '--protocol amplicon') and 'bcftools' (default for '--protocol metagenomic').",
+                    "description": "Specify which variant calling algorithm to use: 'ivar' or 'bcftools'. When unspecified, the workflow selects 'ivar' if --trim_primers true, otherwise 'bcftools'.",
                     "enum": ["ivar", "bcftools"]
                 },
                 "consensus_caller": {
@@ -493,7 +486,7 @@
                 "skip_ivar_trim": {
                     "type": "boolean",
                     "fa_icon": "fas fa-fast-forward",
-                    "description": "Skip iVar primer trimming step. Not recommended for --protocol amplicon."
+                    "description": "Skip iVar primer trimming. Not recommended for amplicon reads that still contain primer sequences."
                 },
                 "skip_markduplicates": {
                     "type": "boolean",

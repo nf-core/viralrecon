@@ -129,7 +129,7 @@ workflow VIRALRECON {
     if (params.platform == 'illumina') {
         checkPathParamList = [
             params.input, ch_genome_fasta, ch_genome_gff, params.bowtie2_index,
-            params.kraken2_db, params.primer_bed, params.primer_fasta,
+            params.kraken2_db, ch_primer_bed, params.primer_fasta,
             params.blast_db, params.spades_hmm, params.multiqc_config,
             params.freyja_barcodes, params.freyja_lineages_meta, params.freyja_lineages_topology, params.additional_annotation
         ]
@@ -150,7 +150,7 @@ workflow VIRALRECON {
     if (params.additional_annotation) { ch_additional_gtf = file(params.additional_annotation) } else { ch_additional_gtf = channel.empty()             }
     if (params.taxidlist)             { ch_taxidlist      = file(params.taxidlist)             } else { ch_taxidlist = []                               }
 
-    // If protocol amplicon you must provide primer set information
+    // Primer trimming before variant calling requires a primer BED file
     if (params.trim_primers && !params.skip_variants && !ch_primer_bed) {
         error("To perform variant calling in amplicon mode please provide a valid primer BED file e.g. '--primer_bed primers.bed'.")
     }

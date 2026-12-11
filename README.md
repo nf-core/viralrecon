@@ -68,8 +68,9 @@ A number of improvements were made to the pipeline recently, mainly with regard 
 7. Present QC and visualisation for raw read, alignment, assembly and variant calling results ([`MultiQC`](http://multiqc.info/))
 8. _HIV resistance detection_:
    1. Resistance detection ([sierra-local](https://github.com/PoonLab/sierra-local))
-   2. Custom annotation file generation ([liftoff](https://github.com/agshumate/Liftoff))
+   2. Custom annotation file generation ([liftoff](https://github.com/agshumate/Liftoff); _only when `--genome` is not `codfreq`_)
    3. Codon frequency calculation (custom python scripts adapted from [codfreq](https://github.com/hivdb/codfreq))
+   4. PR_RT and IN consensus fragment subtyping ([`Nextclade`](https://github.com/nextstrain/nextclade); _optional, `--split_hiv_fragments`_)
 
 ### Nanopore
 
@@ -172,7 +173,7 @@ nextflow run nf-core/viralrecon \
    -profile hiv,<docker/singularity/.../institute>
 ```
 
-If you want to know more about the paramenters and references in profile `hiv`, check the documentation in [usage](./docs/usage.md#hiv-profile-and-recomended-params).
+If you want to know more about the parameters and references in profile `hiv`, check the documentation in [usage](./docs/usage.md#hiv-profile-and-recommended-params).
 
 > [!WARNING]
 > Please provide pipeline parameters via the CLI or Nextflow `-params-file` option. Custom config files including those provided by the `-c` Nextflow option can be used to provide any configuration _**except for parameters**_; see [docs](https://nf-co.re/docs/running/run-pipelines#using-parameter-files).
@@ -196,7 +197,7 @@ You can find the default keys used to specify `--genome` in the [genomes config 
 - Genome associates primer sets
 - [Nextclade datasets](https://docs.nextstrain.org/projects/nextclade/en/latest/user/datasets.html)
 
-The Pangolin and Nextclade lineage and clade definitions change regularly as new SARS-CoV-2 lineages are discovered. For instructions to use more recent versions of lineage analysis tools like Pangolin and Nextclade please refer to the [updating containers](https://nf-co.re/viralrecon/usage#updating-containers) section in the usage docs.
+The Pangolin and Nextclade lineage and clade definitions change regularly as new SARS-CoV-2 lineages are discovered. For instructions to use more recent versions of lineage analysis tools like Pangolin and Nextclade please refer to the [custom containers](https://nf-co.re/viralrecon/usage#custom-containers) section in the usage docs.
 
 Where possible we are trying to collate links and settings for standard primer sets to make it easier to run the pipeline with standard keys; see [usage docs](https://nf-co.re/viralrecon/usage#illumina-primer-sets).
 
