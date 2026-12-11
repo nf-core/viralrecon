@@ -115,6 +115,7 @@ workflow NFCORE_VIRALRECON {
 
     emit:
     multiqc_report = VIRALRECON.out.multiqc_report // channel: /path/to/multiqc_report.html
+    min_mapped_reads_failures = VIRALRECON.out.min_mapped_reads_failures
 }
 
 /*
@@ -161,7 +162,8 @@ workflow {
         params.plaintext_email,
         params.outdir,
         params.monochrome_logs,
-        NFCORE_VIRALRECON.out.multiqc_report
+        NFCORE_VIRALRECON.out.multiqc_report,
+        NFCORE_VIRALRECON.out.min_mapped_reads_failures
     )
 }
 

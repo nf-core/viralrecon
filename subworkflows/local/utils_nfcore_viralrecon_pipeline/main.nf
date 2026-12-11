@@ -186,10 +186,12 @@ workflow PIPELINE_COMPLETION {
     outdir          //    path: Path to output directory where results will be published
     monochrome_logs // boolean: Disable ANSI colour codes in log output
     multiqc_report  //  string: Path to MultiQC report
+    min_mapped_reads_failures // channel: [sample ID, observed mapped reads, minimum mapped reads]
 
     main:
     summary_params = paramsSummaryMap(parameters_schema: "nextflow_schema.json")
     def multiqc_reports = multiqc_report.toList()
+    def mapped_reads_failures = min_mapped_reads_failures.toList()
 
     //
     // Completion email and summary
@@ -209,6 +211,15 @@ workflow PIPELINE_COMPLETION {
 
         completionSummary(monochrome_logs)
 
+        def failed_samples = mapped_reads_failures.isBound() ? mapped_reads_failures.getVal() : []
+        if (failed_samples) {
+            def failure_lines = failed_samples
+                .sort { a, b -> a[0] <=> b[0] }
+                .collect { failure ->
+                    "  - ${failure[0]}: minimum mapped reads threshold was ${failure[2]}; observed ${failure[1]} mapped reads"
+                }
+            log.info "Samples that failed min_mapped_reads:\n${failure_lines.join('\n')}"
+        }
     }
 
     workflow.onError {

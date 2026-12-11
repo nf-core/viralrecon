@@ -208,6 +208,7 @@ workflow VIRALRECON {
     def fail_mapped_reads  = [:]
     def pass_barcode_reads = [:]
     def fail_barcode_reads = [:]
+    def ch_min_mapped_reads_failures = channel.empty()
 
     //
     // SUBWORKFLOW: Uncompress and prepare reference genome files
@@ -411,6 +412,14 @@ workflow VIRALRECON {
                     [ meta, mapped, min_mapped_reads, pass ]
                 }
                 .set { ch_mapped_reads }
+
+                ch_min_mapped_reads_failures = ch_min_mapped_reads_failures.mix(
+                    ch_mapped_reads
+                        .filter { meta, mapped, min_mapped_reads, pass -> !pass }
+                        .map { meta, mapped, min_mapped_reads, _pass ->
+                            tuple(meta.id, mapped, min_mapped_reads)
+                        }
+                )
 
             ch_bam
                 .join(ch_mapped_reads, by: [0])
@@ -1149,6 +1158,14 @@ workflow VIRALRECON {
             }
             .set { ch_mapped_reads_nanopore }
 
+        ch_min_mapped_reads_failures = ch_min_mapped_reads_failures.mix(
+            ch_mapped_reads_nanopore
+                .filter { meta, mapped_reads, min_mapped_reads, pass -> !pass }
+                .map { meta, mapped_reads, min_mapped_reads, _pass ->
+                    tuple(meta.id, mapped_reads, min_mapped_reads)
+                }
+        )
+
         // Filter BAM files based on mapping threshold
         ch_bam
             .join(ch_mapped_reads_nanopore, by: [0])
@@ -1452,6 +1469,7 @@ workflow VIRALRECON {
 
     emit:
     multiqc_report = MULTIQC.out.report.toList() // channel: /path/to/multiqc_report.html
+    min_mapped_reads_failures = ch_min_mapped_reads_failures
 }
 
 /*
