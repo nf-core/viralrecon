@@ -408,8 +408,8 @@
                 "variant_caller": {
                     "type": "string",
                     "fa_icon": "fas fa-phone-volume",
-                    "description": "Specify which variant calling algorithm to use: 'ivar' or 'bcftools'. When unspecified, the workflow selects 'ivar' if --trim_primers true, otherwise 'bcftools'.",
-                    "enum": ["ivar", "bcftools"]
+                    "description": "Specify which variant calling algorithm to use: 'ivar', 'bcftools' or 'lofreq'. When unspecified, the workflow selects 'ivar' if --trim_primers true, otherwise 'bcftools'.",
+                    "enum": ["ivar", "bcftools", "lofreq"]
                 },
                 "consensus_caller": {
                     "type": "string",
