@@ -1,5 +1,5 @@
 //
-// HIV resistance detecton
+// HIV resistance detection
 //
 
 include { SIERRALOCAL                                        } from '../../../modules/local/sierralocal'

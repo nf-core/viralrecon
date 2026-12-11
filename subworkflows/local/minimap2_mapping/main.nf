@@ -48,7 +48,7 @@ workflow MINIMAP2_MAPPING {
 
     ch_minimap_bam = channel.empty()
 
-    if (params.protocol == 'amplicon'){
+    if (params.trim_primers){
 
         ch_input_bam_aligntrim = MINIMAP2_ALIGN.out.bam
             .join(MINIMAP2_ALIGN.out.index, by: [0])
