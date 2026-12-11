@@ -6,13 +6,13 @@
                     "python": "3.9.23"
                 },
                 "BCFTOOLS_QUERY": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_SORT": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BOWTIE2_ALIGN": {
                     "bowtie2": "2.5.5",
@@ -44,7 +44,7 @@
                     "python": "3.13.2"
                 },
                 "HTSLIB_BGZIPTABIX": {
-                    "htslib": 1.24,
+                    "htslib": 1.25,
                     "xz": "5.8.3"
                 },
                 "IVAR_CONSENSUS": {
@@ -57,7 +57,7 @@
                     "python": "3.13.2"
                 },
                 "KRAKEN2_KRAKEN2": {
-                    "kraken2": "2.1.6",
+                    "kraken2": "2.17.2",
                     "pigz": 2.8
                 },
                 "LIFTOFF": {
@@ -93,7 +93,7 @@
                     "python": "3.13.2"
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT": {
                     "samtools": 1.25
@@ -123,7 +123,7 @@
                     "snpsift": 4.3
                 },
                 "UNTAR_KRAKEN2_DB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "nf-core/viralrecon": "v3.1.0dev"
@@ -597,9 +597,9 @@
                 "SRR6937100.sorted.bam.flagstat:md5,b88b08adf1023728068d0d7b7a10facf",
                 "SRR6937100.sorted.bam.idxstats:md5,622095b9a86cb608aac5da2d268c4d55",
                 "SRR6937100.sorted.bam.stats:md5,7203e905a3668e336d44f41740adc75d",
-                "DRR030302.bcftools_stats.txt:md5,6518944903313be197a5b009006932dd",
-                "SRR4071760.bcftools_stats.txt:md5,56c1e08cfe81e4a6e4e6bff4b5dbc9b2",
-                "SRR6937100.bcftools_stats.txt:md5,6a07bfe20cb40e81b2177cc24a060fc5",
+                "DRR030302.bcftools_stats.txt:md5,6fa90e4df527a9ac10f41a6d78f580bf",
+                "SRR4071760.bcftools_stats.txt:md5,b2af6b8bc1f6683c3f23a40e50a7f03e",
+                "SRR6937100.bcftools_stats.txt:md5,48a52f15e2304f885e897d7598502f0d",
                 "DRR030302.IN.fa:md5,9a4d9aefa34811588275eccacdb848fd",
                 "DRR030302.PR_RT.fa:md5,cb91daa79282eea6cc93dfecbd91e571",
                 "DRR030302.consensus.fa:md5,9f628ab2c1f2347aa8a176429d10c112",
@@ -641,9 +641,9 @@
                 "DRR030302.variant_counts.log:md5,870132c7920b47c3ef6a6e8a2f3a417a",
                 "SRR4071760.variant_counts.log:md5,66a253121f15c8920921671c869d8714",
                 "SRR6937100.variant_counts.log:md5,236b6e11ca54612af5e22c6ce9f63355",
-                "DRR030302.snpeff.bcftools_stats.txt:md5,44503aab15900268a657d064c38d2d27",
-                "SRR4071760.snpeff.bcftools_stats.txt:md5,f92e3d7183e3db36dc926119ffbd7ca4",
-                "SRR6937100.snpeff.bcftools_stats.txt:md5,1bda3e5aa2df383a000d7962f8fe96b0"
+                "DRR030302.snpeff.bcftools_stats.txt:md5,de6a51835f82df3f51a2ffd8f852604c",
+                "SRR4071760.snpeff.bcftools_stats.txt:md5,6595a2da9e7ea0be53c5dd6a4abe870d",
+                "SRR6937100.snpeff.bcftools_stats.txt:md5,145eb925f400a7ad6f879f76bc9193cd"
             ],
             {
                 "variants/ivar/DRR030302.vcf.gz": 1055,
@@ -654,7 +654,7 @@
                 "variants/ivar/snpeff/SRR6937100.snpeff.vcf.gz": 31
             }
         ],
-        "timestamp": "2026-12-09T10:58:00.094958869",
+        "timestamp": "2026-12-11T12:31:54.68665878",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -667,13 +667,13 @@
                     "python": "3.9.23"
                 },
                 "BCFTOOLS_QUERY": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_SORT": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BOWTIE2_ALIGN": {
                     "bowtie2": "2.5.5",
@@ -699,7 +699,7 @@
                     "python": "3.13.2"
                 },
                 "HTSLIB_BGZIPTABIX": {
-                    "htslib": 1.24,
+                    "htslib": 1.25,
                     "xz": "5.8.3"
                 },
                 "IVAR_CONSENSUS": {
@@ -712,7 +712,7 @@
                     "python": "3.13.2"
                 },
                 "KRAKEN2_KRAKEN2": {
-                    "kraken2": "2.1.6",
+                    "kraken2": "2.17.2",
                     "pigz": 2.8
                 },
                 "MAKE_VARIANTS_LONG_TABLE": {
@@ -742,7 +742,7 @@
                     "python": "3.13.2"
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT": {
                     "samtools": 1.25
@@ -772,7 +772,7 @@
                     "snpsift": 4.3
                 },
                 "UNTAR_KRAKEN2_DB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "nf-core/viralrecon": "v3.1.0dev"
@@ -1232,9 +1232,9 @@
                 "SRR6937100.sorted.bam.flagstat:md5,884eda3ffcbee5c84a59a71ae138e6b2",
                 "SRR6937100.sorted.bam.idxstats:md5,e224704bd96b929c0a93d60c871ffaee",
                 "SRR6937100.sorted.bam.stats:md5,547cc965bf0c31106f1a6ec3a6610c3b",
-                "DRR030302.bcftools_stats.txt:md5,99b5cf822427df2657b2e1009bcd3f28",
-                "SRR4071760.bcftools_stats.txt:md5,043c77012f8107e9da9d9dad232ed1f3",
-                "SRR6937100.bcftools_stats.txt:md5,7e339cd492aa69984060bee7d07d1b79",
+                "DRR030302.bcftools_stats.txt:md5,64519ab54136facc01d1c2a6cfdf654b",
+                "SRR4071760.bcftools_stats.txt:md5,68147c8d75edc19ec0b1e2ce93d164e9",
+                "SRR6937100.bcftools_stats.txt:md5,db988ce16571818e8d7cd1a3df188461",
                 "DRR030302.consensus.fa:md5,f4a41360a6aef9eb450a0387b77a742d",
                 "SRR4071760.consensus.fa:md5,12ed4b25ae57de9c577a79cd88169cc2",
                 "SRR6937100.consensus.fa:md5,4871c6fc43180b64b6935bcbd31c25ab",
@@ -1263,9 +1263,9 @@
                 "DRR030302.variant_counts.log:md5,63145bddb440c9ec91677c4148d99b25",
                 "SRR4071760.variant_counts.log:md5,f0d877c9022632eb41004166bb14b8bf",
                 "SRR6937100.variant_counts.log:md5,236b6e11ca54612af5e22c6ce9f63355",
-                "DRR030302.snpeff.bcftools_stats.txt:md5,7313aafba216715ebbbf1612f087324d",
-                "SRR4071760.snpeff.bcftools_stats.txt:md5,6f5cb9efcbcacb68ce976d22285cfce3",
-                "SRR6937100.snpeff.bcftools_stats.txt:md5,a242a628ced53f56bcdfa63d46084451"
+                "DRR030302.snpeff.bcftools_stats.txt:md5,66d576699bbb392db39402ce7a927a83",
+                "SRR4071760.snpeff.bcftools_stats.txt:md5,1877cef513c6990a4958d7f6888fb532",
+                "SRR6937100.snpeff.bcftools_stats.txt:md5,374a907e3f9fde24a092942e5ebdb83c"
             ],
             {
                 "variants/ivar/DRR030302.vcf.gz": 1021,
@@ -1276,7 +1276,7 @@
                 "variants/ivar/snpeff/SRR6937100.snpeff.vcf.gz": 31
             }
         ],
-        "timestamp": "2026-12-09T10:59:49.12880753",
+        "timestamp": "2026-12-11T12:33:33.867590505",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -1289,13 +1289,13 @@
                     "python": "3.9.23"
                 },
                 "BCFTOOLS_QUERY": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_SORT": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BOWTIE2_ALIGN": {
                     "bowtie2": "2.5.5",
@@ -1327,7 +1327,7 @@
                     "python": "3.13.2"
                 },
                 "HTSLIB_BGZIPTABIX": {
-                    "htslib": 1.24,
+                    "htslib": 1.25,
                     "xz": "5.8.3"
                 },
                 "IVAR_CONSENSUS": {
@@ -1340,7 +1340,7 @@
                     "python": "3.13.2"
                 },
                 "KRAKEN2_KRAKEN2": {
-                    "kraken2": "2.1.6",
+                    "kraken2": "2.17.2",
                     "pigz": 2.8
                 },
                 "MAKE_VARIANTS_LONG_TABLE": {
@@ -1370,7 +1370,7 @@
                     "python": "3.13.2"
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT": {
                     "samtools": 1.25
@@ -1400,7 +1400,7 @@
                     "snpsift": 4.3
                 },
                 "UNTAR_KRAKEN2_DB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "nf-core/viralrecon": "v3.1.0dev"
@@ -1870,9 +1870,9 @@
                 "SRR6937100.sorted.bam.flagstat:md5,884eda3ffcbee5c84a59a71ae138e6b2",
                 "SRR6937100.sorted.bam.idxstats:md5,e224704bd96b929c0a93d60c871ffaee",
                 "SRR6937100.sorted.bam.stats:md5,547cc965bf0c31106f1a6ec3a6610c3b",
-                "DRR030302.bcftools_stats.txt:md5,99b5cf822427df2657b2e1009bcd3f28",
-                "SRR4071760.bcftools_stats.txt:md5,043c77012f8107e9da9d9dad232ed1f3",
-                "SRR6937100.bcftools_stats.txt:md5,7e339cd492aa69984060bee7d07d1b79",
+                "DRR030302.bcftools_stats.txt:md5,64519ab54136facc01d1c2a6cfdf654b",
+                "SRR4071760.bcftools_stats.txt:md5,68147c8d75edc19ec0b1e2ce93d164e9",
+                "SRR6937100.bcftools_stats.txt:md5,db988ce16571818e8d7cd1a3df188461",
                 "DRR030302.IN.fa:md5,9a4d9aefa34811588275eccacdb848fd",
                 "DRR030302.PR_RT.fa:md5,cb91daa79282eea6cc93dfecbd91e571",
                 "DRR030302.consensus.fa:md5,f4a41360a6aef9eb450a0387b77a742d",
@@ -1911,9 +1911,9 @@
                 "DRR030302.variant_counts.log:md5,63145bddb440c9ec91677c4148d99b25",
                 "SRR4071760.variant_counts.log:md5,f0d877c9022632eb41004166bb14b8bf",
                 "SRR6937100.variant_counts.log:md5,236b6e11ca54612af5e22c6ce9f63355",
-                "DRR030302.snpeff.bcftools_stats.txt:md5,7313aafba216715ebbbf1612f087324d",
-                "SRR4071760.snpeff.bcftools_stats.txt:md5,6f5cb9efcbcacb68ce976d22285cfce3",
-                "SRR6937100.snpeff.bcftools_stats.txt:md5,a242a628ced53f56bcdfa63d46084451"
+                "DRR030302.snpeff.bcftools_stats.txt:md5,66d576699bbb392db39402ce7a927a83",
+                "SRR4071760.snpeff.bcftools_stats.txt:md5,1877cef513c6990a4958d7f6888fb532",
+                "SRR6937100.snpeff.bcftools_stats.txt:md5,374a907e3f9fde24a092942e5ebdb83c"
             ],
             {
                 "variants/ivar/DRR030302.vcf.gz": 1021,
@@ -1924,7 +1924,7 @@
                 "variants/ivar/snpeff/SRR6937100.snpeff.vcf.gz": 31
             }
         ],
-        "timestamp": "2026-12-09T10:56:00.689019055",
+        "timestamp": "2026-12-11T12:29:57.880921511",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
