@@ -101,7 +101,7 @@ nextflow run nf-core/viralrecon \
 
 ## Primer BED file format
 
-As you may already know, one of nf-core/viralrecon's steps is primer trimming, using a BED file with primer coordinates. If you are running the pipeline in amplicon mode (`--trim_primers true`), you will then need to supply a BED file containing the primer positions by means of the `--primer_bed` parameter. This file is used by iVar for Illumina data and by `artic minion` for Nanopore data (if using `--mapper_nanopore artic`), but these two tools have different requirements:
+As you may already know, one of nf-core/viralrecon's steps is primer trimming, using a BED file with primer coordinates. If you are running the pipeline in trim primers mode (`--trim_primers`), you will then need to supply a BED file containing the primer positions by means of the `--primer_bed` parameter. This file is used by iVar for Illumina data and by `artic minion` for Nanopore data (if using `--mapper_nanopore artic`), but these two tools have different requirements:
 
 - **Illumina data**: iVar accepts the file in either BED6 or BED7 format. Only the first 6 columns (chrom, start, end, name, score, strand) are required to soft clip primer sequences from the aligned BAM file.
 - **Nanopore data**: `artic minion` requires the file to be in **BED7** format, since this is required at the same time by [primalbedtools' bedfiles.py](https://github.com/ChrisgKent/primalbedtools/blob/main/primalbedtools/bedfiles.py), which artic minion relies on for BED file processing. The 7th column indicates the primer sequence.
@@ -143,7 +143,7 @@ nextflow run nf-core/viralrecon \
     --input samplesheet.csv \
     --outdir <OUTDIR> \
     --platform illumina \
-    --trim_primers true \
+    --trim_primers \
     --genome 'MN908947.3' \
     --primer_set artic \
     --primer_set_version 3 \
@@ -162,7 +162,7 @@ nextflow run nf-core/viralrecon \
     --input samplesheet.csv \
     --outdir <OUTDIR> \
     --platform illumina \
-    --trim_primers true \
+    --trim_primers \
     --genome 'MN908947.3' \
     --primer_bed swift_primers.bed \
     --primer_left_suffix '_F' \
@@ -180,7 +180,7 @@ The typical command for running the pipeline is as follows:
 nextflow run nf-core/viralrecon --input samplesheet.csv --outdir <OUTDIR> --genome 'MN908947.3' -profile docker
 ```
 
-`--trim_primers` determines the default variant caller: `ivar` when `--trim_primers true` (amplicon data) and `bcftools` when `--trim_primers false` (metagenomic/shotgun or pre-trimmed data). We recommend also setting `--variant_caller` explicitly.
+`--trim_primers` determines the default variant caller: `ivar` when `--trim_primers` (amplicon primer data) and `bcftools` when `--trim_primers false` (metagenomic/shotgun or pre-trimmed data). We recommend also setting `--variant_caller` explicitly.
 
 This will launch the pipeline with the `docker` configuration profile. See below for more information about profiles.
 
