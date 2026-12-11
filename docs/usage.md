@@ -101,7 +101,7 @@ nextflow run nf-core/viralrecon \
 
 ## Primer BED file format
 
-As you may already know, one of nf-core/viralrecon's steps is primer trimming, using a BED file with primer coordinates. If you are running the pipeline in amplicon mode (`--trim_primers true`), you will then need to supply a BED file containing the primer positions by means of the `--primer_bed` parameter. This file is used by iVar for Illumina data and by `artic minion` for Nanopore data (if using `--mapper_nanopore artic`), but these two tools have different requirements:
+As you may already know, one of nf-core/viralrecon's steps is primer trimming, using a BED file with primer coordinates. If you are running the pipeline in trim primers mode (`--trim_primers`), you will then need to supply a BED file containing the primer positions by means of the `--primer_bed` parameter. This file is used by iVar for Illumina data and by `artic minion` for Nanopore data (if using `--mapper_nanopore artic`), but these two tools have different requirements:
 
 - **Illumina data**: iVar accepts the file in either BED6 or BED7 format. Only the first 6 columns (chrom, start, end, name, score, strand) are required to soft clip primer sequences from the aligned BAM file.
 - **Nanopore data**: `artic minion` requires the file to be in **BED7** format, since this is required at the same time by [primalbedtools' bedfiles.py](https://github.com/ChrisgKent/primalbedtools/blob/main/primalbedtools/bedfiles.py), which artic minion relies on for BED file processing. The 7th column indicates the primer sequence.
@@ -143,7 +143,7 @@ nextflow run nf-core/viralrecon \
     --input samplesheet.csv \
     --outdir <OUTDIR> \
     --platform illumina \
-    --trim_primers true \
+    --trim_primers \
     --genome 'MN908947.3' \
     --primer_set artic \
     --primer_set_version 3 \
@@ -162,7 +162,7 @@ nextflow run nf-core/viralrecon \
     --input samplesheet.csv \
     --outdir <OUTDIR> \
     --platform illumina \
-    --trim_primers true \
+    --trim_primers \
     --genome 'MN908947.3' \
     --primer_bed swift_primers.bed \
     --primer_left_suffix '_F' \
@@ -180,7 +180,7 @@ The typical command for running the pipeline is as follows:
 nextflow run nf-core/viralrecon --input samplesheet.csv --outdir <OUTDIR> --genome 'MN908947.3' -profile docker
 ```
 
-`--trim_primers` determines the default variant caller: `ivar` when `--trim_primers true` (amplicon data) and `bcftools` when `--trim_primers false` (metagenomic/shotgun or pre-trimmed data). We recommend also setting `--variant_caller` explicitly.
+`--trim_primers` determines the default variant caller: `ivar` when `--trim_primers` (amplicon primer data) and `bcftools` when `--trim_primers false` (metagenomic/shotgun or pre-trimmed data). We recommend also setting `--variant_caller` explicitly.
 
 This will launch the pipeline with the `docker` configuration profile. See below for more information about profiles.
 
@@ -352,7 +352,192 @@ We recommend adding the following line to your environment to limit this (typica
 NXF_OPTS='-Xms1g -Xmx4g'
 ```
 
-## HIV
+## Different virus usage examples and documentation
+
+### SARS-CoV-2 for Illumina sequencing using artic amplicon primer enrichment
+
+The following configuration has been used successfully for SARS-CoV-2 Illumina amplicon data. It calls variants with iVar, generates the consensus with BCFtools, and skips de novo assembly. Paper references where viralrecon has been used successfully to generate the SARS-CoV-2 genomes: [Garcia-Vidal, Carolina et al. 2022](https://pubmed.ncbi.nlm.nih.gov/35308337/), [Díez-Fuertes, Francisco et al., 2021](https://pubmed.ncbi.nlm.nih.gov/33127745/).
+
+This is an example of a standard pipeline run, not a separate profile, where the `-c` option is for Nextflow configuration such as process containers; pipeline parameters belong in `params.yaml` or on the command line.
+
+```console
+nextflow run main.nf \
+    -c viralrecon.config \
+    -params-file params.yaml \
+    -profile <conda,singularity,docker> \
+    --input samplesheet.csv \
+    --outdir viralrecon \
+    --platform 'illumina' \
+    --trim_primers \
+    --genome 'MN908947.3' \
+    --primer_set 'artic' \
+    --primer_set_version 3 \
+    --nextclade_dataset_tag <latest> \
+    --variant_caller 'ivar' \
+    --consensus_caller 'bcftools' \
+    --skip_assembly \
+    -resume
+```
+
+We suggest to use latest container builds for Pangolin or Nextclade and provide them through `viralrecon.config`. For example, for the singularity images:
+
+```groovy title="viralrecon.config"
+process {
+    withName: 'PANGOLIN_RUN' {
+        container = 'https://depot.galaxyproject.org/singularity/pangolin:4.4--pyhdfd78af_1'
+    }
+    withName: 'PANGOLIN_UPDATEDATA' {
+        container = 'https://depot.galaxyproject.org/singularity/pangolin:4.4--pyhdfd78af_1'
+    }
+    withName: 'NEXTCLADE_DATASETGET' {
+        container = 'https://depot.galaxyproject.org/singularity/nextclade:3.30.0--h9ee0642_0'
+    }
+    withName: 'NEXTCLADE_RUN' {
+        container = 'https://depot.galaxyproject.org/singularity/nextclade:3.30.0--h9ee0642_0'
+    }
+}
+```
+
+### West Nile virus for Illumina sequencing
+
+This example runs West Nile virus data with Illumina reads with **probe capture enrichment** using the NCIB `JF719067.1` genome as reference for FASTA and GFF annotation. Since West Nile virus is not currently available as a built-in `--genome` option, provide both files explicitly with `--fasta` and `--gff`. We plan to make this genome available among the `--genome` options in the future. Paper references where viralrecon has been used successfully to generate the West Nile virus genomes: [Ruiz-López, María José et al. 2023](https://pubmed.ncbi.nlm.nih.gov/38140614/), [Ruiz-López, María José et al. 2023](https://pubmed.ncbi.nlm.nih.gov/36851481/).
+
+Run the pipeline with the reference, annotation, and samplesheet:
+
+```console
+nextflow run main.nf \
+    -c viralrecon.config \
+    -profile <conda,singularity,docker> \
+    --input samplesheet.csv \
+    --outdir viralrecon \
+    --platform 'illumina' \
+    --trim_primers=false \
+    --fasta JF719067.1.fa \
+    --gff JF719067.1.gff \
+    --nextclade_dataset_tag <latest> \
+    --nextclade_dataset_name 'nextstrain/wnv/all-lineages' \
+    --variant_caller 'ivar' \
+    --consensus_caller 'bcftools' \
+    --skip_assembly \
+    -resume
+```
+
+These are the settings used in the `viralrecon.config`. We suggest to use latest container builds for Nextclade:
+
+```groovy title="viralrecon.config"
+process {
+    withName: 'NEXTCLADE_DATASETGET' {
+        container = 'https://depot.galaxyproject.org/singularity/nextclade:3.30.0--h9ee0642_0'
+    }
+    withName: 'NEXTCLADE_RUN' {
+        container = 'https://depot.galaxyproject.org/singularity/nextclade:3.30.0--h9ee0642_0'
+    }
+}
+```
+
+### Monkeypox virus for Illumina sequencing
+
+The following configuration has been used for Monkeypox virus analysis with Illumina reads with **probe capture enrichment**. The MPXV genome is rich in homopolymer runs, so this run overrides the default FASTP arguments and omits `--trim_poly_x`. This is a FASTP option configured through `ext.args`, not a pipeline parameter to pass on the command line. The following Monkeypox references are available through `--genome`: `ON563414.3`, `MT903344.1`, and `NC_063383.1`. Paper references where viralrecon has been used successfully to generate the MPXV virus genomes during the 2022 outbreak in Maspalomas, Spain: [Orviz, Eva et al. 2022](https://pubmed.ncbi.nlm.nih.gov/35830908/), [Monzón, Sara et al. 2024](https://pubmed.ncbi.nlm.nih.gov/38637500/).
+
+Run the pipeline using, for example, the `NC_063383.1` reference:
+
+```console
+nextflow run main.nf \
+    -c viralrecon.config \
+    -profile <conda,singularity,docker> \
+    --input samplesheet.csv \
+    --outdir viralrecon \
+    --platform illumina \
+    --trim_primers=false \
+    --genome 'NC_063383.1' \
+    --nextclade_dataset_tag <latest> \
+    --variant_caller ivar \
+    --consensus_caller bcftools \
+    --skip_assembly \
+    -resume
+```
+
+These are the settings used in the `viralrecon.config`. We suggest to use latest container builds for Nextclade:
+
+```groovy title="viralrecon.config"
+process {
+
+    withName: 'FASTP' {
+        ext.args = '--cut_front --cut_tail --cut_mean_quality 30 --qualified_quality_phred 30 --unqualified_percent_limit 10 --length_required 50'
+    }
+    withName: 'NEXTCLADE_DATASETGET' {
+        container = 'https://depot.galaxyproject.org/singularity/nextclade:3.30.0--h9ee0642_0'
+    }
+    withName: 'NEXTCLADE_RUN' {
+        container = 'https://depot.galaxyproject.org/singularity/nextclade:3.30.0--h9ee0642_0'
+    }
+}
+```
+
+### Hantavirus (Andes virus)
+
+This example runs Illumina **probe capture enrichment** sequencing for Andes virus (ANDV) during the 2026 Hondious outbreak. The `AND_VNRC_2018.fasta` and `ANDV_NRC_2018.gff` files form a compendium of the three ANDV NRC/2018 genome segments (GenBank accessions `MN258159.1`, `MN258192.1`, and `MN258226.1`). As this reference is not yet available as a built-in `--genome` option, provide the FASTA and GFF files explicitly. We plan to make it available through `--genome` in the future. Paper reference where viralrecon has been used successfully to generate the Hantavirus genomes: [Oude Munnink, Bas B et al. 2026](https://pubmed.ncbi.nlm.nih.gov/43019393/) (Cases 10 and 13).
+
+```console
+nextflow run main.nf \
+    -c viralrecon.config \
+    -profile <conda,singularity,docker> \
+    --input samplesheet.csv \
+    --outdir viralrecon \
+    --platform illumina \
+    --trim_primers=false \
+    --fasta AND_VNRC_2018.fasta \
+    --gff ANDV_NRC_2018.gff \
+    --nextclade_dataset_tag <latest> \
+    --nextclade_dataset_name 'nextstrain/orthohantavirus/andv/l' \
+    --variant_caller ivar \
+    --consensus_caller bcftools \
+    --skip_assembly \
+    --min_depth_variants 5 \
+    --min_depth_consensus 5 \
+    -resume
+```
+
+These are the settings used in the `viralrecon.config`. We suggest to use latest container builds for Nextclade:
+
+```groovy title="viralrecon.config"
+process {
+    withName: 'NEXTCLADE_DATASETGET' {
+        container = 'https://depot.galaxyproject.org/singularity/nextclade:3.30.0--h9ee0642_0'
+    }
+    withName: 'NEXTCLADE_RUN' {
+        container = 'https://depot.galaxyproject.org/singularity/nextclade:3.30.0--h9ee0642_0'
+    }
+}
+```
+
+### Other arboviruses: CHIKV, DENV, MAYV, OROV and related viruses
+
+This is a general reference-based workflow template for Illumina metagenomic data; it is not a virus-specific profile or a claim that every virus has been validated with these settings. Provide a FASTA reference and matching GFF annotation for the virus being analysed. If a reference is available through `--genome`, use that parameter instead of `--fasta` and `--gff`.
+
+When a clear, well-defined reference genome is available, de novo assembly is skipped and reads are analysed by mapping to that reference. The example calls variants and generates a consensus, while also skipping tools that may not have a dataset for the selected virus. Remove `--skip_assembly` when de novo assembly is also needed, for example to recover sequence not adequately represented by the reference.
+
+```console
+nextflow run main.nf \
+    -profile <conda,singularity,docker> \
+    --input samplesheet.csv \
+    --outdir viralrecon \
+    --platform illumina \
+    --trim_primers=false \
+    --fasta <reference.fa> \
+    --gff <annotation.gff> \
+    --variant_caller ivar \
+    --consensus_caller bcftools \
+    --skip_assembly \
+    --skip_nextclade \
+    -resume
+```
+
+Only run Nextclade when a dataset is available for the virus and reference. In that case, remove `--skip_nextclade` and provide the matching dataset name and tag with `--nextclade_dataset_name` and `--nextclade_dataset_tag`. Pangolin and Freyja should likewise only be enabled when their datasets and analyses support the virus.
+
+For segmented viruses such as Oropouche virus (OROV), make sure the FASTA contains the segments being analysed and that the GFF uses matching contig names and coordinates.
+
+### HIV
 
 `nf-core/viralrecon` has been optimized to support **HIV genome reconstruction and resistance detection**.
 
@@ -360,13 +545,13 @@ This implementation takes inspiration from the parameterization used in the [**H
 
 The goal is to adapt the viralrecon framework to ensure accurate minor variant calling, reliable consensus sequence generation, and compatibility with resistance analysis tools for HIV.
 
-### HIV profile and recommended params
+#### HIV profile and recommended params
 
 The HIV profile (`-profile hiv`) introduces specific adjustments compared to a standard `viralrecon` run, mainly in the variant calling and consensus generation steps, to align with the requirements of HIV resistance interpretation pipelines.
 
 ⚠️ By default, de novo assembly is deactivated for HIV as the resistance detection is only performed for the consensus genome through mapping approach, which has been already benchmarked against Stanford's [HIVdb](https://hivdb.stanford.edu/hivdb/by-reads/) results.
 
-#### **Reference genome**
+##### **Reference genome**
 
 The default reference used in the HIV config of `nf-core/viralrecon` is the one **derived from the codfreq JSON profile**. This reference has been specifically generated from the [codfreq .json profile](https://github.com/hivdb/codfreq/blob/main/profiles/HIV1.json). By aligning to this codfreq-based reference, the resulting codon frequencies and codon coverages are directly comparable to those produced by [**HIVdb**](https://hivdb.stanford.edu/hivdb/by-reads/), ensuring accurate interpretation of resistance data.
 
@@ -383,14 +568,14 @@ When a custom reference is supplied, all variant calling, consensus generation, 
 
 > **Important**: When performing HIV resistance detection, an annotation file (.gff) is mandatory. The GFF file is required to correctly annotate the pol gene regions (PR, RT and IN), which are essential for both sierra-local and codfreq analyses.
 
-#### **Available genome options**
+##### **Available genome options**
 
 Two HIV genome references are distributed with viralrecon and can be selected using the `--genome` parameter:
 
 - `--genome codfreq`: The codfreq-derived reference (DEFAULT), generated from the original codfreq JSON annotation files. This reference ensures that codon-level frequency tables and coverage results are fully compatible with HIVdb and sierra-local resistance prediction outputs.
 - `--genome 'NC_001802.1'`: nextclade reference, based on NC_001802.1 (HXB2 genome, K03455), the reference used by Nextclade for HIV-1 analysis.
 
-#### **HIV-specific parameters**
+##### **HIV-specific parameters**
 
 The following parameters have been added to handle **HIV resistance detection** and related tools.
 
@@ -405,7 +590,7 @@ The following parameters have been added to handle **HIV resistance detection** 
   - **`sdrms_csv`**: Path to the CSV file used to define SDRM mutations. Updated files can be found [here](https://github.com/hivdb/hivfacts/tree/main/data/) with the `sdrms_hiv1.csv` name.
   - **`mutation_csv`**: Path to the CSV file defining mutation types. Updated files can be found [here](https://github.com/hivdb/hivfacts/tree/main/data/) with the `mutation-type-pairs_hiv1.csv` name.
 
-#### **Nextclade configuration**
+##### **Nextclade configuration**
 
 The following default parameters are used in the `--genome codfreq` and `--genome 'NC_001802.1'` for **Nextclade HIV-1 analysis**. Make sure to update `nextclade_dataset_tag` to the latest one so the pipeline can download it.
 
@@ -415,7 +600,7 @@ nextclade_dataset_name = 'neherlab/hiv-1'
 nextclade_dataset      = false
 ```
 
-#### **HIV-specific configuration**
+##### **HIV-specific configuration**
 
 When using `--genome 'codfreq'` or `--genome 'NC_001802.1'` or `--perform_hiv_resistance`, which are activated in the `-profile hiv` configuration, the following configuration is activated by default.
 
@@ -449,13 +634,13 @@ nextflow run nf-core/viralrecon \
     --min_depth_consensus 100
 ```
 
-### HIV resistance detection protocol
+#### HIV resistance detection protocol
 
 The detection of HIV drug resistance in `nf-core/viralrecon` is performed using the [**sierra-local**](https://github.com/PoonLab/sierra-local/) software, complemented with codon-level frequency analysis generated by a modified version of [**codfreq**](https://github.com/hivdb/codfreq/).
 
 This integrated approach ensures that both **mutation interpretation** and **codon frequency information** are available for downstream resistance reporting.
 
-#### **1. Sierra-local: HIV resistance prediction**
+##### **1. Sierra-local: HIV resistance prediction**
 
 [**sierra-local**](https://github.com/PoonLab/sierra-local/) is a Python3 implementation of the [Stanford University HIV Drug Resistance Database](https://hivdb.stanford.edu/) (HIVdb) [Sierra web service](https://hivdb.stanford.edu/page/webservice/).
 
@@ -468,7 +653,7 @@ Within the HIV module of `nf-core/viralrecon`, sierra-local is executed using th
 However, sierra-local operates at the **codon level**, and its JSON output does not include **codon-level frequencies** or **codon depth information**.
 These additional metrics are crucial for resistance reporting and neeed consistency with other viralrecon outputs, which are based on nucleotide-level variant calls.
 
-#### **2. Codon-level frequency analysis with codfreq**
+##### **2. Codon-level frequency analysis with codfreq**
 
 To obtain codon frequency information, `nf-core/viralrecon` integrates a modified version of [**codfreq**](https://github.com/hivdb/codfreq/) tool.
 
@@ -488,7 +673,7 @@ This format enables codon-level analysis of intra-sample diversity.
 
 However, codfreq requires a **custom JSON file** that describes the HIV gene structure (PR, RT, and IN). To generate this JSON dynamically according to the user’s selected reference genome, several preprocessing steps are performed.
 
-#### **3. Generation of codfreq annotation JSON**
+##### **3. Generation of codfreq annotation JSON**
 
 The generation of the required JSON file for codfreq involves the following steps:
 
@@ -502,14 +687,14 @@ The generation of the required JSON file for codfreq involves the following step
 
 This automated workflow guarantees that the codfreq JSON file always matches the user-defined HIV reference, maintaining compatibility with both sierra-local and the consensus sequence data.
 
-#### **4. Integration of codfreq with mapped reads**
+##### **4. Integration of codfreq with mapped reads**
 
 Once the annotation JSON is generated, the **mapped BAM files** and the **codfreq JSON** are processed using a **modified version of codfreq** within the pipeline.
 This version has been adapted to work seamlessly with `nf-core/viralrecon` output formats and file structures.
 
 The result is a set of `.codfreq` tables containing codon-level read frequencies for PR, RT, and IN genes, harmonized with the annotation used by Sierra-local.
 
-#### **5. Integration and final reporting**
+##### **5. Integration and final reporting**
 
 Finally, the outputs from **sierra-local** (`.json`) and **codfreq** (`.codfreq`) are merged to produce custom HIV resistance summary tables.
 
