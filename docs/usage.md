@@ -545,7 +545,7 @@ This implementation takes inspiration from the parameterization used in the [**H
 
 The goal is to adapt the viralrecon framework to ensure accurate minor variant calling, reliable consensus sequence generation, and compatibility with resistance analysis tools for HIV.
 
-### HIV profile and recommended params
+#### HIV profile and recommended params
 
 The HIV profile (`-profile hiv`) introduces specific adjustments compared to a standard `viralrecon` run, mainly in the variant calling and consensus generation steps, to align with the requirements of HIV resistance interpretation pipelines.
 
