@@ -103,19 +103,19 @@ workflow VARIANTS_LOFREQ {
     )
 
     emit:
-    vcf_orig        = ch_vcf_tbi_stats.map{meta, vcf, _tbi, _stats -> [ meta, vcf]}                          // channel: [ val(meta), [ vcf ] ]
-    tbi_orig        = ch_vcf_tbi_stats.map{meta, _vcf, tbi, _stats -> [ meta, tbi]}                          // channel: [ val(meta), [ tbi ] ]
-    stats_orig      = ch_vcf_tbi_stats.map{meta, _vcf, _tbi, stats -> [ meta, stats]}                          // channel: [ val(meta), [ txt ] ]
+    vcf_orig        = ch_vcf_tbi_stats.map{meta, vcf, _tbi, _stats -> [ meta, vcf]}       // channel: [ val(meta), [ vcf ] ]
+    tbi_orig        = ch_vcf_tbi_stats.map{meta, _vcf, tbi, _stats -> [ meta, tbi]}       // channel: [ val(meta), [ tbi ] ]
+    stats_orig      = ch_vcf_tbi_stats.map{meta, _vcf, _tbi, stats -> [ meta, stats]}     // channel: [ val(meta), [ txt ] ]
 
-    vcf             = ch_lofreq_vcf                   // channel: [ val(meta), [ vcf.gz ] ]
-    tbi             = ch_lofreq_tbi                   // channel: [ val(meta), [ tbi ] ]
-    stats           = ch_lofreq_stats                 // channel: [ val(meta), [ txt ] ]
+    vcf             = ch_lofreq_vcf                                                       // channel: [ val(meta), [ vcf.gz ] ]
+    tbi             = ch_lofreq_tbi                                                       // channel: [ val(meta), [ tbi ] ]
+    stats           = ch_lofreq_stats                                                     // channel: [ val(meta), [ txt ] ]
 
-    snpeff_vcf      = VARIANTS_QC.out.snpeff_vcf       // channel: [ val(meta), [ vcf.gz ] ]
-    snpeff_tbi      = VARIANTS_QC.out.snpeff_tbi       // channel: [ val(meta), [ tbi ] ]
-    snpeff_stats    = VARIANTS_QC.out.snpeff_stats     // channel: [ val(meta), [ txt ] ]
-    snpeff_csv      = VARIANTS_QC.out.snpeff_csv       // channel: [ val(meta), [ csv ] ]
-    snpeff_txt      = VARIANTS_QC.out.snpeff_txt       // channel: [ val(meta), [ txt ] ]
-    snpeff_html     = VARIANTS_QC.out.snpeff_html      // channel: [ val(meta), [ html ] ]
-    snpsift_txt     = VARIANTS_QC.out.snpsift_txt      // channel: [ val(meta), [ txt ] ]
+    snpeff_vcf      = VARIANTS_QC.out.snpeff_vcf                                          // channel: [ val(meta), [ vcf.gz ] ]
+    snpeff_tbi      = VARIANTS_QC.out.snpeff_tbi                                          // channel: [ val(meta), [ tbi ] ]
+    snpeff_stats    = VARIANTS_QC.out.snpeff_stats                                        // channel: [ val(meta), [ txt ] ]
+    snpeff_csv      = VARIANTS_QC.out.snpeff_csv                                          // channel: [ val(meta), [ csv ] ]
+    snpeff_txt      = VARIANTS_QC.out.snpeff_txt                                          // channel: [ val(meta), [ txt ] ]
+    snpeff_html     = VARIANTS_QC.out.snpeff_html                                         // channel: [ val(meta), [ html ] ]
+    snpsift_txt     = VARIANTS_QC.out.snpsift_txt                                         // channel: [ val(meta), [ txt ] ]
 }
