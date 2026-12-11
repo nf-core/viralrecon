@@ -1013,13 +1013,13 @@
     "-profile test --consensus_caller lofreq": {
         "content": [
             {
-
+                
             },
             [
                 "pipeline_info"
             ],
             [
-
+                
             ]
         ],
         "timestamp": "2026-11-10T14:22:26.443647",
@@ -3313,7 +3313,7 @@
                 "multiqc_quast_quast_spades.yaml:md5,643e56cdc671346f027c8e713d9d76fd"
             ],
             {
-
+                
             }
         ],
         "timestamp": "2026-10-27T15:53:18.531950629",
@@ -3474,19 +3474,19 @@
                     "samtools": 1.24
                 },
                 "SAMTOOLS_FLAGSTAT": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_IDXSTATS": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_STATS": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SNPEFF_ANN": {
                     "snpeff": "5.0e"
@@ -3973,10 +3973,6 @@
                 "multiqc/summary_variants_metrics_mqc.csv",
                 "pipeline_info",
                 "pipeline_info/nf_core_viralrecon_software_mqc_versions.yml",
-                "samtools",
-                "samtools/SAMPLE1_PE.indelqual.bam.bai",
-                "samtools/SAMPLE2_PE.indelqual.bam.bai",
-                "samtools/SAMPLE3_SE.indelqual.bam.bai",
                 "variants",
                 "variants/bowtie2",
                 "variants/bowtie2/SAMPLE1_PE.ivar_trim.sorted.bam",
@@ -4326,24 +4322,17 @@
                 "multiqc_fastqc.yaml:md5,1ac251e5ac31acbf3ffb3558ddc0473a",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,ab58fb5d7fd3cced2e3d9ac01be105b8",
+                "multiqc_pangolin.yaml:md5,0827c1034f39b03efb643dafbcde39ae",
                 "multiqc_quast_quast_spades.yaml:md5,cb9b2122a8d6fd4aef51da97bdc5180d",
-                "multiqc_quast_quast_variants.yaml:md5,1465f3600b1643497310946af66d0618",
-                "multiqc_snpeff.yaml:md5,b865407c76119f8b36f2313de5f40ba1",
-                "pangolin_run_table.yaml:md5,091b2cfd81d51516c84ae3476b216c2a",
-                "snpeff_effects.yaml:md5,7003ffb712caaf40cb3b21d38c6afb27",
+                "multiqc_quast_quast_variants.yaml:md5,7adb7443101e88b33ebe329651b6ff15",
+                "pangolin_run_table.yaml:md5,5a009661193e3c3dc9620af31069d198",
                 "snpeff_qualities.yaml:md5,217cbc8caddd03d7554999db71bfa674",
                 "snpeff_variant_effects_class.yaml:md5,583277213c1260c9b7dbf2b881d9a7e6",
-                "snpeff_variant_effects_impact.yaml:md5,3b12152eb69759f4e1ca79eb788f11dd",
-                "snpeff_variant_effects_region.yaml:md5,b28bd98fc8bcb108ba548c7f289643f7",
-                "SAMPLE1_PE.indelqual.bam.bai:md5,fc014f99c309e79dbd41740fa8356328",
-                "SAMPLE2_PE.indelqual.bam.bai:md5,1bc8fb63d4b4b7aae36201602badc21a",
-                "SAMPLE3_SE.indelqual.bam.bai:md5,45a40009666494866ed77a3fcbab434c",
-                "SAMPLE1_PE.bowtie2.log:md5,87f27874c25146987ccd51210ec66d27",
+                "SAMPLE1_PE.bowtie2.log:md5,20e68f8b6b41da0dffeccbb49e867be2",
                 "SAMPLE1_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "SAMPLE2_PE.bowtie2.log:md5,032755a770b3d02d46781adcc9187874",
+                "SAMPLE2_PE.bowtie2.log:md5,2cc188d8003e49d74567b2f04c2f34b2",
                 "SAMPLE2_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "SAMPLE3_SE.bowtie2.log:md5,0f15cf4a1d768bf30ed6a2253e36dd91",
+                "SAMPLE3_SE.bowtie2.log:md5,b385622109b303f70f77eb820b53f993",
                 "SAMPLE3_SE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "SAMPLE1_PE.mosdepth.coverage.tsv:md5,c84ccf9896e25886b047f20a18ae67e0",
                 "SAMPLE1_PE.mosdepth.summary.txt:md5,e859adaf4e6a38b8a96f648ad33369ff",
@@ -4360,57 +4349,64 @@
                 "SAMPLE3_SE.mosdepth.summary.txt:md5,27f7f5f8a2caef36dcc1dd504dd4f581",
                 "SAMPLE1_PE.ivar_trim.sorted.bam.flagstat:md5,175a8826b10890b304fd7a30335b98a0",
                 "SAMPLE1_PE.ivar_trim.sorted.bam.idxstats:md5,461869ebfe660675af9e5b2b30bec52c",
-                "SAMPLE1_PE.ivar_trim.sorted.bam.stats:md5,1a70745269d81ff3cbba13fb44b9caa7",
+                "SAMPLE1_PE.ivar_trim.sorted.bam.stats:md5,d5ca374f6051dffd920818da4a62c85d",
                 "SAMPLE1_PE.sorted.bam.flagstat:md5,b71fa417d19a1c64e53a7a4bbb9a66a3",
                 "SAMPLE1_PE.sorted.bam.idxstats:md5,d3f51babb7c8757456be63c9b75ee3d0",
-                "SAMPLE1_PE.sorted.bam.stats:md5,9d0c1cf989168ab817626684b8ba0aff",
+                "SAMPLE1_PE.sorted.bam.stats:md5,f90e9abb655a2e3aeee72f2cd4d4e115",
                 "SAMPLE2_PE.ivar_trim.sorted.bam.flagstat:md5,47616687e389589e8fe1d596bbe4a332",
                 "SAMPLE2_PE.ivar_trim.sorted.bam.idxstats:md5,5f9def3fdb732d1da43650235b5e00e2",
-                "SAMPLE2_PE.ivar_trim.sorted.bam.stats:md5,c831719b0e9f1b74cdd525433b01a108",
+                "SAMPLE2_PE.ivar_trim.sorted.bam.stats:md5,aca5e2f9f4ec34706759622776e47558",
                 "SAMPLE2_PE.sorted.bam.flagstat:md5,041ab8f42dae5f155ee9d7d2a2f23442",
                 "SAMPLE2_PE.sorted.bam.idxstats:md5,72e323cef6b90aea7741eb88cfa843ee",
-                "SAMPLE2_PE.sorted.bam.stats:md5,32bfb3d967b100796d1a132421815ab9",
+                "SAMPLE2_PE.sorted.bam.stats:md5,88ae9a69b377c864ae831ecebc743d49",
                 "SAMPLE3_SE.ivar_trim.sorted.bam.flagstat:md5,6a2d2647c43aa48506d8d1536e498dc5",
                 "SAMPLE3_SE.ivar_trim.sorted.bam.idxstats:md5,6be1ee32c50c77d6a853f02cd42307ba",
-                "SAMPLE3_SE.ivar_trim.sorted.bam.stats:md5,31560fde30eae4f0559c7ee2c3028276",
+                "SAMPLE3_SE.ivar_trim.sorted.bam.stats:md5,eed90e3f62b0e8ba5d09a3d2fc81dc1c",
                 "SAMPLE3_SE.sorted.bam.flagstat:md5,0ae9908cf4840b0ec4ae74afbd395244",
                 "SAMPLE3_SE.sorted.bam.idxstats:md5,184d8ad417ee4242377f18880675165b",
-                "SAMPLE3_SE.sorted.bam.stats:md5,f5f529e4ce6e707ab9b37b5ff54b558a",
+                "SAMPLE3_SE.sorted.bam.stats:md5,88e43b8fd363641d727a0eb74717ef3d",
                 "SAMPLE1_PE.bcftools_stats.txt:md5,812369456402349bfb32b03f2aa3ded0",
                 "SAMPLE1_PE.origin.bcftools_stats.txt:md5,227542ae92cc6e60f673cc461f2d7fdc",
                 "SAMPLE2_PE.bcftools_stats.txt:md5,65e521a843c1f0d8977fdbc54bc20274",
                 "SAMPLE2_PE.origin.bcftools_stats.txt:md5,e9713ba55b1ce8426407a496af817a5e",
                 "SAMPLE3_SE.bcftools_stats.txt:md5,d71a7435a3c226537ce841b9cd1ab8b0",
                 "SAMPLE3_SE.origin.bcftools_stats.txt:md5,0898ca1d2f87062d3f5e2df6a3c79666",
-                "SAMPLE1_PE.consensus.fa:md5,c5e132e6eb734d77f729ff04f8350873",
-                "SAMPLE2_PE.consensus.fa:md5,8b9608797e3f74b335a721d2506906f7",
+                "SAMPLE1_PE.consensus.fa:md5,0024be27b4315b7f9b716cd993af04a2",
+                "SAMPLE2_PE.consensus.fa:md5,cd362c4a736702cc57d54ef047d6afcf",
                 "SAMPLE3_SE.consensus.fa:md5,9e9e92afafe787e7672a4e8e80245383",
-                "SAMPLE1_PE.consensus.N_run.tsv:md5,2313262f62f3cdbbb874d1baa1364bbc",
-                "SAMPLE1_PE.consensus.base_counts.tsv:md5,4ea4fd8c48169fa2eeebb4da8d85cdd3",
-                "SAMPLE2_PE.consensus.N_run.tsv:md5,1c74676bba1e12d640748ac51e731ae7",
-                "SAMPLE2_PE.consensus.base_counts.tsv:md5,849837547485915dd5cb4efa7c8cfe9d",
+                "SAMPLE1_PE.consensus.N_run.tsv:md5,6b0057cb2a4d54799cb8082ef5ef16ba",
+                "SAMPLE1_PE.consensus.base_counts.tsv:md5,28a0050db932889fb9b6193f41e23659",
+                "SAMPLE2_PE.consensus.N_run.tsv:md5,bd1fe953c41e9d76afb3c58c28906789",
+                "SAMPLE2_PE.consensus.base_counts.tsv:md5,4ab4fcbf26af15882ff9c4946d07bf94",
                 "SAMPLE3_SE.consensus.N_run.tsv:md5,8fc26eab2393cfde6daf0212d18d58f9",
                 "SAMPLE3_SE.consensus.base_counts.tsv:md5,ecdec402d1e7a094dd26c3d2b906e690",
-                "SAMPLE1_PE.csv:md5,5e40958478d114bc16af8f121eabb7dd",
-                "SAMPLE2_PE.csv:md5,4d0aa4cf7bf41f4023ca6ec9a29411cc",
+                "SAMPLE1_PE.csv:md5,1e0bfe06c4a75b8b964fdae7c02dce78",
+                "SAMPLE2_PE.csv:md5,2a7f3e0fda6dbb7e927a61f239a4a06d",
                 "SAMPLE3_SE.csv:md5,5208a92c30cfb23996cf6689cbb0a4ab",
                 "SAMPLE1_PE.pangolin.csv:md5,f86666cdf29f625ff8650d8ce7bc69cc",
-                "SAMPLE2_PE.pangolin.csv:md5,0955aa701783c4f989e82eff93c8f771",
-                "SAMPLE3_SE.pangolin.csv:md5,f2d5605d3c82d17bbd26bd3eb3f00306",
+                "SAMPLE2_PE.pangolin.csv:md5,2769897eb0ad2cad9e00eab1e7a45e9f",
+                "SAMPLE3_SE.pangolin.csv:md5,9fee48a23dd3799f5c03f79ce0d633f6",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
-                "SAMPLE1_PE.snpsift.txt:md5,a3a2e44a3338060f307d1996ac399325",
-                "SAMPLE2_PE.snpsift.txt:md5,10c6e8b19735567cbfe029da8851f7fd",
-                "SAMPLE3_SE.snpsift.txt:md5,32985be0e4c68f42dac134e3a11cb9d4",
                 "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,9ed574355852fa1f4e860f10276bf818",
                 "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,7aacddcd9d34c7969a070d371402e19f",
-                "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,6b04e48892b9ddf5d494856b1b8e1311",
-                "variants_long_table.csv:md5,81e4baeb698ffadeae544b56bc3566cd"
-            ]
+                "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,6b04e48892b9ddf5d494856b1b8e1311"
+            ],
+            {
+                "variants/lofreq/SAMPLE1_PE.vcf.gz": 6,
+                "variants/lofreq/SAMPLE2_PE.vcf.gz": 6,
+                "variants/lofreq/SAMPLE3_SE.vcf.gz": 11,
+                "variants/lofreq/consensus/bcftools/SAMPLE1_PE.filtered.vcf.gz": 6,
+                "variants/lofreq/consensus/bcftools/SAMPLE2_PE.filtered.vcf.gz": 6,
+                "variants/lofreq/consensus/bcftools/SAMPLE3_SE.filtered.vcf.gz": 2,
+                "variants/lofreq/snpeff/SAMPLE1_PE.snpeff.vcf.gz": 6,
+                "variants/lofreq/snpeff/SAMPLE2_PE.snpeff.vcf.gz": 6,
+                "variants/lofreq/snpeff/SAMPLE3_SE.snpeff.vcf.gz": 11
+            }
         ],
-        "timestamp": "2026-11-10T16:47:58.464627",
+        "timestamp": "2026-12-11T19:58:19.306522771",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "25.10.4"
+            "nextflow": "26.10.7"
         }
     },
     "-profile test --skip_plasmidid false": {
@@ -11827,7 +11823,7 @@
                 "multiqc_quast_quast_spades.yaml:md5,cb9b2122a8d6fd4aef51da97bdc5180d"
             ],
             {
-
+                
             }
         ],
         "timestamp": "2026-10-27T15:22:58.77800219",
@@ -14163,7 +14159,7 @@
                 "multiqc_quast_quast_spades.yaml:md5,ec740ef0ff76eeada46968abb1850534"
             ],
             {
-
+                
             }
         ],
         "timestamp": "2026-10-27T15:49:14.678754641",
