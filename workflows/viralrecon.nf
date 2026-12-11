@@ -10,6 +10,9 @@ include { paramsSummaryMultiqc         } from '../subworkflows/nf-core/utils_nfc
 include { softwareVersionsToYAML       } from '../subworkflows/nf-core/utils_nfcore_pipeline'
 include { methodsDescriptionText       } from '../subworkflows/local/utils_nfcore_viralrecon_pipeline'
 include { getFlagstatMappedReads       } from '../subworkflows/local/utils_nfcore_viralrecon_pipeline'
+include { estimateMinMappedReads       } from '../subworkflows/local/utils_nfcore_viralrecon_pipeline'
+include { getFastpRead1MeanLength       } from '../subworkflows/local/utils_nfcore_viralrecon_pipeline'
+include { getMeanReadLength             } from '../subworkflows/local/utils_nfcore_viralrecon_pipeline'
 include { multiqcTsvFromList           } from '../subworkflows/local/utils_nfcore_viralrecon_pipeline'
 include { checkPrimerSuffixes          } from '../subworkflows/local/utils_nfcore_viralrecon_pipeline'
 include { getColFromFile               } from '../subworkflows/local/utils_nfcore_viralrecon_pipeline'
@@ -125,7 +128,7 @@ workflow VIRALRECON {
     // Check input path parameters to see if they exist
     if (params.platform == 'illumina') {
         checkPathParamList = [
-            params.input, params.fasta, ch_genome_gff, params.bowtie2_index,
+            params.input, ch_genome_fasta, ch_genome_gff, params.bowtie2_index,
             params.kraken2_db, ch_primer_bed, params.primer_fasta,
             params.blast_db, params.spades_hmm, params.multiqc_config,
             params.freyja_barcodes, params.freyja_lineages_meta, params.freyja_lineages_topology, params.additional_annotation
@@ -152,8 +155,23 @@ workflow VIRALRECON {
         error("To perform variant calling in amplicon mode please provide a valid primer BED file e.g. '--primer_bed primers.bed'.")
     }
 
-    if (!params.fasta) {
-        error("Genome fasta file not specified with e.g. '--fasta genome.fa' or via a detectable config file.")
+    if (params.platform == 'illumina') {
+        if (!ch_genome_fasta && !params.skip_variants && !params.genome) {
+            error("Genome fasta file not specified with e.g. '--fasta genome.fa' or via '--genome <GENOME>'")
+        }
+        if (!params.skip_assembly && params.skip_variants && !ch_genome_fasta) {
+            log.warn "No reference FASTA provided; reference-dependent assembly analyses (QUAST, ABACAS, and PlasmidID) will be skipped. BLAST will run only if a custom --blast_db is provided."
+        }
+        if (!params.skip_assembly && params.skip_variants && !ch_genome_fasta && params.trim_primers && !params.skip_cutadapt && !params.primer_fasta) {
+            error("Primer trimming without a reference FASTA requires '--primer_fasta' or '--skip_cutadapt'.")
+        }
+    } else {
+        if (params.mapper_nanopore == "minimap2" && !ch_genome_fasta) {
+            error("Genome fasta file not specified with e.g. '--fasta genome.fa' or via --genome 'GENOME'")
+        }
+        if (params.mapper_nanopore == "minimap2" && params.trim_primers && !ch_primer_bed) {
+            error("Primer trimming without a reference FASTA requires '--primer_bed' or '--genome <GENOME>'. If you don't want to perform primer trimming set '--trim_primers false'.")
+        }
     }
 
     if (!params.skip_kraken2 && !params.kraken2_db) {
@@ -190,6 +208,7 @@ workflow VIRALRECON {
     def fail_mapped_reads  = [:]
     def pass_barcode_reads = [:]
     def fail_barcode_reads = [:]
+    def ch_min_mapped_reads_failures = channel.empty()
 
     //
     // SUBWORKFLOW: Uncompress and prepare reference genome files
@@ -220,16 +239,18 @@ workflow VIRALRECON {
         // ILLUMINA WORKFLOW
         //
 
-        def ch_reference_fasta_fai = genome.fasta
+        def ch_reference_fasta_fai = params.fasta ? genome.fasta
             .combine(genome.fai)
             .map { fasta_file, fai_file -> [ [:], fasta_file, fai_file ] }
             .collect(flat: false)
-            .map { fasta_fai -> fasta_fai[0] }
+            .map { fasta_fai -> fasta_fai[0] } : channel.empty()
 
         // Check genome fasta only contains a single contig
-        genome
-            .fasta
-            .map { fasta_file -> isMultiFasta(fasta_file, log) }
+        if (params.fasta) {
+            genome
+                .fasta
+                .map { fasta_file -> isMultiFasta(fasta_file, log) }
+        }
 
         if (params.trim_primers && !params.skip_variants) {
             // Check primer BED file only contains suffixes provided --primer_left_suffix / --primer_right_suffix
@@ -294,18 +315,19 @@ workflow VIRALRECON {
                 }
                 .set { ch_pass_fail_reads }
 
-            ch_pass_fail_reads
-                .map { meta, reads, _json, pass -> if (pass) [ meta, reads ] }
+            ch_pass_reads = ch_pass_fail_reads
+                .filter { meta, _reads, _json, pass -> pass }
+
+            ch_pass_reads
+                .map { meta, reads, _json, _pass -> [ meta, reads ] }
                 .set { ch_variants_fastq }
 
             ch_pass_fail_reads
-                .map {
-                    meta, _reads, json, pass ->
-                    if (!pass) {
-                        fail_mapped_reads[meta.id] = 0
-                        def num_reads = getFastpReadsBeforeFiltering(json)
-                        return [ "$meta.id\t$num_reads" ]
-                    }
+                .filter { meta, _reads, _json, pass -> !pass }
+                .map { meta, _reads, json, _pass ->
+                    fail_mapped_reads[meta.id] = '0 reads after trimming (not mapped)'
+                    def num_reads = getFastpReadsBeforeFiltering(json)
+                    [ "$meta.id\t$num_reads" ]
                 }
                 .collect()
                 .map {
@@ -347,6 +369,24 @@ workflow VIRALRECON {
         ch_bam = channel.empty()
         ch_bai = channel.empty()
         if (!params.skip_variants) {
+            if (params.min_mapped_reads == null) {
+                if (!params.skip_fastp) {
+                    ch_min_mapped_reads = ch_pass_reads
+                        .combine(genome.fai)
+                        .map { meta, _reads, json, _pass, fai ->
+                            tuple(meta, estimateMinMappedReads(getFastpRead1MeanLength(json), fai, params.min_depth_consensus))
+                        }
+                } else {
+                    ch_min_mapped_reads = ch_variants_fastq
+                        .combine(genome.fai)
+                        .map { meta, reads, fai ->
+                            tuple(meta, estimateMinMappedReads(getMeanReadLength(reads), fai, params.min_depth_consensus))
+                        }
+                }
+            } else {
+                ch_min_mapped_reads = ch_variants_fastq.map { meta, _reads -> tuple(meta, params.min_mapped_reads) }
+            }
+
             FASTQ_ALIGN_BOWTIE2 (
                 ch_variants_fastq,
                 genome.bowtie2_index,
@@ -366,27 +406,39 @@ workflow VIRALRECON {
         ch_fail_mapping_multiqc = channel.empty()
         if (!params.skip_variants) {
             FASTQ_ALIGN_BOWTIE2.out.flagstat
-                .map { meta, flagstat -> [ meta ] + getFlagstatMappedReads(flagstat, params) }
+                .join(ch_min_mapped_reads, by: [0])
+                .map { meta, flagstat, min_mapped_reads ->
+                    def (mapped, pass) = getFlagstatMappedReads(flagstat, min_mapped_reads)
+                    [ meta, mapped, min_mapped_reads, pass ]
+                }
                 .set { ch_mapped_reads }
+
+                ch_min_mapped_reads_failures = ch_min_mapped_reads_failures.mix(
+                    ch_mapped_reads
+                        .filter { meta, mapped, min_mapped_reads, pass -> !pass }
+                        .map { meta, mapped, min_mapped_reads, _pass ->
+                            tuple(meta.id, mapped, min_mapped_reads)
+                        }
+                )
 
             ch_bam
                 .join(ch_mapped_reads, by: [0])
-                .map { meta, ofile, _mapped, pass -> if (pass) [ meta, ofile ] }
+                .map { meta, ofile, _mapped, _min_mapped_reads, pass -> if (pass) [ meta, ofile ] }
                 .set { ch_bam }
 
             ch_bai
                 .join(ch_mapped_reads, by: [0])
-                .map { meta, ofile, _mapped, pass -> if (pass) [ meta, ofile ] }
+                .map { meta, ofile, _mapped, _min_mapped_reads, pass -> if (pass) [ meta, ofile ] }
                 .set { ch_bai }
 
             ch_mapped_reads
-                .branch { meta, mapped, pass ->
+                .branch { meta, mapped, min_mapped_reads, pass ->
                     pass: pass
                         pass_mapped_reads[meta.id] = mapped
                         return [ "$meta.id\t$mapped" ]
                     fail: !pass
-                        fail_mapped_reads[meta.id] = mapped
-                        return [ "$meta.id\t$mapped" ]
+                        fail_mapped_reads[meta.id] = "$mapped mapped reads (minimum: $min_mapped_reads)"
+                        return [ "$meta.id\t$mapped\t$min_mapped_reads" ]
                 }
                 .set { ch_pass_fail_mapped }
 
@@ -395,7 +447,7 @@ workflow VIRALRECON {
                 .collect()
                 .map {
                     tsv_data ->
-                        def header = ['Sample', 'Mapped reads']
+                        def header = ['Sample', 'Mapped reads', 'Minimum mapped reads']
                         multiqcTsvFromList(tsv_data, header)
                 }
                 .collectFile(name: 'fail_mapped_samples_mqc.tsv')
@@ -1005,6 +1057,19 @@ workflow VIRALRECON {
 
         if (params.mapper_nanopore == 'artic') {
 
+            if (params.min_mapped_reads == null) {
+                ch_min_mapped_reads_nanopore = ARTIC_GUPPYPLEX.out.fastq
+                    .filter { _meta, fastq -> fastq.countFastq() > min_guppyplex_reads }
+                    .combine(genome.fai)
+                    .map { meta, reads, fai ->
+                        tuple(meta, estimateMinMappedReads(getMeanReadLength(reads), fai, params.min_depth_consensus))
+                    }
+            } else {
+                ch_min_mapped_reads_nanopore = ARTIC_GUPPYPLEX.out.fastq
+                    .filter { _meta, fastq -> fastq.countFastq() > min_guppyplex_reads }
+                    .map { meta, _reads -> tuple(meta, params.min_mapped_reads) }
+            }
+
             ARTIC_MINION_PROTOCOL (
                 ARTIC_GUPPYPLEX.out.fastq.filter { _meta, fastq -> fastq.countFastq() > min_guppyplex_reads },
                 ch_clair3_model,
@@ -1023,6 +1088,19 @@ workflow VIRALRECON {
                 .collect{_meta, artic_minion_report -> artic_minion_report}.ifEmpty([]))
 
         } else if (params.mapper_nanopore == 'minimap2') {
+
+            if (params.min_mapped_reads == null) {
+                ch_min_mapped_reads_nanopore = ARTIC_GUPPYPLEX.out.fastq
+                    .filter { _meta, fastq -> fastq.countFastq() > min_guppyplex_reads }
+                    .combine(genome.fai)
+                    .map { meta, reads, fai ->
+                        tuple(meta, estimateMinMappedReads(getMeanReadLength(reads), fai, params.min_depth_consensus))
+                    }
+            } else {
+                ch_min_mapped_reads_nanopore = ARTIC_GUPPYPLEX.out.fastq
+                    .filter { _meta, fastq -> fastq.countFastq() > min_guppyplex_reads }
+                    .map { meta, _reads -> tuple(meta, params.min_mapped_reads) }
+            }
 
             MINIMAP2_MAPPING(
                 ARTIC_GUPPYPLEX.out.fastq.filter { _meta, fastq ->
@@ -1073,16 +1151,25 @@ workflow VIRALRECON {
         //
         ch_fail_mapping_multiqc_nanopore = channel.empty()
         FILTER_BAM_SAMTOOLS.out.flagstat
-            .map { meta, flagstat ->
-                def (mapped_reads, pass) = getFlagstatMappedReads(flagstat, params)
-                [ meta, mapped_reads, pass ]
+            .join(ch_min_mapped_reads_nanopore, by: [0])
+            .map { meta, flagstat, min_mapped_reads ->
+                def (mapped_reads, pass) = getFlagstatMappedReads(flagstat, min_mapped_reads)
+                [ meta, mapped_reads, min_mapped_reads, pass ]
             }
             .set { ch_mapped_reads_nanopore }
+
+        ch_min_mapped_reads_failures = ch_min_mapped_reads_failures.mix(
+            ch_mapped_reads_nanopore
+                .filter { meta, mapped_reads, min_mapped_reads, pass -> !pass }
+                .map { meta, mapped_reads, min_mapped_reads, _pass ->
+                    tuple(meta.id, mapped_reads, min_mapped_reads)
+                }
+        )
 
         // Filter BAM files based on mapping threshold
         ch_bam
             .join(ch_mapped_reads_nanopore, by: [0])
-            .map { meta, bam, _mapped, pass ->
+            .map { meta, bam, _mapped, _min_mapped_reads, pass ->
                 if (pass) [ meta, bam ]
             }
             .set { ch_filtered_bam_nanopore }
@@ -1090,7 +1177,7 @@ workflow VIRALRECON {
         // Filter BAI files based on mapping threshold
         ch_bai
             .join(ch_mapped_reads_nanopore, by: [0])
-            .map { meta, bai, _mapped, pass ->
+            .map { meta, bai, _mapped, _min_mapped_reads, pass ->
                 if (pass) [ meta, bai ]
             }
             .set { ch_filtered_bai_nanopore }
@@ -1098,20 +1185,20 @@ workflow VIRALRECON {
         // Filter FASTA files based on mapping threshold
         ch_consensus
             .join(ch_mapped_reads_nanopore, by: [0])
-            .map { meta, fasta, _mapped_reads, pass ->
+            .map { meta, fasta, _mapped_reads, _min_mapped_reads, pass ->
                 if (pass) [ meta, fasta ]
             }
             .set { ch_filtered_fasta_nanopore }
 
         // Track passed/failed samples for MultiQC
         ch_mapped_reads_nanopore
-            .branch { meta, mapped, pass ->
+            .branch { meta, mapped, min_mapped_reads, pass ->
                 pass: pass
                     pass_mapped_reads[meta.id] = mapped
                     return [ "$meta.id\t$mapped" ]
                 fail: !pass
-                    fail_mapped_reads[meta.id] = mapped
-                    return [ "$meta.id\t$mapped" ]
+                    fail_mapped_reads[meta.id] = "$mapped mapped reads (minimum: $min_mapped_reads)"
+                    return [ "$meta.id\t$mapped\t$min_mapped_reads" ]
             }
             .set { ch_pass_fail_mapped_nanopore }
 
@@ -1121,7 +1208,7 @@ workflow VIRALRECON {
             .collect()
             .map {
                 tsv_data ->
-                    def header = ['Sample', 'Mapped reads']
+                    def header = ['Sample', 'Mapped reads', 'Minimum mapped reads']
                     multiqcTsvFromList(tsv_data, header)
             }
             .collectFile(name: 'fail_mapped_samples_nanopore_mqc.tsv')
@@ -1188,8 +1275,8 @@ workflow VIRALRECON {
                 ch_consensus,
                 ch_pango_database_for_run
             )
-            ch_pangolin_multiqc = PANGOLIN_RUN.out.report
-            ch_multiqc_files    = ch_multiqc_files.mix(ch_pangolin_multiqc.collect{_meta, pangolin_multiqc -> pangolin_multiqc}.ifEmpty([]))
+            ch_pangolin_report = PANGOLIN_RUN.out.report
+            ch_multiqc_files    = ch_multiqc_files.mix(ch_pangolin_report.collect{_meta, pangolin_multiqc -> pangolin_multiqc}.ifEmpty([]))
         }
 
         //
@@ -1281,7 +1368,7 @@ workflow VIRALRECON {
                 ch_vcf,
                 ch_tbi,
                 ch_snpsift_txt,
-                ch_pangolin_multiqc
+                ch_pangolin_report
             )
         }
 
@@ -1307,7 +1394,7 @@ workflow VIRALRECON {
                 ch_tbi,
                 genome.fasta,
                 ch_annot,
-                ch_pangolin_multiqc
+                ch_pangolin_report
 
             )
         }
@@ -1353,7 +1440,7 @@ workflow VIRALRECON {
     ch_multiqc_custom_config = params.multiqc_config ? [ file(params.multiqc_config, checkIfExists: true) ] : []
     ch_multiqc_logo          = params.multiqc_logo ? [ file(params.multiqc_logo, checkIfExists: true) ] : []
 
-    def ch_summary_params = paramsSummaryMap(workflow, parameters_schema: "nextflow_schema.json")
+    def ch_summary_params = paramsSummaryMap(parameters_schema: "nextflow_schema.json")
     ch_workflow_summary = channel.value(paramsSummaryMultiqc(ch_summary_params))
     ch_multiqc_files = ch_multiqc_files.mix(
         ch_workflow_summary.collectFile(name: 'workflow_summary_mqc.yaml'))
@@ -1382,6 +1469,7 @@ workflow VIRALRECON {
 
     emit:
     multiqc_report = MULTIQC.out.report.toList() // channel: /path/to/multiqc_report.html
+    min_mapped_reads_failures = ch_min_mapped_reads_failures
 }
 
 /*

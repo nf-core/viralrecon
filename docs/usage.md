@@ -310,7 +310,7 @@ To learn how to provide additional arguments to a particular tool of the pipelin
 
 #### Freyja
 
-[Freyja](https://github.com/andersen-lab/Freyja) relies on a dataset of barcodes that use lineage defining mutations (see [UShER](https://usher-wiki.readthedocs.io/en/latest/#)). By default the most recent barcodes will be downloaded and used. However, if analyses need to be compared across multiple datasets, it might be of interest to re-use the same barcodes, or to rerun all Freyja analyses with the most recent dataset. To do this, specify the barcodes and lineages using the `--freyja_barcodes`, `--freyja_lineages_meta --freyja_lineages_topology` parameters, respectivly. The bootstrapping of Freyja can be skipped by specifying `--skip_freyja_boot`.
+[Freyja](https://github.com/andersen-lab/Freyja) relies on a dataset of barcodes that use lineage defining mutations (see [UShER](https://usher-wiki.readthedocs.io/en/latest/#)). By default Freyja is skipped, to execute it specify `--skip_freyja false`. By default the most recent barcodes will be downloaded and used. However, if analyses need to be compared across multiple datasets, it might be of interest to re-use the same barcodes, or to rerun all Freyja analyses with the most recent dataset. To do this, specify the barcodes and lineages using the `--freyja_barcodes`, `--freyja_lineages_meta --freyja_lineages_topology` parameters, respectivly. The bootstrapping of Freyja can be skipped by default, it can be executed by specifying `--skip_freyja_boot false`.
 
 ### Cutadapt
 
@@ -410,7 +410,7 @@ The following parameters have been added to handle **HIV resistance detection** 
 The following default parameters are used in the `--genome codfreq` and `--genome 'NC_001802.1'` for **Nextclade HIV-1 analysis**. Make sure to update `nextclade_dataset_tag` to the latest one so the pipeline can download it.
 
 ```bash
-nextclade_dataset_tag  = '2025-09-09--12-13-13Z'
+nextclade_dataset_tag  = '2026-04-14--11-55-23Z'
 nextclade_dataset_name = 'neherlab/hiv-1'
 nextclade_dataset      = false
 ```

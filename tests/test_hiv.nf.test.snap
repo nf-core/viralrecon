@@ -74,8 +74,8 @@
                     "mosdepth": "0.3.14"
                 },
                 "NEXTCLADE_DATASETGET": {
-                    "nextclade": "3.21.2",
-                    "nextclade-dataset": "2025-09-09--12-13-13Z"
+                    "nextclade": "3.29.1",
+                    "nextclade-dataset": "2026-04-14--11-55-23Z"
                 },
                 "PICARD_COLLECTMULTIPLEMETRICS": {
                     "picard": "3.5.0"
@@ -96,19 +96,19 @@
                     "samtools": 1.24
                 },
                 "SAMTOOLS_FLAGSTAT": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_IDXSTATS": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_STATS": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SIERRALOCAL": {
                     "sierra-local": "0.4.3"
@@ -572,16 +572,16 @@
                 "multiqc_nextclade_clade.yaml:md5,9acf3d4a4b35cf58df39ffbcef25f9e8",
                 "multiqc_quast_quast_variants.yaml:md5,1ae4462a9f07a70f5f03fa4dc5d001b8",
                 "snpeff_variant_effects_class.yaml:md5,af26a9b0e18603e6a23bc0158c7c7769",
-                "CHANGELOG.md:md5,e51168eee0bc2a213a7382c198f44893",
+                "CHANGELOG.md:md5,9a56760589cd24d02db7d2a143a4dcc8",
                 "README.md:md5,e029ded293961c99d1a5d58f34a70017",
                 "genome_annotation.gff3:md5,dbc49e5f16a70495bdfec06407fe192b",
-                "pathogen.json:md5,3e42a13b68718496a0b0b82dcb738433",
+                "pathogen.json:md5,684cd7ef492cf28af393cf6ae32713ad",
                 "reference.fasta:md5,0a750989cc2a2139104453cdcd173acc",
                 "sequences.fasta:md5,b7d8f3f19115e6668d4d4b16084c80c8",
-                "tree.json:md5,3fdf0843196b31e4f47802604fb5beab",
-                "DRR030302.bowtie2.log:md5,769cab8fa2c61f83df6502825e69d95b",
-                "SRR4071760.bowtie2.log:md5,86381cae3c9a06a1c4b3f294715fd33c",
-                "SRR6937100.bowtie2.log:md5,99f35302379e2cb59a0fb8ea24c43094",
+                "tree.json:md5,554090a222edaa9453fae56d80a1b40f",
+                "DRR030302.bowtie2.log:md5,9333859bea34f09b39c6ab30a6acf4b3",
+                "SRR4071760.bowtie2.log:md5,08b0019272ed758e78922d9378911e38",
+                "SRR6937100.bowtie2.log:md5,8bdbb752563033b9e73fd4a62d677440",
                 "DRR030302.mosdepth.coverage.tsv:md5,a818b04d79660383a28593b456878613",
                 "DRR030302.mosdepth.summary.txt:md5,e123648e4b9a813ebd47e2be0dd28224",
                 "SRR4071760.mosdepth.coverage.tsv:md5,017eeb8f17fdcf5e2460233ed6d9252e",
@@ -590,13 +590,13 @@
                 "SRR6937100.mosdepth.summary.txt:md5,654bbc44b5946cfc199a75c223ebda9b",
                 "DRR030302.sorted.bam.flagstat:md5,b929bff546cbd88b865f2fb02dc9a3e1",
                 "DRR030302.sorted.bam.idxstats:md5,e2d55694ce41df30abab7c6e28e0b368",
-                "DRR030302.sorted.bam.stats:md5,40f0f5d498087f14838e1b43d960ab42",
+                "DRR030302.sorted.bam.stats:md5,b8c065c03591a5e72e439ac7f0e078f3",
                 "SRR4071760.sorted.bam.flagstat:md5,ba1f3c5310ef514b6326ac611444da0e",
                 "SRR4071760.sorted.bam.idxstats:md5,292e1509673ce1f3aedfffdf4c339b64",
-                "SRR4071760.sorted.bam.stats:md5,fdb0181e4f875bbce1d78691153c4585",
+                "SRR4071760.sorted.bam.stats:md5,8836e940c9e00219f414e66746fc5874",
                 "SRR6937100.sorted.bam.flagstat:md5,b88b08adf1023728068d0d7b7a10facf",
                 "SRR6937100.sorted.bam.idxstats:md5,622095b9a86cb608aac5da2d268c4d55",
-                "SRR6937100.sorted.bam.stats:md5,23808ed6194968c1c87327fbebc6c77e",
+                "SRR6937100.sorted.bam.stats:md5,7203e905a3668e336d44f41740adc75d",
                 "DRR030302.bcftools_stats.txt:md5,6518944903313be197a5b009006932dd",
                 "SRR4071760.bcftools_stats.txt:md5,56c1e08cfe81e4a6e4e6bff4b5dbc9b2",
                 "SRR6937100.bcftools_stats.txt:md5,6a07bfe20cb40e81b2177cc24a060fc5",
@@ -644,12 +644,20 @@
                 "DRR030302.snpeff.bcftools_stats.txt:md5,44503aab15900268a657d064c38d2d27",
                 "SRR4071760.snpeff.bcftools_stats.txt:md5,f92e3d7183e3db36dc926119ffbd7ca4",
                 "SRR6937100.snpeff.bcftools_stats.txt:md5,1bda3e5aa2df383a000d7962f8fe96b0"
-            ]
+            ],
+            {
+                "variants/ivar/DRR030302.vcf.gz": 1055,
+                "variants/ivar/SRR4071760.vcf.gz": 242,
+                "variants/ivar/SRR6937100.vcf.gz": 31,
+                "variants/ivar/snpeff/DRR030302.snpeff.vcf.gz": 1055,
+                "variants/ivar/snpeff/SRR4071760.snpeff.vcf.gz": 242,
+                "variants/ivar/snpeff/SRR6937100.snpeff.vcf.gz": 31
+            }
         ],
-        "timestamp": "2026-11-24T16:49:20.363851754",
+        "timestamp": "2026-12-09T10:58:00.094958869",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.10.4"
         }
     },
     "-profile test_hiv --split_hiv_fragments false": {
@@ -715,8 +723,8 @@
                     "mosdepth": "0.3.14"
                 },
                 "NEXTCLADE_DATASETGET": {
-                    "nextclade": "3.21.2",
-                    "nextclade-dataset": "2025-09-09--12-13-13Z"
+                    "nextclade": "3.29.1",
+                    "nextclade-dataset": "2026-04-14--11-55-23Z"
                 },
                 "PICARD_COLLECTMULTIPLEMETRICS": {
                     "picard": "3.5.0"
@@ -737,19 +745,19 @@
                     "samtools": 1.24
                 },
                 "SAMTOOLS_FLAGSTAT": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_IDXSTATS": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_STATS": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SIERRALOCAL": {
                     "sierra-local": "0.4.3"
@@ -1199,16 +1207,16 @@
                 "multiqc_nextclade_clade.yaml:md5,9acf3d4a4b35cf58df39ffbcef25f9e8",
                 "multiqc_quast_quast_variants.yaml:md5,0099b6f7d114d93ed03630ea03bfb50c",
                 "snpeff_variant_effects_class.yaml:md5,648eb23e1ee9e601a7c8433aeab532fd",
-                "CHANGELOG.md:md5,e51168eee0bc2a213a7382c198f44893",
+                "CHANGELOG.md:md5,9a56760589cd24d02db7d2a143a4dcc8",
                 "README.md:md5,e029ded293961c99d1a5d58f34a70017",
                 "genome_annotation.gff3:md5,dbc49e5f16a70495bdfec06407fe192b",
-                "pathogen.json:md5,3e42a13b68718496a0b0b82dcb738433",
+                "pathogen.json:md5,684cd7ef492cf28af393cf6ae32713ad",
                 "reference.fasta:md5,0a750989cc2a2139104453cdcd173acc",
                 "sequences.fasta:md5,b7d8f3f19115e6668d4d4b16084c80c8",
-                "tree.json:md5,3fdf0843196b31e4f47802604fb5beab",
-                "DRR030302.bowtie2.log:md5,93cb697e77a17c5a9438f2ece2ef2d80",
-                "SRR4071760.bowtie2.log:md5,2f035fc7f7bf423019a5ac5ed07d0ae5",
-                "SRR6937100.bowtie2.log:md5,65313aa30c4e61da7b88dee699f0df03",
+                "tree.json:md5,554090a222edaa9453fae56d80a1b40f",
+                "DRR030302.bowtie2.log:md5,d5f0407c09649797bb0732acca84ba0f",
+                "SRR4071760.bowtie2.log:md5,d8407ef3e4af28858ea8081273c9cdca",
+                "SRR6937100.bowtie2.log:md5,7aad58fe913919972b6db310553103fd",
                 "DRR030302.mosdepth.coverage.tsv:md5,4445645711e28ecd07ca0cf4f864d568",
                 "DRR030302.mosdepth.summary.txt:md5,34f75af3fdd00110c9569c3491d3e0ae",
                 "SRR4071760.mosdepth.coverage.tsv:md5,606b13635a4e13a5d8171a950fd6b212",
@@ -1217,13 +1225,13 @@
                 "SRR6937100.mosdepth.summary.txt:md5,a66e374b8e2b73fb1bdc891107b05ade",
                 "DRR030302.sorted.bam.flagstat:md5,18da52dab55ff5a7188f3ad4ce94e0b0",
                 "DRR030302.sorted.bam.idxstats:md5,98f598f60dc0e29dda191c3a6732279e",
-                "DRR030302.sorted.bam.stats:md5,03401e4afb48856490f244535eb3947e",
+                "DRR030302.sorted.bam.stats:md5,368d3d9b5df2e5f8d3f9efd213689157",
                 "SRR4071760.sorted.bam.flagstat:md5,e8dd8d26adb2fd985da16242771960af",
                 "SRR4071760.sorted.bam.idxstats:md5,21d5a8100902fd96ade6abba61e37886",
-                "SRR4071760.sorted.bam.stats:md5,5dc2fa1e59a9469d040df1fad565cbae",
+                "SRR4071760.sorted.bam.stats:md5,30f2c18df32e630d864e7a404ae20cee",
                 "SRR6937100.sorted.bam.flagstat:md5,884eda3ffcbee5c84a59a71ae138e6b2",
                 "SRR6937100.sorted.bam.idxstats:md5,e224704bd96b929c0a93d60c871ffaee",
-                "SRR6937100.sorted.bam.stats:md5,4b7d088eed0b1b1d8cccddb8c2d249ed",
+                "SRR6937100.sorted.bam.stats:md5,547cc965bf0c31106f1a6ec3a6610c3b",
                 "DRR030302.bcftools_stats.txt:md5,99b5cf822427df2657b2e1009bcd3f28",
                 "SRR4071760.bcftools_stats.txt:md5,043c77012f8107e9da9d9dad232ed1f3",
                 "SRR6937100.bcftools_stats.txt:md5,7e339cd492aa69984060bee7d07d1b79",
@@ -1258,12 +1266,20 @@
                 "DRR030302.snpeff.bcftools_stats.txt:md5,7313aafba216715ebbbf1612f087324d",
                 "SRR4071760.snpeff.bcftools_stats.txt:md5,6f5cb9efcbcacb68ce976d22285cfce3",
                 "SRR6937100.snpeff.bcftools_stats.txt:md5,a242a628ced53f56bcdfa63d46084451"
-            ]
+            ],
+            {
+                "variants/ivar/DRR030302.vcf.gz": 1021,
+                "variants/ivar/SRR4071760.vcf.gz": 240,
+                "variants/ivar/SRR6937100.vcf.gz": 31,
+                "variants/ivar/snpeff/DRR030302.snpeff.vcf.gz": 1021,
+                "variants/ivar/snpeff/SRR4071760.snpeff.vcf.gz": 240,
+                "variants/ivar/snpeff/SRR6937100.snpeff.vcf.gz": 31
+            }
         ],
-        "timestamp": "2026-11-24T17:25:49.353876368",
+        "timestamp": "2026-12-09T10:59:49.12880753",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.10.4"
         }
     },
     "-profile test_hiv": {
@@ -1335,8 +1351,8 @@
                     "mosdepth": "0.3.14"
                 },
                 "NEXTCLADE_DATASETGET": {
-                    "nextclade": "3.21.2",
-                    "nextclade-dataset": "2025-09-09--12-13-13Z"
+                    "nextclade": "3.29.1",
+                    "nextclade-dataset": "2026-04-14--11-55-23Z"
                 },
                 "PICARD_COLLECTMULTIPLEMETRICS": {
                     "picard": "3.5.0"
@@ -1357,19 +1373,19 @@
                     "samtools": 1.24
                 },
                 "SAMTOOLS_FLAGSTAT": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_IDXSTATS": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_STATS": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SIERRALOCAL": {
                     "sierra-local": "0.4.3"
@@ -1829,16 +1845,16 @@
                 "multiqc_nextclade_clade.yaml:md5,9acf3d4a4b35cf58df39ffbcef25f9e8",
                 "multiqc_quast_quast_variants.yaml:md5,0099b6f7d114d93ed03630ea03bfb50c",
                 "snpeff_variant_effects_class.yaml:md5,648eb23e1ee9e601a7c8433aeab532fd",
-                "CHANGELOG.md:md5,e51168eee0bc2a213a7382c198f44893",
+                "CHANGELOG.md:md5,9a56760589cd24d02db7d2a143a4dcc8",
                 "README.md:md5,e029ded293961c99d1a5d58f34a70017",
                 "genome_annotation.gff3:md5,dbc49e5f16a70495bdfec06407fe192b",
-                "pathogen.json:md5,3e42a13b68718496a0b0b82dcb738433",
+                "pathogen.json:md5,684cd7ef492cf28af393cf6ae32713ad",
                 "reference.fasta:md5,0a750989cc2a2139104453cdcd173acc",
                 "sequences.fasta:md5,b7d8f3f19115e6668d4d4b16084c80c8",
-                "tree.json:md5,3fdf0843196b31e4f47802604fb5beab",
-                "DRR030302.bowtie2.log:md5,93cb697e77a17c5a9438f2ece2ef2d80",
-                "SRR4071760.bowtie2.log:md5,2f035fc7f7bf423019a5ac5ed07d0ae5",
-                "SRR6937100.bowtie2.log:md5,65313aa30c4e61da7b88dee699f0df03",
+                "tree.json:md5,554090a222edaa9453fae56d80a1b40f",
+                "DRR030302.bowtie2.log:md5,d5f0407c09649797bb0732acca84ba0f",
+                "SRR4071760.bowtie2.log:md5,d8407ef3e4af28858ea8081273c9cdca",
+                "SRR6937100.bowtie2.log:md5,7aad58fe913919972b6db310553103fd",
                 "DRR030302.mosdepth.coverage.tsv:md5,4445645711e28ecd07ca0cf4f864d568",
                 "DRR030302.mosdepth.summary.txt:md5,34f75af3fdd00110c9569c3491d3e0ae",
                 "SRR4071760.mosdepth.coverage.tsv:md5,606b13635a4e13a5d8171a950fd6b212",
@@ -1847,13 +1863,13 @@
                 "SRR6937100.mosdepth.summary.txt:md5,a66e374b8e2b73fb1bdc891107b05ade",
                 "DRR030302.sorted.bam.flagstat:md5,18da52dab55ff5a7188f3ad4ce94e0b0",
                 "DRR030302.sorted.bam.idxstats:md5,98f598f60dc0e29dda191c3a6732279e",
-                "DRR030302.sorted.bam.stats:md5,03401e4afb48856490f244535eb3947e",
+                "DRR030302.sorted.bam.stats:md5,368d3d9b5df2e5f8d3f9efd213689157",
                 "SRR4071760.sorted.bam.flagstat:md5,e8dd8d26adb2fd985da16242771960af",
                 "SRR4071760.sorted.bam.idxstats:md5,21d5a8100902fd96ade6abba61e37886",
-                "SRR4071760.sorted.bam.stats:md5,5dc2fa1e59a9469d040df1fad565cbae",
+                "SRR4071760.sorted.bam.stats:md5,30f2c18df32e630d864e7a404ae20cee",
                 "SRR6937100.sorted.bam.flagstat:md5,884eda3ffcbee5c84a59a71ae138e6b2",
                 "SRR6937100.sorted.bam.idxstats:md5,e224704bd96b929c0a93d60c871ffaee",
-                "SRR6937100.sorted.bam.stats:md5,4b7d088eed0b1b1d8cccddb8c2d249ed",
+                "SRR6937100.sorted.bam.stats:md5,547cc965bf0c31106f1a6ec3a6610c3b",
                 "DRR030302.bcftools_stats.txt:md5,99b5cf822427df2657b2e1009bcd3f28",
                 "SRR4071760.bcftools_stats.txt:md5,043c77012f8107e9da9d9dad232ed1f3",
                 "SRR6937100.bcftools_stats.txt:md5,7e339cd492aa69984060bee7d07d1b79",
@@ -1898,12 +1914,20 @@
                 "DRR030302.snpeff.bcftools_stats.txt:md5,7313aafba216715ebbbf1612f087324d",
                 "SRR4071760.snpeff.bcftools_stats.txt:md5,6f5cb9efcbcacb68ce976d22285cfce3",
                 "SRR6937100.snpeff.bcftools_stats.txt:md5,a242a628ced53f56bcdfa63d46084451"
-            ]
+            ],
+            {
+                "variants/ivar/DRR030302.vcf.gz": 1021,
+                "variants/ivar/SRR4071760.vcf.gz": 240,
+                "variants/ivar/SRR6937100.vcf.gz": 31,
+                "variants/ivar/snpeff/DRR030302.snpeff.vcf.gz": 1021,
+                "variants/ivar/snpeff/SRR4071760.snpeff.vcf.gz": 240,
+                "variants/ivar/snpeff/SRR6937100.snpeff.vcf.gz": 31
+            }
         ],
-        "timestamp": "2026-11-24T17:16:51.506511025",
+        "timestamp": "2026-12-09T10:56:00.689019055",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.10.4"
         }
     }
 }

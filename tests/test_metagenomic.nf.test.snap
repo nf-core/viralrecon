@@ -126,19 +126,19 @@
                     "samtools": 1.24
                 },
                 "SAMTOOLS_FLAGSTAT": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_IDXSTATS": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_SORT": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_STATS": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SNPEFF_ANN": {
                     "snpeff": "5.0e"
@@ -1170,7 +1170,7 @@
                 "multiqc_bcftools_stats.yaml:md5,20c330dd689d2d5c8636357d5c71cf40",
                 "multiqc_bowtie2.yaml:md5,79da4033d4c14f7659ef2628b6632eaa",
                 "multiqc_citations.yaml:md5,99f30b0065520c10671a0c6c4b86d39d",
-                "multiqc_fail_mapped_samples_table.yaml:md5,f2ad02c19741b85103893b98fb48f2ac",
+                "multiqc_fail_mapped_samples_table.yaml:md5,f35fe34a0bcfe434e7cbadc35205dd62",
                 "multiqc_fastp.yaml:md5,7bb4ff4215e1a80c19841d2c0eba1209",
                 "multiqc_fastqc.yaml:md5,be95ef7ef18240505f9e77eeeb8e6017",
                 "multiqc_kraken.yaml:md5,8355afff337993f7bd71d9a4671fcac9",
@@ -1178,30 +1178,30 @@
                 "multiqc_pangolin.yaml:md5,00bf3300498050eb5febdb4572717814",
                 "multiqc_quast_quast_minia.yaml:md5,87124e7b3ddc0c96fd6715f13113f096",
                 "multiqc_quast_quast_spades.yaml:md5,b576c73d248f89766f36106c9b1bded7",
-                "multiqc_quast_quast_variants.yaml:md5,7b6469c29501678f461dd328a1770625",
+                "multiqc_quast_quast_variants.yaml:md5,7fef0480ab9da2023e0f3b66f0810cd1",
                 "pangolin_run_table.yaml:md5,20603e4b8c8aecb6600d45f6c12e772f",
                 "snpeff_qualities.yaml:md5,fad625bbfe4f770ace8b139206a6dd33",
                 "snpeff_variant_effects_class.yaml:md5,62eaf9b9f12a1f620b869451e90b7888",
-                "SRR11140744.consensus.fa:md5,cadda00c8a581203dab834b69496cb7a",
-                "SRR11140746.consensus.fa:md5,52213d9c7d4a8238fb601171971d1efb",
+                "SRR11140744.consensus.fa:md5,362dbfce2bcd878e063ebbde7532e64d",
+                "SRR11140746.consensus.fa:md5,d12b19086a144aafbe29da330bd41160",
                 "SRR11140748.consensus.fa:md5,cf2376bb86522ea21d2985308be855b5",
-                "SRR11140744.consensus.N_run.tsv:md5,c86c77ef08a0265a8ed6f437fef0a403",
-                "SRR11140744.consensus.base_counts.tsv:md5,1c6ce0f62881e9ce7662122f50177ae5",
-                "SRR11140746.consensus.N_run.tsv:md5,37ac29c03a884b99c8f5ba745ba8a6eb",
-                "SRR11140746.consensus.base_counts.tsv:md5,648e735d433e0b2334752e268485184b",
+                "SRR11140744.consensus.N_run.tsv:md5,69d27daa582b55e7eb044f1c2aa6daa8",
+                "SRR11140744.consensus.base_counts.tsv:md5,ed612c2808f0fa870617bdc055c65271",
+                "SRR11140746.consensus.N_run.tsv:md5,6a20d8b95692853a8c938d4c3af2e6bf",
+                "SRR11140746.consensus.base_counts.tsv:md5,21bb06761640f252903fa9443f075d0a",
                 "SRR11140748.consensus.N_run.tsv:md5,a2f9bda6f4bb412813b34d8850d23479",
                 "SRR11140748.consensus.base_counts.tsv:md5,fd729bf0246f9888a0c9c22894ee9b1e",
-                "SRR11140744.csv:md5,4d76c2b9a1469e5212c7a1f95c27fce5",
-                "SRR11140746.csv:md5,71d91c71df421a1d1e38e35262ffa31f",
+                "SRR11140744.csv:md5,adc979f3b13ec3411a6306980302c5fc",
+                "SRR11140746.csv:md5,b686459f4a56f78485a9763c687b2a8d",
                 "SRR11140748.csv:md5,bfc684722955b956c62d0ecb42b3bfdc",
                 "SRR11140744.pangolin.csv:md5,95ffd8b8bc8eb4a8715ef1b8d9b77a7c",
                 "SRR11140746.pangolin.csv:md5,d65dfa3b2a0b472dfddabc6b14302990",
                 "SRR11140748.pangolin.csv:md5,9da8e0bab0d7c91f630ef959db8397a4",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
-                "SRR11140744.bowtie2.log:md5,0542904c5a4dfb69defb15931303be3a",
-                "SRR11140746.bowtie2.log:md5,994ea3cfb0fef1e90fe03a554ec23daf",
-                "SRR11140748.bowtie2.log:md5,2552988b2f0bad210babe6300c816b4e",
-                "SRR11140750.bowtie2.log:md5,16331c5e6be2d08bcbcee6e8fd849742",
+                "SRR11140744.bowtie2.log:md5,9a1130e952fee63fc55693e8f7bd8e68",
+                "SRR11140746.bowtie2.log:md5,0198cb871169eeaf98649c2e9e150b39",
+                "SRR11140748.bowtie2.log:md5,2544f6945a64020985706a9af72dab4f",
+                "SRR11140750.bowtie2.log:md5,e885492960cf52936980d59732e9d42b",
                 "SRR11140744.mosdepth.coverage.tsv:md5,efe22e496eb5bb94a4cec6e30843ff5e",
                 "SRR11140744.mosdepth.summary.txt:md5,520d82608f315a470835eecace96bdb1",
                 "SRR11140746.mosdepth.coverage.tsv:md5,6b56704ad2b5e86500ecef7f3eff30dc",
@@ -1210,22 +1210,36 @@
                 "SRR11140748.mosdepth.summary.txt:md5,4e90f1b7be568381a2d626f66006d3dd",
                 "SRR11140744.sorted.bam.flagstat:md5,c8b455397e9f088c9ebcdb00d551fa7a",
                 "SRR11140744.sorted.bam.idxstats:md5,45a753bbdd38e656e84de27ae6f2803b",
-                "SRR11140744.sorted.bam.stats:md5,5767f7d8c6facda75e473699ae875c8f",
+                "SRR11140744.sorted.bam.stats:md5,9bfd906ab9f63a1d37b021a2a3f5d564",
                 "SRR11140746.sorted.bam.flagstat:md5,f5cdc8e2c34917ee50ea0f28fa08098c",
                 "SRR11140746.sorted.bam.idxstats:md5,48033acbc0bf0021c39b7e6f64509d32",
-                "SRR11140746.sorted.bam.stats:md5,7f5addbc378c7b0478677d3a5fbc109d",
+                "SRR11140746.sorted.bam.stats:md5,b9ce5a16c76eb6f922ce20d833f4ecd8",
                 "SRR11140748.sorted.bam.flagstat:md5,e4126ed4ccfa2e3e23b501413eb7cecc",
                 "SRR11140748.sorted.bam.idxstats:md5,26976ca645c7e5e843d5e5ae3ec71242",
-                "SRR11140748.sorted.bam.stats:md5,617660a71e6107158626d700d46c2e71",
+                "SRR11140748.sorted.bam.stats:md5,a61827c49e041a50f3b8f40266b41daa",
                 "SRR11140750.sorted.bam.flagstat:md5,b3dd1cba348c0f22fe71245d6289df63",
                 "SRR11140750.sorted.bam.idxstats:md5,afb83ab4932278c2b98bea310f53ce17",
-                "SRR11140750.sorted.bam.stats:md5,50947064568bec9f1def4bb1a23fe268"
-            ]
+                "SRR11140750.sorted.bam.stats:md5,937d395b9f6e731780f04ac1f79b36b0"
+            ],
+            {
+                "variants/bcftools/SRR11140744.vcf.gz": 2,
+                "variants/bcftools/SRR11140744_norm.vcf.gz": 2,
+                "variants/bcftools/SRR11140746.vcf.gz": 2,
+                "variants/bcftools/SRR11140746_norm.vcf.gz": 2,
+                "variants/bcftools/SRR11140748.vcf.gz": 2,
+                "variants/bcftools/SRR11140748_norm.vcf.gz": 2,
+                "variants/bcftools/consensus/bcftools/SRR11140744.filtered.vcf.gz": 2,
+                "variants/bcftools/consensus/bcftools/SRR11140746.filtered.vcf.gz": 2,
+                "variants/bcftools/consensus/bcftools/SRR11140748.filtered.vcf.gz": 2,
+                "variants/bcftools/snpeff/SRR11140744.snpeff.vcf.gz": 2,
+                "variants/bcftools/snpeff/SRR11140746.snpeff.vcf.gz": 2,
+                "variants/bcftools/snpeff/SRR11140748.snpeff.vcf.gz": 2
+            }
         ],
+        "timestamp": "2026-12-11T09:13:37.887807514",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "26.04.0"
-        },
-        "timestamp": "2026-10-27T14:41:08.61260723"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.4"
+        }
     }
 }

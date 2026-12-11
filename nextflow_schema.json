@@ -73,7 +73,7 @@
                     "pattern": "^\\S+\\.fn?a(sta)?(\\.gz)?$",
                     "fa_icon": "fas fa-font",
                     "description": "Path to FASTA genome file.",
-                    "help_text": "If you have no genome reference available, the pipeline can build one using a FASTA file. This requires additional time and resources, so it's better to use a pre-build index if possible."
+                    "help_text": "Required for variant calling and reference-based analysis. It can be omitted for Illumina de novo assembly when using --skip_variants; reference-dependent assembly analyses will then be skipped. If no pre-built index is provided, the pipeline builds required indices from this FASTA."
                 },
                 "gff": {
                     "oneOf": [
@@ -419,9 +419,9 @@
                     "enum": ["ivar", "bcftools"]
                 },
                 "min_mapped_reads": {
-                    "type": "integer",
-                    "default": 1000,
-                    "description": "Minimum number of mapped reads below which samples are removed from further processing. Some downstream steps in the pipeline will fail if this threshold is too low.",
+                    "type": ["integer", "null"],
+                    "default": null,
+                    "description": "Minimum number of mapped reads below which samples are removed from further processing. If unset, an estimate is calculated per sample from the reference length, mean read length, and minimum consensus depth.",
                     "fa_icon": "fas fa-hand-paper"
                 },
                 "min_depth_variants": {

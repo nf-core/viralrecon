@@ -19,9 +19,7 @@ params.fasta         = getGenomeAttribute('fasta')
 params.gff           = getGenomeAttribute('gff')
 params.bowtie2_index = getGenomeAttribute('bowtie2')
 
-params.nextclade_dataset           = getGenomeAttribute('nextclade_dataset_v3pl')
 params.nextclade_dataset_name      = getGenomeAttribute('nextclade_dataset_name')
-params.nextclade_dataset_tag       = getGenomeAttribute('nextclade_dataset_tag_v3pl')
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -63,6 +61,20 @@ workflow NFCORE_VIRALRECON {
         error "Invalid value for --platform: '${params.platform}'. Allowed values: ${valid_platforms.join(', ')}"
     }
 
+    if (params.genome in ['NC_045512.2', 'MN908947.3'] && (params.skip_pangolin || params.skip_freyja)) {
+        log.warn "Pangolin and Freyja are disabled by default. To enable them, create a params.yml file with:skip_pangolin: false and skip_freyja: false."
+    }
+
+    if (params.platform == 'illumina' && params.skip_variants && !params.skip_nextclade) {
+        log.warn "Nextclade is only executed in variant calling mode. Since --skip_variants is set, Nextclade will be skipped as well."
+    }
+
+    def nextclade_disabled = params.skip_nextclade || (params.platform == 'illumina' && params.skip_variants || params.skip_consensus)
+
+    if (!nextclade_disabled && !params.nextclade_dataset && (!params.nextclade_dataset_tag || !params.nextclade_dataset_name)) {
+        error "Nextclade requires either --nextclade_dataset or --nextclade_dataset_tag and --nextclade_dataset_name when Nextclade is enabled. Provide one of these parameters or set --skip_nextclade."
+    }
+
     if (params.consensus_caller == 'bcftools' && params.min_allele_freq_consensus < 0.5) {
         error "Parameter --min_allele_freq_consensus cannot be less than 0.5 when --consensus_caller is 'bcftools' (current value: ${params.min_allele_freq_consensus}). BCFtools consensus cannot use this threshold to call ambiguous positions; it can only selects the major allele. The minimum possible value is 0.5."
     }
@@ -71,7 +83,7 @@ workflow NFCORE_VIRALRECON {
         log.warn "The default value of --min_allele_freq_consensus (0.75) works differently with iVar than with BCFtools consensus: iVar will introduce ambiguous nucleotides when no single base reaches this threshold. Consider changing the default value depending on your analysis needs."
     }
 
-    if (params.platform == 'illumina' && params.consensus_caller == 'ivar' && params.variant_caller == 'ivar' && !params.skip_variants) {
+    if (params.platform == 'illumina' && params.consensus_caller == 'ivar' && params.variant_caller == 'ivar' && !params.skip_variants && params.min_allele_freq_consensus != 0.75) {
         log.warn "IVAR_VARIANTS_TO_VCF uses a fixed --consensus_af 0.75 when --consensus_caller is 'ivar'. --min_allele_freq_consensus does not change the threshold used by this conversion step as it needs more testing."
     }
 
@@ -103,6 +115,7 @@ workflow NFCORE_VIRALRECON {
 
     emit:
     multiqc_report = VIRALRECON.out.multiqc_report // channel: /path/to/multiqc_report.html
+    min_mapped_reads_failures = VIRALRECON.out.min_mapped_reads_failures
 }
 
 /*
@@ -149,7 +162,8 @@ workflow {
         params.plaintext_email,
         params.outdir,
         params.monochrome_logs,
-        NFCORE_VIRALRECON.out.multiqc_report
+        NFCORE_VIRALRECON.out.multiqc_report,
+        NFCORE_VIRALRECON.out.min_mapped_reads_failures
     )
 }
 
