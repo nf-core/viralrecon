@@ -1,9 +1,8 @@
 Changes in component 'nf-core/multiqc'
-'modules/nf-core/multiqc/environment.yml' is unchanged
 Changes in 'multiqc/meta.yml':
 --- modules/nf-core/multiqc/meta.yml
 +++ modules/nf-core/multiqc/meta.yml
-@@ -87,6 +87,12 @@
+@@ -93,6 +93,12 @@
            description: Plots created by MultiQC
            pattern: "*_plots"
            ontologies: []
@@ -20,7 +19,7 @@ Changes in 'multiqc/meta.yml':
 Changes in 'multiqc/main.nf':
 --- modules/nf-core/multiqc/main.nf
 +++ modules/nf-core/multiqc/main.nf
-@@ -8,12 +8,13 @@
+@@ -11,12 +11,13 @@
          : 'community.wave.seqera.io/library/multiqc:1.35--c17fb751507e9dfc'}"
  
      input:
@@ -36,7 +35,7 @@ Changes in 'multiqc/main.nf':
      // MultiQC should not push its versions to the `versions` topic. Its input depends on the versions topic to be resolved thus outputting to the topic will let the pipeline hang forever
      tuple val("${task.process}"), val('multiqc'), eval('multiqc --version | sed "s/.* //g"'), emit: versions
  
-@@ -22,17 +23,53 @@
+@@ -25,17 +26,53 @@
  
      script:
      def args = task.ext.args ?: ''
@@ -91,8 +90,10 @@ Changes in 'multiqc/main.nf':
          ${replace} \\
          ${samples} \\
 
-'modules/nf-core/multiqc/tests/main.nf.test.snap' is unchanged
-'modules/nf-core/multiqc/tests/nextflow.config' is unchanged
+'modules/nf-core/multiqc/environment.yml' is unchanged
+'modules/nf-core/multiqc/.conda-lock/linux_amd64-bd-c17fb751507e9dfc_1.txt' is unchanged
+'modules/nf-core/multiqc/.conda-lock/linux_arm64-bd-5c84a5000a226ab5_1.txt' is unchanged
+'modules/nf-core/multiqc/tests/custom_prefix.config' is unchanged
 Changes in 'multiqc/tests/main.nf.test':
 --- modules/nf-core/multiqc/tests/main.nf.test
 +++ modules/nf-core/multiqc/tests/main.nf.test
@@ -130,7 +131,6 @@ Changes in 'multiqc/tests/main.nf.test':
  
      test("sarscov2 single-end [fastqc] [config]") {
 
-'modules/nf-core/multiqc/tests/custom_prefix.config' is unchanged
-'modules/nf-core/multiqc/.conda-lock/linux_amd64-bd-c17fb751507e9dfc_1.txt' is unchanged
-'modules/nf-core/multiqc/.conda-lock/linux_arm64-bd-5c84a5000a226ab5_1.txt' is unchanged
+'modules/nf-core/multiqc/tests/main.nf.test.snap' is unchanged
+'modules/nf-core/multiqc/tests/nextflow.config' is unchanged
 ************************************************************

@@ -348,7 +348,7 @@ workflow VIRALRECON {
         if (!params.skip_kraken2) {
             KRAKEN2_KRAKEN2 (
                 ch_variants_fastq,
-                genome.kraken2_db,
+                genome.kraken2_db.map { db -> tuple([:], db) },
                 params.kraken2_variants_host_filter || params.kraken2_assembly_host_filter,
                 params.kraken2_variants_host_filter || params.kraken2_assembly_host_filter
             )
@@ -993,7 +993,7 @@ workflow VIRALRECON {
         if (!params.skip_kraken2) {
             KRAKEN2_KRAKEN2 (
                 ch_variants_fastq,
-                genome.kraken2_db,
+                genome.kraken2_db.map { db -> tuple([:], db) },
                 params.kraken2_variants_host_filter || params.kraken2_assembly_host_filter,
                 params.kraken2_variants_host_filter || params.kraken2_assembly_host_filter
             )

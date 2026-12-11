@@ -69,7 +69,7 @@ workflow NFCORE_VIRALRECON {
         log.warn "Nextclade is only executed in variant calling mode. Since --skip_variants is set, Nextclade will be skipped as well."
     }
 
-    def nextclade_disabled = params.skip_nextclade || (params.platform == 'illumina' && params.skip_variants || params.skip_consensus)
+    def nextclade_disabled = params.skip_nextclade || (params.platform == 'illumina' && (params.skip_variants || params.skip_consensus))
 
     if (!nextclade_disabled && !params.nextclade_dataset && (!params.nextclade_dataset_tag || !params.nextclade_dataset_name)) {
         error "Nextclade requires either --nextclade_dataset or --nextclade_dataset_tag and --nextclade_dataset_name when Nextclade is enabled. Provide one of these parameters or set --skip_nextclade."

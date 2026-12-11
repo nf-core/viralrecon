@@ -1,9 +1,26 @@
 Changes in component 'nf-core/artic/guppyplex'
-'modules/nf-core/artic/guppyplex/main.nf' is changed
+Changes in 'artic/guppyplex/meta.yml':
+--- modules/nf-core/artic/guppyplex/meta.yml
++++ modules/nf-core/artic/guppyplex/meta.yml
+@@ -19,9 +19,9 @@
+         description: |
+           Groovy Map containing sample information
+           e.g. [ id:'test', single_end:false ]
+-    - fastq_dir:
+-        type: directory
+-        description: Directory containing the fastq files with demultiplexed reads
++    - fastqs:
++        type: path
++        description: Path to the fastq files with demultiplexed reads
+         pattern: "*"
+ output:
+   fastq:
+
+Changes in 'artic/guppyplex/main.nf':
 --- modules/nf-core/artic/guppyplex/main.nf
 +++ modules/nf-core/artic/guppyplex/main.nf
-@@ -8,7 +8,7 @@
-         'community.wave.seqera.io/library/artic:1.6.2--d4956cdc155b8612' }"
+@@ -11,7 +11,7 @@
+         : 'community.wave.seqera.io/library/artic:1.12.1--d7610cb5861f0c4e'}"
  
      input:
 -    tuple val(meta), path(fastq_dir)
@@ -11,7 +28,7 @@ Changes in component 'nf-core/artic/guppyplex'
  
      output:
      tuple val(meta), path("*.fastq.gz"), emit: fastq
-@@ -24,7 +24,7 @@
+@@ -27,7 +27,7 @@
      artic \\
          guppyplex \\
          ${args} \\
@@ -21,7 +38,9 @@ Changes in component 'nf-core/artic/guppyplex'
  
      pigz -p ${task.cpus} *.fastq
 
-'modules/nf-core/artic/guppyplex/meta.yml' is unchanged
 'modules/nf-core/artic/guppyplex/environment.yml' is unchanged
+'modules/nf-core/artic/guppyplex/.conda-lock/linux_arm64-bd-0309716e6268c870_1.txt' is unchanged
+'modules/nf-core/artic/guppyplex/.conda-lock/linux_amd64-bd-d7610cb5861f0c4e_1.txt' is unchanged
 'modules/nf-core/artic/guppyplex/tests/main.nf.test' is unchanged
+'modules/nf-core/artic/guppyplex/tests/main.nf.test.snap' is unchanged
 ************************************************************
