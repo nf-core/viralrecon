@@ -36,13 +36,17 @@ workflow PREPARE_GENOME_ILLUMINA {
     //
     // Uncompress genome fasta file if required
     //
-    if (fasta.endsWith('.gz')) {
-        GUNZIP_FASTA (
-            [ [:], fasta ]
-        )
-        ch_fasta    = GUNZIP_FASTA.out.gunzip.map { _meta, gunzip -> gunzip }
+    if (fasta) {
+        if (fasta.endsWith('.gz')) {
+            GUNZIP_FASTA (
+                [ [:], fasta ]
+            )
+            ch_fasta    = GUNZIP_FASTA.out.gunzip.map { _meta, gunzip -> gunzip }
+        } else {
+            ch_fasta = channel.value(file(fasta))
+        }
     } else {
-        ch_fasta = channel.value(file(fasta))
+        ch_fasta = channel.empty()
     }
 
     //
@@ -63,13 +67,17 @@ workflow PREPARE_GENOME_ILLUMINA {
     //
     // Create chromosome sizes file
     //
-    SAMTOOLS_FAIDX (
-        ch_fasta.map { fasta_file ->
-            [ [:], fasta_file, [] ] },
-        true
-    )
-    ch_fai         = SAMTOOLS_FAIDX.out.fai.map { _meta, fai -> fai }
-    ch_chrom_sizes = SAMTOOLS_FAIDX.out.sizes.map { _meta, sizes -> sizes }
+    ch_fai         = channel.empty()
+    ch_chrom_sizes = channel.empty()
+    if (fasta) {
+        SAMTOOLS_FAIDX (
+            ch_fasta.map { fasta_file ->
+                [ [:], fasta_file, [] ] },
+            true
+        )
+        ch_fai         = SAMTOOLS_FAIDX.out.fai.map { _meta, fai -> fai }
+        ch_chrom_sizes = SAMTOOLS_FAIDX.out.sizes.map { _meta, sizes -> sizes }
+    }
 
     //
     // Prepare reference files required for variant calling
@@ -204,7 +212,7 @@ workflow PREPARE_GENOME_ILLUMINA {
                         [[id:'custom_blastdb'], file(params.blast_db)]
                     )
                 }
-            } else {
+            } else if (fasta) {
                 BLAST_MAKEBLASTDB (
                     ch_fasta.map { fasta_file ->
                         [ [:], fasta_file ] },
@@ -232,16 +240,16 @@ workflow PREPARE_GENOME_ILLUMINA {
     //
     // Materialize reference channels so they can be reused by multiple consumers
     //
-    def ch_reference_fasta                = ch_fasta.collect(flat: false).map { files -> files[0] }
-    def ch_reference_fai                  = ch_fai.collect(flat: false).map { files -> files[0] }
-    def ch_reference_chrom_sizes          = ch_chrom_sizes.collect(flat: false).map { files -> files[0] }
+    def ch_reference_fasta                = fasta ? ch_fasta.collect(flat: false).map { files -> files[0] } : channel.empty()
+    def ch_reference_fai                  = fasta ? ch_fai.collect(flat: false).map { files -> files[0] } : channel.empty()
+    def ch_reference_chrom_sizes          = fasta ? ch_chrom_sizes.collect(flat: false).map { files -> files[0] } : channel.empty()
     def ch_reference_bowtie2_index        = !params.skip_variants ? ch_bowtie2_index.collect(flat: false).map { indexes -> indexes[0] } : []
     def ch_reference_gff                  = gff ? ch_gff.collect(flat: false).map { files -> files[0] } : []
     def ch_reference_primer_bed           = (params.trim_primers && primer_bed) ? ch_primer_bed.collect(flat: false).map { files -> files[0] } : []
-    def ch_reference_primer_fasta         = (params.trim_primers && !params.skip_assembly && !params.skip_cutadapt) ? ch_primer_fasta.collect(flat: false).map { files -> files[0] instanceof List ? files[0][1] : files[0] } : []
-    def ch_reference_primer_collapsed_bed = (params.trim_primers && !params.skip_mosdepth) ? ch_primer_collapsed_bed.collect(flat: false).map { files -> files[0] } : []
+    def ch_reference_primer_fasta         = (params.trim_primers && !params.skip_assembly && !params.skip_cutadapt && (params.primer_fasta || fasta)) ? ch_primer_fasta.collect(flat: false).map { files -> files[0] instanceof List ? files[0][1] : files[0] } : []
+    def ch_reference_primer_collapsed_bed = (params.trim_primers && !params.skip_variants && !params.skip_mosdepth) ? ch_primer_collapsed_bed.collect(flat: false).map { files -> files[0] } : []
     def ch_reference_nextclade_db         = (!params.skip_consensus && !params.skip_nextclade) ? ch_nextclade_db.collect(flat: false).map { dirs -> dirs[0] } : []
-    def ch_reference_blast_db             = (!params.skip_blast && !params.skip_assembly) ? ch_blast_db.collect(flat: false).map { dirs -> dirs[0] } : []
+    def ch_reference_blast_db             = (!params.skip_blast && !params.skip_assembly && (params.blast_db || fasta)) ? ch_blast_db.collect(flat: false).map { dirs -> dirs[0] } : []
     def ch_reference_kraken2_db           = (!params.skip_kraken2) ? ch_kraken2_db.collect(flat: false).map { dirs -> dirs[0] } : []
     def ch_reference_snpeff_db            = (!params.skip_variants && gff && !params.skip_snpeff) ? ch_snpeff_db.collect(flat: false).map { dirs -> dirs[0] } : []
     def ch_reference_snpeff_config        = (!params.skip_variants && gff && !params.skip_snpeff) ? ch_snpeff_config.collect(flat: false).map { files -> files[0] } : []

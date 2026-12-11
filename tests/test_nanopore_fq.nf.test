@@ -3,9 +3,9 @@ nextflow_pipeline {
     name "Test pipeline"
     script "../main.nf"
     tag "pipeline"
-    profile "test_ev"
+    profile "test_nanopore_fq"
 
-    test("-profile test_ev") {
+    test("-profile test_nanopore_fq") {
 
         when {
             params {
@@ -15,10 +15,13 @@ nextflow_pipeline {
 
         then {
             // stable_name: All files + folders in ${params.outdir}/ with a stable name
-            def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignoreFile: 'tests/.nftignore_stable_name', ignore: ['pipeline_info/*.{html,json,txt}'])
+            def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignoreFile: 'tests/.nftignore_stable_name', ignore: ['pipeline_info/*.{html,json,txt}', 'nanoplot/*/NanoPlot*.log'])
             // stable_path: All files in ${params.outdir}/ with stable content
-            def stable_path = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore')
+            def stable_path = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore', ignore: ['kraken2/*.kraken2.classifiedreads.txt', 'kraken2/*.unclassified.fastq.gz', '**/multiqc_data/bcftools_stats_vqc_*.yaml', '**/multiqc_data/snpeff_qualities.yaml'])
+            def vcfVariantCounts = UTILS.getVcfVariantCounts(params.outdir)
             def softwareYaml = removeNextflowVersion("$outputDir/pipeline_info/nf_core_viralrecon_software_mqc_versions.yml")
+            softwareYaml.remove('NEXTCLADE_RUN')
+            softwareYaml.remove('PLOT_BASE_DENSITY')
 
             assertAll(
                 { assert workflow.success},
@@ -28,7 +31,9 @@ nextflow_pipeline {
                     // All stable path name, with a relative path
                     stable_name,
                     // All files with stable contents
-                    stable_path
+                    stable_path,
+                    // Number of variants in each VCF, including files ignored by content snapshots
+                    vcfVariantCounts
                 ).match() }
             )
         }

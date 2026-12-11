@@ -20,6 +20,7 @@ Special thanks to the following for their code contributions to the release:
 - [Lili Andersson-Li](https://github.com/LilyAnderssonLee)
 - [Víctor López](https://github.com/victor5lm)
 - [Stefano Boriero](https://github.com/stefanoboriero)
+- [CJ Jossart] (https://github.com/cjjossart)
 
 Thank you to everyone else that has contributed by reporting bugs, enhancements or in any other way, shape or form.
 
@@ -43,26 +44,36 @@ Thank you to everyone else that has contributed by reporting bugs, enhancements 
 - [[PR #626](https://github.com/nf-core/viralrecon/pull/626)] - Add `--no-same-owner` to nanopore `UNTAR` on Azure Batch
 - [[PR #625](https://github.com/nf-core/viralrecon/pull/625)] - Fix `.str` accessor crash on single-value `AD` in `make_variants_long_table.py`
 - [[PR #629](https://github.com/nf-core/viralrecon/pull/629)] - Added a new variant calling tool `lofreq` for Illumina data
+- [[PR #613](https://github.com/nf-core/viralrecon/pull/613)] - Addition of variant and consensus frequency and depth thresholds
+- [[PR #611](https://github.com/nf-core/viralrecon/pull/611)] - Improve the HIV drug resistance detection
+- [[PR #649](https://github.com/nf-core/viralrecon/pull/649)] - Update `freyja/variants` module (now takes fasta + fai)
+- [[PR #650](https://github.com/nf-core/viralrecon/pull/650)] - Add `--no-same-owner` to `UNTAR_PANGODB`
+- [[PR #646](https://github.com/nf-core/viralrecon/pull/646)] - Fixed multiple issues (#598, #604, #642, #643, #598, #567).
 
 ### Parameters
 
-| Old parameter              | New parameter                |
-| -------------------------- | ---------------------------- |
-|                            | `--taxidlist`                |
-|                            | `--perform_hiv_resistance`   |
-|                            | `--hivdb_xml`                |
-|                            | `--apobec_drm`               |
-|                            | `--apobec_csv`               |
-|                            | `--unusual_csv`              |
-|                            | `--sdrms_csv`                |
-|                            | `--mutation_csv`             |
-| `--freyja_lineages`        | `--freyja_lineages_meta`     |
-|                            | `--freyja_lineages_topology` |
-| `--protocol`               | `--trim_primers`             |
-| `--artic_minion_model_dir` | `--clair3_model_dir`         |
-| `--artic_minion_model`     | `--clair3_model`             |
-|                            | `--mapper_nanopore`          |
-| `--skip_multiqc`           |                              |
+| Old parameter              | New parameter                 |
+| -------------------------- | ----------------------------- |
+|                            | `--taxidlist`                 |
+|                            | `--perform_hiv_resistance`    |
+|                            | `--hivdb_xml`                 |
+|                            | `--apobec_drm`                |
+|                            | `--apobec_csv`                |
+|                            | `--unusual_csv`               |
+|                            | `--sdrms_csv`                 |
+|                            | `--mutation_csv`              |
+| `--freyja_lineages`        | `--freyja_lineages_meta`      |
+|                            | `--freyja_lineages_topology`  |
+| `--protocol`               | `--trim_primers`              |
+| `--artic_minion_model_dir` | `--clair3_model_dir`          |
+| `--artic_minion_model`     | `--clair3_model`              |
+|                            | `--mapper_nanopore`           |
+| `--skip_multiqc`           |                               |
+|                            | `--min_allele_freq_variants`  |
+|                            | `--min_depth_variants`        |
+|                            | `--min_allele_freq_consensus` |
+|                            | `--min_depth_consensus`       |
+|                            | `--split_hiv_fragments`       |
 
 > **NB:** Parameter has been **updated** if both old and new parameter information is present.
 > **NB:** Parameter has been **added** if just the new parameter information is present.
@@ -82,20 +93,20 @@ Note, since the pipeline is now using Nextflow DSL2, each process will be run wi
 | `cutadapt`          | 5.0         | 5.2              |
 | `fastp`             | 1.0.1       | 1.4.0            |
 | `Freyja`            | 2.0.1       | 2.0.6            |
-| `htslib`            | 1.22        | 1.24             |
+| `htslib`            | 1.22        | 1.25             |
 | `liftoff`           |             | 1.6.3            |
 | `minia`             | 3.2.6       | 3.2.6=h22625ea_6 |
 | `minimap2`          |             | 2.30             |
 | `mosdepth`          | 0.3.11      | 0.3.14           |
 | `multiqc`           | 1.34        | 1.35             |
 | `nanoplot`          | 1.46.1      | 1.48.0           |
-| `nextclade`         | 3.11.0      | 3.21.2           |
+| `nextclade`         | 3.11.0      | 3.29.1           |
 | `pangolin`          | 4.3.1       | 4.4              |
 | `pangolin-data`     | 1.32        | 1.39             |
 | `parallel`          |             | 20210222         |
 | `picard`            | 3.4.0       | 3.5.0            |
 | `pysam`             |             | 0.23.3           |
-| `samtools`          | 1.22.1      | 1.24             |
+| `samtools`          | 1.22.1      | 1.25             |
 | `sierra-local`      |             | 0.4.3            |
 | `snakemake`         | 7.32.4      |                  |
 | `snakemake-minimal` |             | 9.21.1           |
@@ -120,7 +131,7 @@ Special thanks to the following for their code contributions to the release:
 - [Sara Monzon](https://github.com/saramonzon)
 - [Matthias Hörtenhuber](https://github.com/mashehu)
 - [Anna Norén](https://github.com/AnnaNoren)
-- [JC Jossart](https://github.com/cjjossart)
+- [CJ Jossart](https://github.com/cjjossart)
 - [Leo Caparica](https://github.com/CaparicaLeo)
 - [Michael L Heuer](https://github.com/heuermh)
 

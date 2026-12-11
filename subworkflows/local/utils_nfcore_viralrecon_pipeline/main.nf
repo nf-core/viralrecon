@@ -104,7 +104,13 @@ workflow PIPELINE_INITIALISATION {
         channel
             .fromList(samplesheetToList(input, "${projectDir}/assets/schema_input.json"))
             .map {
-                meta, fastq_1, fastq_2, _barcode->
+                meta, fastq_1, fastq_2, barcode->
+                    if (!fastq_1) {
+                        error("Please check input samplesheet -> 'fastq_1' must be provided for Illumina sample '${meta.id}'.")
+                    }
+                    if (barcode) {
+                        log.warn("Ignoring 'barcode' column for Illumina sample '${meta.id}'.")
+                    }
                     if (!fastq_2) {
                         return [ meta.id, meta + [ single_end:true ], [ fastq_1 ] ]
                     } else {
@@ -119,13 +125,43 @@ workflow PIPELINE_INITIALISATION {
             }
             .set { ch_samplesheet }
     } else if (params.platform == 'nanopore') {
+        //
+        // Each sample is provided either with FastQ file(s) in 'fastq_1' or with a 'barcode' found in --fastq_dir
+        // Emits: [ meta, [ fastq, ... ], barcode ] where fastqs is empty for barcode samples and barcode is null for FastQ samples
+        // Multiple rows for the same sample are merged together
+        //
         ch_samplesheet = channel.empty()
-        if (input){
+        if (input) {
             channel
                 .fromList(samplesheetToList(input, "${projectDir}/assets/schema_input.json"))
                 .map {
-                    meta, _fastq_1, _fastq_2, barcode->
-                        tuple( "barcode"+ String.format('%02d', barcode).toString(), meta.id)
+                    meta, fastq_1, fastq_2, barcode ->
+                        if (fastq_2) {
+                            error("Please check input samplesheet -> 'fastq_2' is not supported for Nanopore sample '${meta.id}'. Leave the column empty.")
+                        }
+                        if (fastq_1 && barcode) {
+                            error("Please check input samplesheet -> provide either 'fastq_1' or 'barcode' for Nanopore sample '${meta.id}', not both.")
+                        }
+                        if (!fastq_1 && !barcode) {
+                            error("Please check input samplesheet -> provide either 'fastq_1' or 'barcode' for Nanopore sample '${meta.id}'.")
+                        }
+                        if (barcode && !params.fastq_dir) {
+                            error("Please check input samplesheet -> Nanopore sample '${meta.id}' uses a 'barcode', so '--fastq_dir' must be provided.")
+                        }
+                        def barcode_id = barcode ? "barcode" + String.format('%02d', barcode as Integer) : null
+                        [ meta.id, meta + [ single_end:true ], fastq_1 ?: null, barcode_id ]
+                }
+                .groupTuple()
+                .map { _id, metas, fastqs, barcodes ->
+                    def fastq_list   = fastqs.findAll { fastq -> fastq }
+                    def barcode_list = barcodes.findAll { barcode -> barcode }.unique()
+                    if (fastq_list && barcode_list) {
+                        error("Please check input samplesheet -> Nanopore sample '${metas[0].id}' mixes 'fastq_1' and 'barcode' rows. Use one or the other per sample.")
+                    }
+                    if (barcode_list.size() > 1) {
+                        error("Please check input samplesheet -> Nanopore sample '${metas[0].id}' has multiple barcodes: ${barcode_list.join(', ')}.")
+                    }
+                    [ metas[0], fastq_list, barcode_list ? barcode_list[0] : null ]
                 }
                 .set { ch_samplesheet }
         }
@@ -150,10 +186,12 @@ workflow PIPELINE_COMPLETION {
     outdir          //    path: Path to output directory where results will be published
     monochrome_logs // boolean: Disable ANSI colour codes in log output
     multiqc_report  //  string: Path to MultiQC report
+    min_mapped_reads_failures // channel: [sample ID, observed mapped reads, minimum mapped reads]
 
     main:
-    summary_params = paramsSummaryMap(workflow, parameters_schema: "nextflow_schema.json")
+    summary_params = paramsSummaryMap(parameters_schema: "nextflow_schema.json")
     def multiqc_reports = multiqc_report.toList()
+    def mapped_reads_failures = min_mapped_reads_failures.toList()
 
     //
     // Completion email and summary
@@ -173,6 +211,15 @@ workflow PIPELINE_COMPLETION {
 
         completionSummary(monochrome_logs)
 
+        def failed_samples = mapped_reads_failures.isBound() ? mapped_reads_failures.getVal() : []
+        if (failed_samples) {
+            def failure_lines = failed_samples
+                .sort { a, b -> a[0] <=> b[0] }
+                .collect { failure ->
+                    "  - ${failure[0]}: minimum mapped reads threshold was ${failure[2]}; observed ${failure[1]} mapped reads"
+                }
+            log.info "Samples that failed min_mapped_reads:\n${failure_lines.join('\n')}"
+        }
     }
 
     workflow.onError {
@@ -404,7 +451,7 @@ def getNumVariantsFromBCFToolsStats(bcftools_stats) {
 //
 // Function that parses and returns the number of mapped reads from flagstat files
 //
-def getFlagstatMappedReads(flagstat_file, params) {
+def getFlagstatMappedReads(flagstat_file, min_mapped_reads) {
     def mapped_reads = 0
     flagstat_file.eachLine { line ->
         if (line.contains(' mapped (')) {
@@ -413,10 +460,70 @@ def getFlagstatMappedReads(flagstat_file, params) {
     }
 
     def pass = false
-    if (mapped_reads > params.min_mapped_reads.toInteger()) {
+    if (mapped_reads > min_mapped_reads.toInteger()) {
         pass = true
     }
     return [ mapped_reads, pass ]
+}
+
+//
+// Calculate the mean read length from one or more FASTQ files
+//
+def getMeanReadLength(fastq_files) {
+    long total_bases = 0
+    long total_reads = 0
+    def files = fastq_files instanceof Collection ? fastq_files : [fastq_files]
+
+    files.each { fastq ->
+        def input_stream = java.nio.file.Files.newInputStream(file(fastq))
+        if (fastq.toString().endsWith('.gz')) {
+            input_stream = new java.util.zip.GZIPInputStream(input_stream)
+        }
+        def reader = new java.io.BufferedReader(new java.io.InputStreamReader(input_stream))
+        def line_number = [0]
+        reader.lines().forEach { line ->
+            if (line_number[0] % 4 == 1) {
+                total_bases += line.length()
+                total_reads = total_reads + 1
+            }
+            line_number[0] = line_number[0] + 1
+        }
+        reader.close()
+    }
+
+    if (total_reads == 0) {
+        error('Cannot estimate minimum mapped reads from empty FASTQ files')
+    }
+
+    return total_bases / total_reads.toDouble()
+}
+
+//
+// Get the mean read length reported by fastp for read 1
+//
+def getFastpRead1MeanLength(json_file) {
+    def json = new groovy.json.JsonSlurper().parseText(json_file.text)
+    def summary = json.summary
+    def read_length = summary.after_filtering?.read1_mean_length ?: summary.before_filtering?.read1_mean_length
+    if (!read_length) {
+        error("Could not find read1_mean_length in fastp JSON file: ${json_file}")
+    }
+    return read_length as double
+}
+
+//
+// Calculate the total nucleotide length of a reference from its FAI index
+//
+def getReferenceLength(fai_file) {
+    return java.nio.file.Files.readAllLines(file(fai_file)).sum { line -> line.split('\t')[1].toLong() }
+}
+
+//
+// Estimate the minimum mapped-read count needed to reach the requested depth
+//
+def estimateMinMappedReads(read_length, fai_file, min_depth) {
+    def reference_length = getReferenceLength(fai_file)
+    return Math.ceil((reference_length * min_depth) / read_length).toLong()
 }
 
 

@@ -4,8 +4,8 @@ process SIERRALOCAL {
 
     conda "${moduleDir}/environment.yml"
     container "${ workflow.containerEngine == 'singularity' && !task.ext.singularity_pull_docker_container ?
-        'https://depot.galaxyproject.org/singularity/sierra-local:0.4.3--py310hdfd78af_0' :
-        'biocontainers/sierra-local:0.4.3--py310hdfd78af_0' }"
+        'https://depot.galaxyproject.org/singularity/sierra-local:0.4.4--py310hdfd78af_0' :
+        'biocontainers/sierra-local:0.4.4--py310hdfd78af_0' }"
 
     input:
     tuple val(meta), path(fasta)
@@ -26,12 +26,12 @@ process SIERRALOCAL {
     script:
     def prefix              = task.ext.prefix     ?: "${meta.id}"
     def args                = task.ext.args       ?: ''
-    def hivdb_xml_arg       = params.hivdb_xml    ? "-xml  ${params.hivdb_xml}"            : ''
-    def apobec_drm_arg      = params.apobec_drm   ? "-json ${params.apobec_drm}"           : ''
-    def apobec_csv_arg      = params.apobec_csv   ? "-apobec_csv ${params.apobec_csv}"     : ''
-    def unusual_csv_arg     = params.unusual_csv  ? "-unusual_csv ${params.unusual_csv}"   : ''
-    def sdrms_csv_arg       = params.sdrms_csv    ? "-sdrms_csv ${params.sdrms_csv}"       : ''
-    def mutation_csv_arg    = params.mutation_csv ? "-mutation_csv ${params.mutation_csv}" : ''
+    def hivdb_xml_arg       = params.hivdb_xml    ? "-xml ${hivdb_xml}" : ''
+    def apobec_drm_arg      = params.apobec_drm   ? "-json ${apobec_drm}" : ''
+    def apobec_csv_arg      = params.apobec_csv   ? "-apobec_csv ${apobec_csv}" : ''
+    def unusual_csv_arg     = params.unusual_csv  ? "-unusual_csv ${unusual_csv}" : ''
+    def sdrms_csv_arg       = params.sdrms_csv    ? "-sdrms_csv ${sdrms_csv}" : ''
+    def mutation_csv_arg    = params.mutation_csv ? "-mutation_csv ${mutation_csv}" : ''
 
     """
     sierralocal \\

@@ -103,6 +103,15 @@ nextflow_pipeline {
             params: [
                 primer_set_version: '5.3.2'
             ]
+        ],
+        [
+            name: "-profile test --min_mapped_reads 1000 --freyja_barcodes null --freyja_lineages_meta --freyja_lineages_topology null",
+            params: [
+                min_mapped_reads: 1000,
+                freyja_barcodes: null,
+                freyja_lineages_meta: null,
+                freyja_lineages_topology: null
+            ]
         ]
     ]
 
@@ -125,6 +134,7 @@ nextflow_pipeline {
                 def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignoreFile: 'tests/.nftignore_stable_name', ignore: ['pipeline_info/*.{html,json,txt}', 'assembly/**/plasmidid/**/mashclust_*.log'])
                 // stable_path: All files in ${params.outdir}/ with stable content
                 def stable_path = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore', ignore: ['**/*.consensus.qual.txt', '**/snpeff/*.snpeff.{vcf.gz,vcf.gx.tbi}', 'variants/**/*.{vcf.gz,vcf.gz.tbi}', 'assembly/spades/corona/**.scaffolds.fa.gz', 'assembly/spades/corona/abacas/*.abacas.{nucmer.tiling,tab}', 'assembly/spades/corona/blastn/*.blastn.txt'])
+                def vcfVariantCounts = UTILS.getVcfVariantCounts(params.outdir)
                 def softwareYaml = removeNextflowVersion("$outputDir/pipeline_info/nf_core_viralrecon_software_mqc_versions.yml")
                 softwareYaml.remove('NEXTCLADE_RUN')
                 softwareYaml.remove('PLOT_BASE_DENSITY')
@@ -137,7 +147,9 @@ nextflow_pipeline {
                         // All stable path name, with a relative path
                         stable_name,
                         // All files with stable contents
-                        stable_path
+                        stable_path,
+                        // Number of variants in each VCF, including files ignored by content snapshots
+                        vcfVariantCounts
                     ).match() }
                 )
             }

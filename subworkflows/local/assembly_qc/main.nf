@@ -25,7 +25,7 @@ workflow ASSEMBLY_QC {
     //
     ch_blast_txt        = channel.empty()
     ch_blast_filter_txt = channel.empty()
-    if (!params.skip_blast) {
+    if (!params.skip_blast && (params.fasta || params.blast_db)) {
         BLAST_BLASTN (
             scaffolds,
             blast_db,
@@ -48,7 +48,7 @@ workflow ASSEMBLY_QC {
     //
     ch_quast_results = channel.empty()
     ch_quast_tsv     = channel.empty()
-    if (!params.skip_assembly_quast) {
+    if (!params.skip_assembly_quast && params.fasta) {
         scaffolds
             .collect{ _meta, scaffolds_file -> scaffolds_file }
             .map { scaffolds_collect -> tuple([id: "quast"], scaffolds_collect) }
@@ -68,7 +68,7 @@ workflow ASSEMBLY_QC {
     // Contiguate assembly with ABACAS
     //
     ch_abacas_results = channel.empty()
-    if (!params.skip_abacas) {
+    if (!params.skip_abacas && params.fasta) {
         ABACAS (
             scaffolds,
             fasta.map { fasta_files ->
@@ -88,7 +88,7 @@ workflow ASSEMBLY_QC {
     ch_plasmidid_database = channel.empty()
     ch_plasmidid_fasta    = channel.empty()
     ch_plasmidid_kmer     = channel.empty()
-    if (!params.skip_plasmidid) {
+    if (!params.skip_plasmidid && params.fasta) {
         PLASMIDID (
             scaffolds,
             fasta

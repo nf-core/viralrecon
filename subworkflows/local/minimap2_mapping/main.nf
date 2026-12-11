@@ -48,15 +48,12 @@ workflow MINIMAP2_MAPPING {
 
     ch_minimap_bam = channel.empty()
 
-    if (params.protocol == 'amplicon'){
+    if (params.trim_primers){
 
         ch_input_bam_aligntrim = MINIMAP2_ALIGN.out.bam
             .join(MINIMAP2_ALIGN.out.index, by: [0])
             .combine(bed_file)
-            .map { bam_bai_tuple, bed ->
-                def meta = bam_bai_tuple[0]
-                def bam  = bam_bai_tuple[1]
-
+            .map { meta, bam, _bai, bed ->
                 tuple(meta, bam, bed, null)
             }
 

@@ -18,6 +18,7 @@ nextflow_pipeline {
             def stable_name = getAllFilesFromDir(params.outdir, relative: true, includeDir: true, ignoreFile: 'tests/.nftignore_stable_name', ignore: ['pipeline_info/*.{html,json,txt}'])
             // stable_path: All files in ${params.outdir}/ with stable content
             def stable_path = getAllFilesFromDir(params.outdir, ignoreFile: 'tests/.nftignore', ignore: ['**/snpeff/*.snpeff.{vcf.gz,vcf.gx.tbi}','variants/**/*.{vcf.gz,vcf.gz.tbi}', 'multiqc/multiqc_data/bcftools_stats*.yaml', 'variants/**/bcftools_stats/*.bcftools_stats.txt', 'variants/bcftools/variants_long_table.csv'])
+            def vcfVariantCounts = UTILS.getVcfVariantCounts(params.outdir)
             def softwareYaml = removeNextflowVersion("$outputDir/pipeline_info/nf_core_viralrecon_software_mqc_versions.yml")
             softwareYaml.remove('NEXTCLADE_RUN')
             softwareYaml.remove('PLOT_BASE_DENSITY')
@@ -31,7 +32,9 @@ nextflow_pipeline {
                     // All stable path name, with a relative path
                     stable_name,
                     // All files with stable contents
-                    stable_path
+                    stable_path,
+                    // Number of variants in each VCF, including files ignored by content snapshots
+                    vcfVariantCounts
                 ).match() }
             )
         }
