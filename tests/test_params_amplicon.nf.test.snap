@@ -1,5 +1,5 @@
 {
-    "-profile test --skip_fastp --skip_pangolin": {
+    "-profile test --skip_fastp --run_pangolin false": {
         "content": [
             {
                 "ABACAS": {
@@ -10718,7 +10718,7 @@
                 "multiqc_quast_quast_spades.yaml:md5,cb9b2122a8d6fd4aef51da97bdc5180d"
             ],
             {
-                
+
             }
         ],
         "timestamp": "2026-10-27T15:22:58.77800219",
@@ -13054,7 +13054,7 @@
                 "multiqc_quast_quast_spades.yaml:md5,ec740ef0ff76eeada46968abb1850534"
             ],
             {
-                
+
             }
         ],
         "timestamp": "2026-10-27T15:49:14.678754641",

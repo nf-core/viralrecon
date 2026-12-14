@@ -317,10 +317,11 @@
                     "fa_icon": "fas fa-fast-forward",
                     "description": "Skip genome-wide and amplicon coverage plot generation from mosdepth output."
                 },
-                "skip_pangolin": {
+                "run_pangolin": {
                     "type": "boolean",
+                    "default": false,
                     "fa_icon": "fas fa-fast-forward",
-                    "description": "Skip Pangolin lineage analysis for genome consensus sequence."
+                    "description": "Perform Pangolin lineage analysis for genome consensus sequence."
                 },
                 "skip_nextclade": {
                     "type": "boolean",

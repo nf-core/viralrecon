@@ -1255,7 +1255,7 @@ workflow VIRALRECON {
         ch_pango_database = channel.empty()
         ch_pangolin_report = channel.empty()
 
-        if (!params.skip_pangolin) {
+        if (params.run_pangolin) {
             if (!params.pango_database) {
                 PANGOLIN_UPDATEDATA('pangolin_db')
                 ch_pango_database = PANGOLIN_UPDATEDATA.out.db
