@@ -375,8 +375,7 @@ nextflow run main.nf \
     --nextclade_dataset_tag <latest> \
     --variant_caller 'ivar' \
     --consensus_caller 'bcftools' \
-    --skip_assembly \
-    -resume
+    --skip_assembly
 ```
 
 We suggest to use latest container builds for Pangolin or Nextclade and provide them through `viralrecon.config`. For example, for the singularity images:
@@ -418,8 +417,7 @@ nextflow run main.nf \
     --nextclade_dataset_name 'nextstrain/wnv/all-lineages' \
     --variant_caller 'ivar' \
     --consensus_caller 'bcftools' \
-    --skip_assembly \
-    -resume
+    --skip_assembly
 ```
 
 These are the settings used in the `viralrecon.config`. We suggest to use latest container builds for Nextclade:
@@ -453,8 +451,7 @@ nextflow run main.nf \
     --nextclade_dataset_tag <latest> \
     --variant_caller ivar \
     --consensus_caller bcftools \
-    --skip_assembly \
-    -resume
+    --skip_assembly
 ```
 
 These are the settings used in the `viralrecon.config`. We suggest to use latest container builds for Nextclade:
@@ -494,8 +491,7 @@ nextflow run main.nf \
     --consensus_caller bcftools \
     --skip_assembly \
     --min_depth_variants 5 \
-    --min_depth_consensus 5 \
-    -resume
+    --min_depth_consensus 5
 ```
 
 These are the settings used in the `viralrecon.config`. We suggest to use latest container builds for Nextclade:
@@ -529,8 +525,7 @@ nextflow run main.nf \
     --variant_caller ivar \
     --consensus_caller bcftools \
     --skip_assembly \
-    --skip_nextclade \
-    -resume
+    --skip_nextclade
 ```
 
 Only run Nextclade when a dataset is available for the virus and reference. In that case, remove `--skip_nextclade` and provide the matching dataset name and tag with `--nextclade_dataset_name` and `--nextclade_dataset_tag`. Pangolin and Freyja should likewise only be enabled when their datasets and analyses support the virus.
