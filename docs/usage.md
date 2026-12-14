@@ -435,9 +435,9 @@ process {
 }
 ```
 
-### Monkeypox virus for Illumina sequencing
+### Mpox virus for Illumina sequencing
 
-The following configuration has been used for Monkeypox virus analysis with Illumina reads with **probe capture enrichment**. The MPXV genome is rich in homopolymer runs, so this run overrides the default FASTP arguments and omits `--trim_poly_x`. This is a FASTP option configured through `ext.args`, not a pipeline parameter to pass on the command line. The following Monkeypox references are available through `--genome`: `ON563414.3`, `MT903344.1`, and `NC_063383.1`. Paper references where viralrecon has been used successfully to generate the MPXV virus genomes during the 2022 outbreak in Maspalomas, Spain: [Orviz, Eva et al. 2022](https://pubmed.ncbi.nlm.nih.gov/35830908/), [Monzón, Sara et al. 2024](https://pubmed.ncbi.nlm.nih.gov/38637500/).
+The following configuration has been used for Mpox virus analysis with Illumina reads with **probe capture enrichment**. The Mpox virus genome is rich in homopolymer runs, so this run overrides the default FASTP arguments and omits `--trim_poly_x`. This is a FASTP option configured through `ext.args`, not a pipeline parameter to pass on the command line. The following Mpox references are available through `--genome`: `ON563414.3`, `MT903344.1`, and `NC_063383.1`. Paper references where viralrecon has been used successfully to generate the Mpox virus virus genomes during the 2022 outbreak in Maspalomas, Spain: [Orviz, Eva et al. 2022](https://pubmed.ncbi.nlm.nih.gov/35830908/), [Monzón, Sara et al. 2024](https://pubmed.ncbi.nlm.nih.gov/38637500/).
 
 Run the pipeline using, for example, the `NC_063383.1` reference:
 
