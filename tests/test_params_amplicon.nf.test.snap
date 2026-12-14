@@ -6951,9 +6951,9 @@
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
                 "SAMPLE2_PE.variant_counts.log:md5,3e36a199838f298a5db0e86f360d394e",
                 "SAMPLE3_SE.variant_counts.log:md5,bff4c9669df21990ba1eb566a9e6682d",
-                "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,f60e68e48fc0bca588a2fb1bb9576b85",
-                "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,63e2ca3cd6372f95362e6bf3c5622601",
-                "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,9e57202bccab4c194a98394545b313a2"
+                "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,7e80dc633849b2e2bfc2147ca8534ab2",
+                "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,7df8ba238a6db6156068c4bdd5c50e1e",
+                "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,39793d0d10dad2edba94b9b12394e0cf"
             ],
             {
                 "variants/ivar/SAMPLE1_PE.vcf.gz": 8,
@@ -8978,10 +8978,10 @@
                 "multiqc_ivar_variants.yaml:md5,22a1b3904671b16aace3b5f73a907614",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,d38e1f13e78e13c3bb34cdc6bc9dd1dd",
+                "multiqc_pangolin.yaml:md5,af250c810b928395a58ca16b76536302",
                 "multiqc_quast_quast_spades.yaml:md5,f8d4cc6d02791961c2b29dd39837d029",
                 "multiqc_quast_quast_variants.yaml:md5,f95aa9e825febbb3f9857b3798fd5258",
-                "pangolin_run_table.yaml:md5,14d4e5a59ced5e04f042e66926eddc62",
+                "pangolin_run_table.yaml:md5,6eba8c154ba3dd1c43eb9ed52d3cc06b",
                 "snpeff_variant_effects_class.yaml:md5,5f31369f0e087d4fe7eddc14d908f11f",
                 "SAMPLE1_PE.bowtie2.log:md5,20e68f8b6b41da0dffeccbb49e867be2",
                 "SAMPLE1_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -9036,7 +9036,7 @@
                 "SAMPLE2_PE.csv:md5,e7afa9b22fcd954306756abe022b906e",
                 "SAMPLE3_SE.csv:md5,7e018a2eb93a302920c484a4330da78b",
                 "SAMPLE1_PE.pangolin.csv:md5,01c0102909b6bad0a5ed6e1e109564c7",
-                "SAMPLE2_PE.pangolin.csv:md5,00d3ab4dd5b86ec61cdaf39809c66c46",
+                "SAMPLE2_PE.pangolin.csv:md5,325a29b87158c6cf2de171cd04bba5dc",
                 "SAMPLE3_SE.pangolin.csv:md5,7409b42e60dd83955ccfebf893b11aa3",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
@@ -12485,9 +12485,9 @@
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
                 "SAMPLE2_PE.variant_counts.log:md5,3e36a199838f298a5db0e86f360d394e",
                 "SAMPLE3_SE.variant_counts.log:md5,bff4c9669df21990ba1eb566a9e6682d",
-                "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,f60e68e48fc0bca588a2fb1bb9576b85",
-                "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,63e2ca3cd6372f95362e6bf3c5622601",
-                "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,9e57202bccab4c194a98394545b313a2"
+                "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,7e80dc633849b2e2bfc2147ca8534ab2",
+                "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,7df8ba238a6db6156068c4bdd5c50e1e",
+                "SAMPLE3_SE.snpeff.bcftools_stats.txt:md5,39793d0d10dad2edba94b9b12394e0cf"
             ],
             {
                 "variants/ivar/SAMPLE1_PE.vcf.gz": 8,
