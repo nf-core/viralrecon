@@ -68,9 +68,9 @@ nextflow_pipeline {
             ]
         ],
         [
-            name: "-profile test --skip_plasmidid false",
+            name: "-profile test --run_plasmidid",
             params: [
-                skip_plasmidid: false
+                run_plasmidid: true
             ]
         ],
         [

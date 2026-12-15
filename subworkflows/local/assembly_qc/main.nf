@@ -88,7 +88,7 @@ workflow ASSEMBLY_QC {
     ch_plasmidid_database = channel.empty()
     ch_plasmidid_fasta    = channel.empty()
     ch_plasmidid_kmer     = channel.empty()
-    if (!params.skip_plasmidid && params.fasta) {
+    if (params.run_plasmidid && params.fasta) {
         PLASMIDID (
             scaffolds,
             fasta

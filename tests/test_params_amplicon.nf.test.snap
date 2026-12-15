@@ -3304,7 +3304,7 @@
             "nextflow": "26.04.0"
         }
     },
-    "-profile test --skip_plasmidid false": {
+    "-profile test --run_plasmidid": {
         "content": [
             {
                 "ABACAS": {

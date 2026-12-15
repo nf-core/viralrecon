@@ -587,11 +587,11 @@
                     "fa_icon": "fas fa-fast-forward",
                     "description": "Skip ABACAS process for assembly contiguation."
                 },
-                "skip_plasmidid": {
+                "run_plasmidid": {
                     "type": "boolean",
                     "fa_icon": "fas fa-fast-forward",
-                    "description": "Skip assembly report generation by PlasmidID.",
-                    "default": true
+                    "description": "Perform assembly report generation by PlasmidID.",
+                    "default": false
                 },
                 "skip_assembly_quast": {
                     "type": "boolean",
