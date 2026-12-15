@@ -2761,7 +2761,7 @@
                 "multiqc_kraken.yaml:md5,8355afff337993f7bd71d9a4671fcac9"
             ],
             {
-                
+
             }
         ],
         "timestamp": "2026-12-09T15:54:16.16745347",
@@ -2770,7 +2770,7 @@
             "nextflow": "26.10.4"
         }
     },
-    "-profile test_metagenomic --skip_markduplicates false --filter_duplicates": {
+    "-profile test_metagenomic --run_markduplicates --filter_duplicates": {
         "content": [
             {
                 "ABACAS": {

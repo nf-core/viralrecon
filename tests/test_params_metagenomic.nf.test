@@ -26,9 +26,9 @@ nextflow_pipeline {
             ]
         ],
         [
-            name: "-profile test_metagenomic --skip_markduplicates false --filter_duplicates",
+            name: "-profile test_metagenomic --run_markduplicates --filter_duplicates",
             params: [
-                skip_markduplicates: false,
+                run_markduplicates: true,
                 filter_duplicates: true
             ]
         ],

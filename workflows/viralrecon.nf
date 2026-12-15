@@ -473,7 +473,7 @@ workflow VIRALRECON {
         //
         // SUBWORKFLOW: Mark duplicate reads
         //
-        if (!params.skip_variants && !params.skip_markduplicates) {
+        if (!params.skip_variants && params.run_markduplicates) {
             BAM_MARKDUPLICATES_PICARD (
                 ch_bam,
                 ch_reference_fasta_fai
@@ -536,7 +536,7 @@ workflow VIRALRECON {
             VARIANTS_IVAR (
                 ch_bam,
                 genome.fasta,
-                (params.trim_primers || !params.skip_markduplicates) ? genome.fai : [],
+                (params.trim_primers || params.run_markduplicates) ? genome.fai : [],
                 ch_genome_gff ? genome.gff : [],
                 genome.snpeff_db,
                 genome.snpeff_config,

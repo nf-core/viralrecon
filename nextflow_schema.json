@@ -491,11 +491,11 @@
                     "fa_icon": "fas fa-fast-forward",
                     "description": "Skip iVar primer trimming. Not recommended for amplicon reads that still contain primer sequences."
                 },
-                "skip_markduplicates": {
+                "run_markduplicates": {
                     "type": "boolean",
-                    "default": true,
+                    "default": false,
                     "fa_icon": "fas fa-fast-forward",
-                    "description": "Skip picard MarkDuplicates step."
+                    "description": "Perform picard MarkDuplicates step."
                 },
                 "skip_picard_metrics": {
                     "type": "boolean",
