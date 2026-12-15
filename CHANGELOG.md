@@ -75,6 +75,8 @@ Thank you to everyone else that has contributed by reporting bugs, enhancements 
 |                            | `--min_depth_consensus`       |
 |                            | `--split_hiv_fragments`       |
 | `skip_pangolin`            | `--run_pangolin`              |
+| `skip_freyja`              | `--run_freyja`                |
+| `skip_freyja_boot`         | `--run_freyja_boot`           |
 
 > **NB:** Parameter has been **updated** if both old and new parameter information is present.
 > **NB:** Parameter has been **added** if just the new parameter information is present.

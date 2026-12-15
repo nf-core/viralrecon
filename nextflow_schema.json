@@ -255,15 +255,17 @@
                     "description": "Version tag of the dataset to download. A list of available datasets can be obtained using the 'nextclade dataset list' command.",
                     "fa_icon": "fas fa-project-diagram"
                 },
-                "skip_freyja": {
+                "run_freyja": {
                     "type": "boolean",
+                    "default": false,
                     "fa_icon": "fas fa-forward",
-                    "description": "Skip freyja deep SARS-CoV-2 variant analysis using a depth weighted approach."
+                    "description": "Perform freyja deep SARS-CoV-2 variant analysis using a depth weighted approach."
                 },
-                "skip_freyja_boot": {
+                "run_freyja_boot": {
                     "type": "boolean",
+                    "default": false,
                     "fa_icon": "fas fa-forward",
-                    "description": "Skip the bootstrapping  module of Freyja"
+                    "description": "Perform the bootstrapping  module of Freyja"
                 },
                 "freyja_db_name": {
                     "type": "string",

@@ -571,11 +571,11 @@ workflow VIRALRECON {
         //
         // SUBWORKFLOW: Determine variants with Freyja
         //
-        if (!params.skip_variants && !params.skip_freyja) {
+        if (!params.skip_variants && params.run_freyja) {
             BAM_VARIANT_DEMIX_BOOT_FREYJA(
                 ch_bam,
                 ch_reference_fasta_fai,
-                params.skip_freyja_boot,
+                !params.run_freyja_boot,
                 params.freyja_repeats,
                 params.freyja_db_name,
                 params.freyja_barcodes,
@@ -1315,11 +1315,11 @@ workflow VIRALRECON {
         //
         // SUBWORKFLOW: Determine variants with Freyja
         //
-        if (!params.skip_freyja) {
+        if (params.run_freyja) {
             BAM_VARIANT_DEMIX_BOOT_FREYJA(
                 ch_filtered_bam_nanopore,
                 ch_fasta_fai_nanopore,
-                params.skip_freyja_boot,
+                !params.run_freyja_boot,
                 params.freyja_repeats,
                 params.freyja_db_name,
                 params.freyja_barcodes,
