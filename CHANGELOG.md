@@ -20,7 +20,7 @@ Special thanks to the following for their code contributions to the release:
 - [LilyAnderssonLee](https://github.com/LilyAnderssonLee)
 - [Víctor López](https://github.com/victor5lm)
 - [Stefano Boriero](https://github.com/stefanoboriero)
-- [CJ Jossart] (https://github.com/cjjossart)
+- [CJ Jossart](https://github.com/cjjossart)
 
 Thank you to everyone else that has contributed by reporting bugs, enhancements or in any other way, shape or form.
 
