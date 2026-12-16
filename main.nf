@@ -62,7 +62,7 @@ workflow NFCORE_VIRALRECON {
     }
 
     if (params.genome in ['NC_045512.2', 'MN908947.3'] && (!params.run_pangolin || !params.run_freyja)) {
-        log.warn "Pangolin and Freyja are disabled by default. To enable them, create a params.yml file with:run_pangolin: true and run_freyja: true."
+        log.warn "Pangolin and Freyja are disabled by default. To enable them, use --run_pangolin and --run_freyja in the command line"
     }
 
     if (params.platform == 'illumina' && params.skip_variants && !params.skip_nextclade) {
