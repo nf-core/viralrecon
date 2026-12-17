@@ -48,6 +48,7 @@ Thank you to everyone else that has contributed by reporting bugs, enhancements 
 - [[PR #649](https://github.com/nf-core/viralrecon/pull/649)] - Update `freyja/variants` module (now takes fasta + fai)
 - [[PR #650](https://github.com/nf-core/viralrecon/pull/650)] - Add `--no-same-owner` to `UNTAR_PANGODB`
 - [[PR #646](https://github.com/nf-core/viralrecon/pull/646)] - Fixed multiple issues (#598, #604, #642, #643, #598, #567).
+- [[PR #659](https://github.com/nf-core/viralrecon/pull/659)] - Update modules and fixed artic primer update
 
 ### Parameters
 
@@ -85,14 +86,17 @@ Note, since the pipeline is now using Nextflow DSL2, each process will be run wi
 | Dependency          | Old version | New version      |
 | ------------------- | ----------- | ---------------- |
 | `artic/aligntrim`   | 1.0.2       | 1.2.0            |
-| `bcftools`          | 1.22        | 1.23.1           |
+| `artic/guppyplex`   | 1.6.2       | 1.12.1           |
+| `artic/minion`      | 1.6.2       | 1.12.1           |
+| `bcftools`          | 1.22        | 1.25             |
 | `blast`             | 2.16.0      | 2.17.0           |
-| `bowtie2`           | 2.5.4       | 2.5.5            |
-| `clair3`            |             | 2.0.0            |
+| `bowtie2`           | 2.5.4       | 2.5.5=*_2        |
+| `clair3`            |             | 2.0.5            |
 | `cutadapt`          | 5.0         | 5.2              |
 | `fastp`             | 1.0.1       | 1.4.0            |
 | `Freyja`            | 2.0.1       | 2.0.6            |
 | `htslib`            | 1.22        | 1.25             |
+| `kraken2`           | 2.1.6       | 2.17.2           |
 | `liftoff`           |             | 1.6.3            |
 | `minia`             | 3.2.6       | 3.2.6=h22625ea_6 |
 | `minimap2`          |             | 2.30             |
@@ -101,7 +105,7 @@ Note, since the pipeline is now using Nextflow DSL2, each process will be run wi
 | `nanoplot`          | 1.46.1      | 1.48.0           |
 | `nextclade`         | 3.11.0      | 3.29.1           |
 | `pangolin`          | 4.3.1       | 4.4              |
-| `pangolin-data`     | 1.32        | 1.39             |
+| `pangolin-data`     | 1.32        | 1.41             |
 | `parallel`          |             | 20210222         |
 | `picard`            | 3.4.0       | 3.5.0            |
 | `pysam`             |             | 0.23.3           |
@@ -109,7 +113,9 @@ Note, since the pipeline is now using Nextflow DSL2, each process will be run wi
 | `sierra-local`      |             | 0.4.3            |
 | `snakemake`         | 7.32.4      |                  |
 | `snakemake-minimal` |             | 9.21.1           |
+| `spades`            | 4.1.0       | 4.3.0            |
 | `tabix`             | 1.21        |                  |
+| `tar`               | 1.34        | 1.35             |
 | `xz`                |             | 5.8.3            |
 
 > **NB:** Dependency has been **updated** if both old and new version information is present.

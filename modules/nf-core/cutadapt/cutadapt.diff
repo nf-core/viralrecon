@@ -3,7 +3,7 @@ Changes in component 'nf-core/cutadapt'
 Changes in 'cutadapt/main.nf':
 --- modules/nf-core/cutadapt/main.nf
 +++ modules/nf-core/cutadapt/main.nf
-@@ -9,6 +9,7 @@
+@@ -12,6 +12,7 @@
  
      input:
      tuple val(meta), path(reads)
@@ -11,7 +11,7 @@ Changes in 'cutadapt/main.nf':
  
      output:
      tuple val(meta), path('*.trim.fastq.gz'), emit: reads
-@@ -22,10 +23,24 @@
+@@ -25,10 +26,24 @@
      def args = task.ext.args ?: ''
      def prefix = task.ext.prefix ?: "${meta.id}"
      def trimmed  = meta.single_end ? "-o ${prefix}.trim.fastq.gz" : "-o ${prefix}_1.trim.fastq.gz -p ${prefix}_2.trim.fastq.gz"

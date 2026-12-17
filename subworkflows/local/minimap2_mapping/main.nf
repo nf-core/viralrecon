@@ -84,7 +84,8 @@ workflow MINIMAP2_MAPPING {
                 meta,
                 bam,
                 bai,
-                null,
+                [],
+                [],
                 file("${params.clair3_model_dir}/${params.clair3_model}", checkIfExists: true),
                 'ont'
             )
@@ -95,6 +96,7 @@ workflow MINIMAP2_MAPPING {
                 meta,
                 bam,
                 bai,
+                [],
                 params.clair3_model,
                 [],
                 'ont'
