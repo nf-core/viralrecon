@@ -11,6 +11,7 @@ components:
   - artic/minion
   - vcflib/vcfuniq
   - tabix/tabix
+  - bcftools/index
 input:
   - reads:
       description: |

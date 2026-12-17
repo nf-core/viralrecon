@@ -18,6 +18,9 @@ components:
   - bcftools/consensus
   - bedtools/merge
   - bedtools/maskfasta
+  - bam_sort_stats_samtools
+  - make/bed/mask
+  - rename/fasta/header
 
 input:
   - reads:
