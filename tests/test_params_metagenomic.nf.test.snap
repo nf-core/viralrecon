@@ -9,25 +9,25 @@
                     "bandage": "0.9.0"
                 },
                 "BCFTOOLS_CONSENSUS": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_FILTER": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_INDEX": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_MPILEUP": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_NORM": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_QUERY": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BEDTOOLS_MASKFASTA": {
                     "bedtools": "2.31.1"
@@ -89,11 +89,11 @@
                     "gunzip": 1.13
                 },
                 "HTSLIB_BGZIPTABIX": {
-                    "htslib": 1.24,
+                    "htslib": 1.25,
                     "xz": "5.8.3"
                 },
                 "KRAKEN2_KRAKEN2": {
-                    "kraken2": "2.1.6",
+                    "kraken2": "2.17.2",
                     "pigz": 2.8
                 },
                 "MAKE_BED_MASK": {
@@ -123,7 +123,7 @@
                     "sed": 4.9
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT": {
                     "samtools": 1.25
@@ -150,19 +150,19 @@
                     "snpsift": 4.3
                 },
                 "SPADES": {
-                    "spades": "4.1.0"
+                    "spades": "4.3.0"
                 },
                 "UNICYCLER": {
                     "unicycler": "0.5.1"
                 },
                 "UNTAR_KRAKEN2_DB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "UNTAR_NEXTCLADE_DB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "UNTAR_PANGODB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "nf-core/viralrecon": "v3.1.0dev"
@@ -1175,11 +1175,11 @@
                 "multiqc_fastqc.yaml:md5,be95ef7ef18240505f9e77eeeb8e6017",
                 "multiqc_kraken.yaml:md5,8355afff337993f7bd71d9a4671fcac9",
                 "multiqc_nextclade_clade.yaml:md5,8cea6e2cb0edc3025e69e6ed13522238",
-                "multiqc_pangolin.yaml:md5,00bf3300498050eb5febdb4572717814",
+                "multiqc_pangolin.yaml:md5,0a5aac7bd11baadb27ce0cf685a0b3c8",
                 "multiqc_quast_quast_minia.yaml:md5,87124e7b3ddc0c96fd6715f13113f096",
                 "multiqc_quast_quast_spades.yaml:md5,b576c73d248f89766f36106c9b1bded7",
                 "multiqc_quast_quast_variants.yaml:md5,7fef0480ab9da2023e0f3b66f0810cd1",
-                "pangolin_run_table.yaml:md5,20603e4b8c8aecb6600d45f6c12e772f",
+                "pangolin_run_table.yaml:md5,9f7e1b4ab8180d6630e4b5716677f09a",
                 "snpeff_qualities.yaml:md5,fad625bbfe4f770ace8b139206a6dd33",
                 "snpeff_variant_effects_class.yaml:md5,62eaf9b9f12a1f620b869451e90b7888",
                 "SRR11140744.consensus.fa:md5,362dbfce2bcd878e063ebbde7532e64d",
@@ -1194,9 +1194,9 @@
                 "SRR11140744.csv:md5,adc979f3b13ec3411a6306980302c5fc",
                 "SRR11140746.csv:md5,b686459f4a56f78485a9763c687b2a8d",
                 "SRR11140748.csv:md5,bfc684722955b956c62d0ecb42b3bfdc",
-                "SRR11140744.pangolin.csv:md5,95ffd8b8bc8eb4a8715ef1b8d9b77a7c",
-                "SRR11140746.pangolin.csv:md5,d65dfa3b2a0b472dfddabc6b14302990",
-                "SRR11140748.pangolin.csv:md5,9da8e0bab0d7c91f630ef959db8397a4",
+                "SRR11140744.pangolin.csv:md5,9b68f6bf65473b0cc7128a26eebd6ebf",
+                "SRR11140746.pangolin.csv:md5,5d3d64f3fab372e2d65906ffebc25aba",
+                "SRR11140748.pangolin.csv:md5,c30c05a6cb1d7b34490216145d383108",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SRR11140744.bowtie2.log:md5,9a1130e952fee63fc55693e8f7bd8e68",
                 "SRR11140746.bowtie2.log:md5,0198cb871169eeaf98649c2e9e150b39",
@@ -1236,7 +1236,7 @@
                 "variants/bcftools/snpeff/SRR11140748.snpeff.vcf.gz": 2
             }
         ],
-        "timestamp": "2026-12-09T12:37:40.180258627",
+        "timestamp": "2026-12-11T13:30:22.272566246",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -1252,25 +1252,25 @@
                     "bandage": "0.9.0"
                 },
                 "BCFTOOLS_CONSENSUS": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_FILTER": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_INDEX": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_MPILEUP": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_NORM": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_QUERY": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BEDTOOLS_MASKFASTA": {
                     "bedtools": "2.31.1"
@@ -1332,11 +1332,11 @@
                     "gunzip": 1.13
                 },
                 "HTSLIB_BGZIPTABIX": {
-                    "htslib": 1.24,
+                    "htslib": 1.25,
                     "xz": "5.8.3"
                 },
                 "KRAKEN2_KRAKEN2": {
-                    "kraken2": "2.1.6",
+                    "kraken2": "2.17.2",
                     "pigz": 2.8
                 },
                 "MAKE_BED_MASK": {
@@ -1366,7 +1366,7 @@
                     "sed": 4.9
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT": {
                     "samtools": 1.25
@@ -1393,19 +1393,19 @@
                     "snpsift": 4.3
                 },
                 "SPADES": {
-                    "spades": "4.1.0"
+                    "spades": "4.3.0"
                 },
                 "UNICYCLER": {
                     "unicycler": "0.5.1"
                 },
                 "UNTAR_KRAKEN2_DB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "UNTAR_NEXTCLADE_DB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "UNTAR_PANGODB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "nf-core/viralrecon": "v3.1.0dev"
@@ -2418,11 +2418,11 @@
                 "multiqc_fastqc.yaml:md5,be95ef7ef18240505f9e77eeeb8e6017",
                 "multiqc_kraken.yaml:md5,8355afff337993f7bd71d9a4671fcac9",
                 "multiqc_nextclade_clade.yaml:md5,8cea6e2cb0edc3025e69e6ed13522238",
-                "multiqc_pangolin.yaml:md5,3a41d0704677815712bf99486887be3c",
+                "multiqc_pangolin.yaml:md5,11c916107b73680d7f2a1e69ded23f90",
                 "multiqc_quast_quast_minia.yaml:md5,520981b14300ee87748719606bcc8297",
                 "multiqc_quast_quast_spades.yaml:md5,a4d02e59421d165483cee173a85bd046",
                 "multiqc_quast_quast_variants.yaml:md5,3a30d03382509953ce52a4c51ad97887",
-                "pangolin_run_table.yaml:md5,acd29f28d42c953a2b3dee8e1c8caa60",
+                "pangolin_run_table.yaml:md5,7ad942b03dce888107658c9afe455616",
                 "snpeff_qualities.yaml:md5,fad625bbfe4f770ace8b139206a6dd33",
                 "snpeff_variant_effects_class.yaml:md5,62eaf9b9f12a1f620b869451e90b7888",
                 "SRR11140744.consensus.fa:md5,2e513280923d3cbd879c4e99cc62e668",
@@ -2437,9 +2437,9 @@
                 "SRR11140744.csv:md5,0cae722bb910d5c1ef6e4020e03b1f43",
                 "SRR11140746.csv:md5,260c4465f5822d54129b88ab3d56c8bd",
                 "SRR11140748.csv:md5,e828ee00a4679013f0637c177cba3b14",
-                "SRR11140744.pangolin.csv:md5,e975a2dc34c008ecec0d95b693f9fd4d",
-                "SRR11140746.pangolin.csv:md5,4c54922e969b9996c589bfcf1f935da9",
-                "SRR11140748.pangolin.csv:md5,f37772f7dc38d417f56a1a3b3b282f29",
+                "SRR11140744.pangolin.csv:md5,64a366df96a1a6ca37be4917b29cf607",
+                "SRR11140746.pangolin.csv:md5,c78f9a17f18c43e1533e72a9cc3f9052",
+                "SRR11140748.pangolin.csv:md5,3313b83847ed44f90e4bd8ce20c8ff83",
                 "gc.icarus.txt:md5,af1247a99d26ecb8a4c7f8af4255dde9",
                 "SRR11140744.bowtie2.log:md5,9a1130e952fee63fc55693e8f7bd8e68",
                 "SRR11140746.bowtie2.log:md5,0198cb871169eeaf98649c2e9e150b39",
@@ -2479,7 +2479,7 @@
                 "variants/bcftools/snpeff/SRR11140748.snpeff.vcf.gz": 2
             }
         ],
-        "timestamp": "2026-12-11T10:12:16.704857333",
+        "timestamp": "2026-12-11T13:24:59.775088035",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -2513,20 +2513,20 @@
                     "gunzip": 1.13
                 },
                 "KRAKEN2_KRAKEN2": {
-                    "kraken2": "2.1.6",
+                    "kraken2": "2.17.2",
                     "pigz": 2.8
                 },
                 "SPADES": {
-                    "spades": "4.1.0"
+                    "spades": "4.3.0"
                 },
                 "UNICYCLER": {
                     "unicycler": "0.5.1"
                 },
                 "UNTAR_KRAKEN2_DB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "UNTAR_NEXTCLADE_DB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "nf-core/viralrecon": "v3.1.0dev"
@@ -2764,7 +2764,7 @@
 
             }
         ],
-        "timestamp": "2026-12-09T15:54:16.16745347",
+        "timestamp": "2026-12-11T13:37:35.754217558",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -2780,25 +2780,25 @@
                     "bandage": "0.9.0"
                 },
                 "BCFTOOLS_CONSENSUS": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_FILTER": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_INDEX": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_MPILEUP": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_NORM": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_QUERY": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BEDTOOLS_MASKFASTA": {
                     "bedtools": "2.31.1"
@@ -2860,11 +2860,11 @@
                     "gunzip": 1.13
                 },
                 "HTSLIB_BGZIPTABIX": {
-                    "htslib": 1.24,
+                    "htslib": 1.25,
                     "xz": "5.8.3"
                 },
                 "KRAKEN2_KRAKEN2": {
-                    "kraken2": "2.1.6",
+                    "kraken2": "2.17.2",
                     "pigz": 2.8
                 },
                 "MAKE_BED_MASK": {
@@ -2897,7 +2897,7 @@
                     "sed": 4.9
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT": {
                     "samtools": 1.25
@@ -2924,19 +2924,19 @@
                     "snpsift": 4.3
                 },
                 "SPADES": {
-                    "spades": "4.1.0"
+                    "spades": "4.3.0"
                 },
                 "UNICYCLER": {
                     "unicycler": "0.5.1"
                 },
                 "UNTAR_KRAKEN2_DB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "UNTAR_NEXTCLADE_DB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "UNTAR_PANGODB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "nf-core/viralrecon": "v3.1.0dev"
@@ -3967,11 +3967,11 @@
                 "multiqc_fastqc.yaml:md5,be95ef7ef18240505f9e77eeeb8e6017",
                 "multiqc_kraken.yaml:md5,8355afff337993f7bd71d9a4671fcac9",
                 "multiqc_nextclade_clade.yaml:md5,8cea6e2cb0edc3025e69e6ed13522238",
-                "multiqc_pangolin.yaml:md5,b0980d3eeebf96c871e62e30f54bca49",
+                "multiqc_pangolin.yaml:md5,f4662b57446e66f03652ccab8915927b",
                 "multiqc_quast_quast_minia.yaml:md5,87124e7b3ddc0c96fd6715f13113f096",
                 "multiqc_quast_quast_spades.yaml:md5,b576c73d248f89766f36106c9b1bded7",
                 "multiqc_quast_quast_variants.yaml:md5,c428c4e3db71be632dc21e35f71f60bc",
-                "pangolin_run_table.yaml:md5,dbc4463f85240de5271611c39dd73f25",
+                "pangolin_run_table.yaml:md5,af1347ab35ebb6417597ca2c6d31aeca",
                 "snpeff_qualities.yaml:md5,fad625bbfe4f770ace8b139206a6dd33",
                 "snpeff_variant_effects_class.yaml:md5,62eaf9b9f12a1f620b869451e90b7888",
                 "SRR11140744.consensus.fa:md5,aa3ff0be3eada60762498893bc6dd3d7",
@@ -3986,9 +3986,9 @@
                 "SRR11140744.csv:md5,6e45a9a9c4ca2e07a25f6018cd99d669",
                 "SRR11140746.csv:md5,b686459f4a56f78485a9763c687b2a8d",
                 "SRR11140748.csv:md5,bfc684722955b956c62d0ecb42b3bfdc",
-                "SRR11140744.pangolin.csv:md5,9ec799171be7ead19ccf8b85877c2f63",
-                "SRR11140746.pangolin.csv:md5,d65dfa3b2a0b472dfddabc6b14302990",
-                "SRR11140748.pangolin.csv:md5,9da8e0bab0d7c91f630ef959db8397a4",
+                "SRR11140744.pangolin.csv:md5,b59010844df6ae81d40b375d27fb0e79",
+                "SRR11140746.pangolin.csv:md5,5d3d64f3fab372e2d65906ffebc25aba",
+                "SRR11140748.pangolin.csv:md5,c30c05a6cb1d7b34490216145d383108",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SRR11140744.bowtie2.log:md5,9a1130e952fee63fc55693e8f7bd8e68",
                 "SRR11140746.bowtie2.log:md5,0198cb871169eeaf98649c2e9e150b39",
@@ -4037,7 +4037,7 @@
                 "variants/bcftools/snpeff/SRR11140748.snpeff.vcf.gz": 2
             }
         ],
-        "timestamp": "2026-12-11T10:22:51.393327384",
+        "timestamp": "2026-12-11T13:35:46.446073811",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
@@ -4053,22 +4053,22 @@
                     "bandage": "0.9.0"
                 },
                 "BCFTOOLS_CONSENSUS": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_FILTER": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_INDEX": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_MPILEUP": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_NORM": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BCFTOOLS_STATS": {
-                    "bcftools": "1.23.1"
+                    "bcftools": 1.25
                 },
                 "BEDTOOLS_MASKFASTA": {
                     "bedtools": "2.31.1"
@@ -4127,11 +4127,11 @@
                     "gunzip": 1.13
                 },
                 "HTSLIB_BGZIPTABIX": {
-                    "htslib": 1.24,
+                    "htslib": 1.25,
                     "xz": "5.8.3"
                 },
                 "KRAKEN2_KRAKEN2": {
-                    "kraken2": "2.1.6",
+                    "kraken2": "2.17.2",
                     "pigz": 2.8
                 },
                 "MAKE_BED_MASK": {
@@ -4158,7 +4158,7 @@
                     "sed": 4.9
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.24
+                    "samtools": 1.25
                 },
                 "SAMTOOLS_FLAGSTAT": {
                     "samtools": 1.25
@@ -4176,19 +4176,19 @@
                     "samtools": 1.25
                 },
                 "SPADES": {
-                    "spades": "4.1.0"
+                    "spades": "4.3.0"
                 },
                 "UNICYCLER": {
                     "unicycler": "0.5.1"
                 },
                 "UNTAR_KRAKEN2_DB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "UNTAR_NEXTCLADE_DB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "UNTAR_PANGODB": {
-                    "untar": 1.34
+                    "untar": 1.35
                 },
                 "Workflow": {
                     "nf-core/viralrecon": "v3.1.0dev"
@@ -5145,11 +5145,11 @@
                 "multiqc_fastqc.yaml:md5,be95ef7ef18240505f9e77eeeb8e6017",
                 "multiqc_kraken.yaml:md5,8355afff337993f7bd71d9a4671fcac9",
                 "multiqc_nextclade_clade.yaml:md5,8cea6e2cb0edc3025e69e6ed13522238",
-                "multiqc_pangolin.yaml:md5,00bf3300498050eb5febdb4572717814",
+                "multiqc_pangolin.yaml:md5,0a5aac7bd11baadb27ce0cf685a0b3c8",
                 "multiqc_quast_quast_minia.yaml:md5,464bdd18dca8602c54437a52719fd790",
                 "multiqc_quast_quast_spades.yaml:md5,954d4e0c694be87c33c97badb93fc129",
                 "multiqc_quast_quast_variants.yaml:md5,728d39513c3722a5eefb2f068ae7ff6b",
-                "pangolin_run_table.yaml:md5,20603e4b8c8aecb6600d45f6c12e772f",
+                "pangolin_run_table.yaml:md5,9f7e1b4ab8180d6630e4b5716677f09a",
                 "SRR11140744.consensus.fa:md5,362dbfce2bcd878e063ebbde7532e64d",
                 "SRR11140746.consensus.fa:md5,d12b19086a144aafbe29da330bd41160",
                 "SRR11140748.consensus.fa:md5,cf2376bb86522ea21d2985308be855b5",
@@ -5162,9 +5162,9 @@
                 "SRR11140744.csv:md5,adc979f3b13ec3411a6306980302c5fc",
                 "SRR11140746.csv:md5,b686459f4a56f78485a9763c687b2a8d",
                 "SRR11140748.csv:md5,bfc684722955b956c62d0ecb42b3bfdc",
-                "SRR11140744.pangolin.csv:md5,95ffd8b8bc8eb4a8715ef1b8d9b77a7c",
-                "SRR11140746.pangolin.csv:md5,d65dfa3b2a0b472dfddabc6b14302990",
-                "SRR11140748.pangolin.csv:md5,9da8e0bab0d7c91f630ef959db8397a4",
+                "SRR11140744.pangolin.csv:md5,9b68f6bf65473b0cc7128a26eebd6ebf",
+                "SRR11140746.pangolin.csv:md5,5d3d64f3fab372e2d65906ffebc25aba",
+                "SRR11140748.pangolin.csv:md5,c30c05a6cb1d7b34490216145d383108",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SRR11140744.bowtie2.log:md5,9a1130e952fee63fc55693e8f7bd8e68",
                 "SRR11140746.bowtie2.log:md5,0198cb871169eeaf98649c2e9e150b39",
@@ -5201,7 +5201,7 @@
                 "variants/bcftools/consensus/bcftools/SRR11140748.filtered.vcf.gz": 2
             }
         ],
-        "timestamp": "2026-12-11T10:07:06.513249089",
+        "timestamp": "2026-12-11T13:19:45.069765259",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.4"
