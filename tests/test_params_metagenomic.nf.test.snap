@@ -165,7 +165,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -1408,7 +1408,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -2529,7 +2529,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -2939,7 +2939,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -4191,7 +4191,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
