@@ -158,6 +158,8 @@ The final consensus sequence is generated with [BCFtools](https://github.com/sam
   - `minimap2/align/`
     - `*.sort.bam`: Coordinate sorted BAM file generated after minimap2 alignment. This is the primary alignment BAM used by the minimap2/Clair3 variant calling workflow.
     - `*.sort.bam.bai`: Index file for the coordinate sorted minimap2 BAM file.
+    - `*.primertrimmed.bam`: BAM file generated after primer-binding site trimming.
+    - `*.rejected.bam`: BAM file containing reads that were rejected during primer trimming.
   - `minimap2/clair3/`
     - `*merge_output.vcf.gz`: Raw Clair3 variant calls.
     - `*.filtered.vcf.gz`: Clair3 variants after filtering (`FORMAT/DP >= 20`).
