@@ -178,7 +178,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -1140,7 +1140,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -1613,9 +1613,7 @@
                 "multiqc_fastqc.yaml:md5,1ac251e5ac31acbf3ffb3558ddc0473a",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,4a2edd145f5edf9a8f9a28bfccd45e4c",
                 "multiqc_quast_quast_variants.yaml:md5,a8f0422aaf69f0d88d7c82645949a2fa",
-                "pangolin_run_table.yaml:md5,7635320d933d790557e6bfa0e80d5589",
                 "snpeff_qualities.yaml:md5,d21b0b88d3fab496572b35ed0f611124",
                 "snpeff_variant_effects_class.yaml:md5,5b0f4d3c41ec159bd38800f6396738d6",
                 "SAMPLE1_PE.bcftools_stats.txt:md5,e38d5c83989f9e46494f2d718a05e574",
@@ -1633,9 +1631,6 @@
                 "SAMPLE1_PE.csv:md5,8814b9da347323c344e03af6110016ad",
                 "SAMPLE2_PE.csv:md5,0ec5a13840c5283872a2507cab47862c",
                 "SAMPLE3_SE.csv:md5,9aab100a31611b5c98c0be8670f17fa9",
-                "SAMPLE1_PE.pangolin.csv:md5,f4b11706d97d2d026fb984ab7cc4f8e0",
-                "SAMPLE2_PE.pangolin.csv:md5,57a03e8f99110ae0680ff196e841b953",
-                "SAMPLE3_SE.pangolin.csv:md5,d420bd52194646bebd9e23b4c8ab6067",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE1_PE.snpeff.bcftools_stats.txt:md5,d1d5389af2f02df6ebd1dcdef449b384",
                 "SAMPLE2_PE.snpeff.bcftools_stats.txt:md5,c7a13d36b5d246e0b8d5ba6ddcd2abb6",
@@ -1884,7 +1879,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -2696,10 +2691,8 @@
                 "multiqc_ivar_variants.yaml:md5,22a1b3904671b16aace3b5f73a907614",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,80ec53d2b634af916c6f4dcce4edc5b3",
                 "multiqc_quast_quast_spades.yaml:md5,7ebfe461373f913757bf20d74137df2a",
                 "multiqc_quast_quast_variants.yaml:md5,7adb7443101e88b33ebe329651b6ff15",
-                "pangolin_run_table.yaml:md5,c5b59f3fca5464dbc95b15ffcf59e4a7",
                 "snpeff_variant_effects_class.yaml:md5,5f31369f0e087d4fe7eddc14d908f11f",
                 "SAMPLE1_PE.bowtie2.log:md5,20e68f8b6b41da0dffeccbb49e867be2",
                 "SAMPLE1_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -2753,9 +2746,6 @@
                 "SAMPLE1_PE.csv:md5,1e0bfe06c4a75b8b964fdae7c02dce78",
                 "SAMPLE2_PE.csv:md5,2a7f3e0fda6dbb7e927a61f239a4a06d",
                 "SAMPLE3_SE.csv:md5,5208a92c30cfb23996cf6689cbb0a4ab",
-                "SAMPLE1_PE.pangolin.csv:md5,01c0102909b6bad0a5ed6e1e109564c7",
-                "SAMPLE2_PE.pangolin.csv:md5,9031e156fe8de0f12a002848b5ebd705",
-                "SAMPLE3_SE.pangolin.csv:md5,7409b42e60dd83955ccfebf893b11aa3",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
                 "SAMPLE2_PE.variant_counts.log:md5,3e36a199838f298a5db0e86f360d394e",
@@ -2859,7 +2849,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -3503,7 +3493,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -4695,10 +4685,8 @@
                 "multiqc_ivar_variants.yaml:md5,22a1b3904671b16aace3b5f73a907614",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,80ec53d2b634af916c6f4dcce4edc5b3",
                 "multiqc_quast_quast_spades.yaml:md5,cb9b2122a8d6fd4aef51da97bdc5180d",
                 "multiqc_quast_quast_variants.yaml:md5,7adb7443101e88b33ebe329651b6ff15",
-                "pangolin_run_table.yaml:md5,c5b59f3fca5464dbc95b15ffcf59e4a7",
                 "snpeff_variant_effects_class.yaml:md5,5f31369f0e087d4fe7eddc14d908f11f",
                 "SAMPLE1_PE.bowtie2.log:md5,20e68f8b6b41da0dffeccbb49e867be2",
                 "SAMPLE1_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -4752,9 +4740,6 @@
                 "SAMPLE1_PE.csv:md5,1e0bfe06c4a75b8b964fdae7c02dce78",
                 "SAMPLE2_PE.csv:md5,2a7f3e0fda6dbb7e927a61f239a4a06d",
                 "SAMPLE3_SE.csv:md5,5208a92c30cfb23996cf6689cbb0a4ab",
-                "SAMPLE1_PE.pangolin.csv:md5,01c0102909b6bad0a5ed6e1e109564c7",
-                "SAMPLE2_PE.pangolin.csv:md5,9031e156fe8de0f12a002848b5ebd705",
-                "SAMPLE3_SE.pangolin.csv:md5,7409b42e60dd83955ccfebf893b11aa3",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
                 "SAMPLE2_PE.variant_counts.log:md5,3e36a199838f298a5db0e86f360d394e",
@@ -4975,7 +4960,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -5815,10 +5800,8 @@
                 "multiqc_ivar_variants.yaml:md5,22a1b3904671b16aace3b5f73a907614",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,80ec53d2b634af916c6f4dcce4edc5b3",
                 "multiqc_quast_quast_spades.yaml:md5,cb9b2122a8d6fd4aef51da97bdc5180d",
                 "multiqc_quast_quast_variants.yaml:md5,7adb7443101e88b33ebe329651b6ff15",
-                "pangolin_run_table.yaml:md5,c5b59f3fca5464dbc95b15ffcf59e4a7",
                 "snpeff_variant_effects_class.yaml:md5,5f31369f0e087d4fe7eddc14d908f11f",
                 "SAMPLE1_PE.bowtie2.log:md5,20e68f8b6b41da0dffeccbb49e867be2",
                 "SAMPLE1_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -5882,9 +5865,6 @@
                 "SAMPLE1_PE.csv:md5,1e0bfe06c4a75b8b964fdae7c02dce78",
                 "SAMPLE2_PE.csv:md5,2a7f3e0fda6dbb7e927a61f239a4a06d",
                 "SAMPLE3_SE.csv:md5,5208a92c30cfb23996cf6689cbb0a4ab",
-                "SAMPLE1_PE.pangolin.csv:md5,01c0102909b6bad0a5ed6e1e109564c7",
-                "SAMPLE2_PE.pangolin.csv:md5,9031e156fe8de0f12a002848b5ebd705",
-                "SAMPLE3_SE.pangolin.csv:md5,7409b42e60dd83955ccfebf893b11aa3",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
                 "SAMPLE2_PE.variant_counts.log:md5,3e36a199838f298a5db0e86f360d394e",
@@ -6098,7 +6078,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -6887,10 +6867,8 @@
                 "multiqc_fastqc.yaml:md5,1ac251e5ac31acbf3ffb3558ddc0473a",
                 "multiqc_ivar_variants.yaml:md5,22a1b3904671b16aace3b5f73a907614",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,80ec53d2b634af916c6f4dcce4edc5b3",
                 "multiqc_quast_quast_spades.yaml:md5,214e571157e51dad72cb21601353c297",
                 "multiqc_quast_quast_variants.yaml:md5,7adb7443101e88b33ebe329651b6ff15",
-                "pangolin_run_table.yaml:md5,c5b59f3fca5464dbc95b15ffcf59e4a7",
                 "snpeff_variant_effects_class.yaml:md5,5f31369f0e087d4fe7eddc14d908f11f",
                 "SAMPLE1_PE.bowtie2.log:md5,20e68f8b6b41da0dffeccbb49e867be2",
                 "SAMPLE1_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -6944,9 +6922,6 @@
                 "SAMPLE1_PE.csv:md5,1e0bfe06c4a75b8b964fdae7c02dce78",
                 "SAMPLE2_PE.csv:md5,2a7f3e0fda6dbb7e927a61f239a4a06d",
                 "SAMPLE3_SE.csv:md5,5208a92c30cfb23996cf6689cbb0a4ab",
-                "SAMPLE1_PE.pangolin.csv:md5,01c0102909b6bad0a5ed6e1e109564c7",
-                "SAMPLE2_PE.pangolin.csv:md5,9031e156fe8de0f12a002848b5ebd705",
-                "SAMPLE3_SE.pangolin.csv:md5,7409b42e60dd83955ccfebf893b11aa3",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
                 "SAMPLE2_PE.variant_counts.log:md5,3e36a199838f298a5db0e86f360d394e",
@@ -7137,7 +7112,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -7896,10 +7871,8 @@
                 "multiqc_ivar_variants.yaml:md5,22a1b3904671b16aace3b5f73a907614",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,80ec53d2b634af916c6f4dcce4edc5b3",
                 "multiqc_quast_quast_spades.yaml:md5,1b0db995e540c5cd1ae60aa6d9d259b4",
                 "multiqc_quast_quast_variants.yaml:md5,7adb7443101e88b33ebe329651b6ff15",
-                "pangolin_run_table.yaml:md5,c5b59f3fca5464dbc95b15ffcf59e4a7",
                 "SAMPLE1_PE.bowtie2.log:md5,20e68f8b6b41da0dffeccbb49e867be2",
                 "SAMPLE1_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "SAMPLE2_PE.bowtie2.log:md5,2cc188d8003e49d74567b2f04c2f34b2",
@@ -7952,9 +7925,6 @@
                 "SAMPLE1_PE.csv:md5,1e0bfe06c4a75b8b964fdae7c02dce78",
                 "SAMPLE2_PE.csv:md5,2a7f3e0fda6dbb7e927a61f239a4a06d",
                 "SAMPLE3_SE.csv:md5,5208a92c30cfb23996cf6689cbb0a4ab",
-                "SAMPLE1_PE.pangolin.csv:md5,01c0102909b6bad0a5ed6e1e109564c7",
-                "SAMPLE2_PE.pangolin.csv:md5,9031e156fe8de0f12a002848b5ebd705",
-                "SAMPLE3_SE.pangolin.csv:md5,7409b42e60dd83955ccfebf893b11aa3",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
                 "SAMPLE2_PE.variant_counts.log:md5,3e36a199838f298a5db0e86f360d394e",
@@ -8166,7 +8136,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -8978,10 +8948,8 @@
                 "multiqc_ivar_variants.yaml:md5,22a1b3904671b16aace3b5f73a907614",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,af250c810b928395a58ca16b76536302",
                 "multiqc_quast_quast_spades.yaml:md5,f8d4cc6d02791961c2b29dd39837d029",
                 "multiqc_quast_quast_variants.yaml:md5,f95aa9e825febbb3f9857b3798fd5258",
-                "pangolin_run_table.yaml:md5,6eba8c154ba3dd1c43eb9ed52d3cc06b",
                 "snpeff_variant_effects_class.yaml:md5,5f31369f0e087d4fe7eddc14d908f11f",
                 "SAMPLE1_PE.bowtie2.log:md5,20e68f8b6b41da0dffeccbb49e867be2",
                 "SAMPLE1_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -9035,9 +9003,6 @@
                 "SAMPLE1_PE.csv:md5,b79fb56e45295f324da7c1c8f64c0a16",
                 "SAMPLE2_PE.csv:md5,e7afa9b22fcd954306756abe022b906e",
                 "SAMPLE3_SE.csv:md5,7e018a2eb93a302920c484a4330da78b",
-                "SAMPLE1_PE.pangolin.csv:md5,01c0102909b6bad0a5ed6e1e109564c7",
-                "SAMPLE2_PE.pangolin.csv:md5,325a29b87158c6cf2de171cd04bba5dc",
-                "SAMPLE3_SE.pangolin.csv:md5,7409b42e60dd83955ccfebf893b11aa3",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
                 "SAMPLE2_PE.variant_counts.log:md5,3e36a199838f298a5db0e86f360d394e",
@@ -9258,7 +9223,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -10075,10 +10040,8 @@
                 "multiqc_ivar_variants.yaml:md5,22a1b3904671b16aace3b5f73a907614",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,80ec53d2b634af916c6f4dcce4edc5b3",
                 "multiqc_quast_quast_spades.yaml:md5,cb9b2122a8d6fd4aef51da97bdc5180d",
                 "multiqc_quast_quast_variants.yaml:md5,7adb7443101e88b33ebe329651b6ff15",
-                "pangolin_run_table.yaml:md5,c5b59f3fca5464dbc95b15ffcf59e4a7",
                 "snpeff_variant_effects_class.yaml:md5,5f31369f0e087d4fe7eddc14d908f11f",
                 "SAMPLE1_PE.bowtie2.log:md5,20e68f8b6b41da0dffeccbb49e867be2",
                 "SAMPLE1_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -10132,9 +10095,6 @@
                 "SAMPLE1_PE.csv:md5,1e0bfe06c4a75b8b964fdae7c02dce78",
                 "SAMPLE2_PE.csv:md5,2a7f3e0fda6dbb7e927a61f239a4a06d",
                 "SAMPLE3_SE.csv:md5,5208a92c30cfb23996cf6689cbb0a4ab",
-                "SAMPLE1_PE.pangolin.csv:md5,01c0102909b6bad0a5ed6e1e109564c7",
-                "SAMPLE2_PE.pangolin.csv:md5,9031e156fe8de0f12a002848b5ebd705",
-                "SAMPLE3_SE.pangolin.csv:md5,7409b42e60dd83955ccfebf893b11aa3",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
                 "SAMPLE2_PE.variant_counts.log:md5,3e36a199838f298a5db0e86f360d394e",
@@ -10238,7 +10198,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -10899,7 +10859,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -11717,10 +11677,8 @@
                 "multiqc_ivar_variants.yaml:md5,22a1b3904671b16aace3b5f73a907614",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,4a2edd145f5edf9a8f9a28bfccd45e4c",
                 "multiqc_quast_quast_spades.yaml:md5,cb9b2122a8d6fd4aef51da97bdc5180d",
                 "multiqc_quast_quast_variants.yaml:md5,a8f0422aaf69f0d88d7c82645949a2fa",
-                "pangolin_run_table.yaml:md5,7635320d933d790557e6bfa0e80d5589",
                 "snpeff_variant_effects_class.yaml:md5,5f31369f0e087d4fe7eddc14d908f11f",
                 "SAMPLE1_PE.bowtie2.log:md5,20e68f8b6b41da0dffeccbb49e867be2",
                 "SAMPLE1_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -11774,9 +11732,6 @@
                 "SAMPLE1_PE.csv:md5,8814b9da347323c344e03af6110016ad",
                 "SAMPLE2_PE.csv:md5,0ec5a13840c5283872a2507cab47862c",
                 "SAMPLE3_SE.csv:md5,9aab100a31611b5c98c0be8670f17fa9",
-                "SAMPLE1_PE.pangolin.csv:md5,f4b11706d97d2d026fb984ab7cc4f8e0",
-                "SAMPLE2_PE.pangolin.csv:md5,57a03e8f99110ae0680ff196e841b953",
-                "SAMPLE3_SE.pangolin.csv:md5,d420bd52194646bebd9e23b4c8ab6067",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
                 "SAMPLE2_PE.variant_counts.log:md5,3e36a199838f298a5db0e86f360d394e",
@@ -11952,7 +11907,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -12422,9 +12377,7 @@
                 "multiqc_ivar_variants.yaml:md5,22a1b3904671b16aace3b5f73a907614",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,80ec53d2b634af916c6f4dcce4edc5b3",
                 "multiqc_quast_quast_variants.yaml:md5,7adb7443101e88b33ebe329651b6ff15",
-                "pangolin_run_table.yaml:md5,c5b59f3fca5464dbc95b15ffcf59e4a7",
                 "snpeff_variant_effects_class.yaml:md5,5f31369f0e087d4fe7eddc14d908f11f",
                 "SAMPLE1_PE.bowtie2.log:md5,20e68f8b6b41da0dffeccbb49e867be2",
                 "SAMPLE1_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -12478,9 +12431,6 @@
                 "SAMPLE1_PE.csv:md5,1e0bfe06c4a75b8b964fdae7c02dce78",
                 "SAMPLE2_PE.csv:md5,2a7f3e0fda6dbb7e927a61f239a4a06d",
                 "SAMPLE3_SE.csv:md5,5208a92c30cfb23996cf6689cbb0a4ab",
-                "SAMPLE1_PE.pangolin.csv:md5,01c0102909b6bad0a5ed6e1e109564c7",
-                "SAMPLE2_PE.pangolin.csv:md5,9031e156fe8de0f12a002848b5ebd705",
-                "SAMPLE3_SE.pangolin.csv:md5,7409b42e60dd83955ccfebf893b11aa3",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
                 "SAMPLE2_PE.variant_counts.log:md5,3e36a199838f298a5db0e86f360d394e",
@@ -12584,7 +12534,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -13254,7 +13204,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -14066,10 +14016,8 @@
                 "multiqc_ivar_variants.yaml:md5,22a1b3904671b16aace3b5f73a907614",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,80ec53d2b634af916c6f4dcce4edc5b3",
                 "multiqc_quast_quast_spades.yaml:md5,cb9b2122a8d6fd4aef51da97bdc5180d",
                 "multiqc_quast_quast_variants.yaml:md5,7adb7443101e88b33ebe329651b6ff15",
-                "pangolin_run_table.yaml:md5,c5b59f3fca5464dbc95b15ffcf59e4a7",
                 "snpeff_variant_effects_class.yaml:md5,5f31369f0e087d4fe7eddc14d908f11f",
                 "SAMPLE1_PE.bowtie2.log:md5,20e68f8b6b41da0dffeccbb49e867be2",
                 "SAMPLE1_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -14123,9 +14071,6 @@
                 "SAMPLE1_PE.csv:md5,1e0bfe06c4a75b8b964fdae7c02dce78",
                 "SAMPLE2_PE.csv:md5,2a7f3e0fda6dbb7e927a61f239a4a06d",
                 "SAMPLE3_SE.csv:md5,5208a92c30cfb23996cf6689cbb0a4ab",
-                "SAMPLE1_PE.pangolin.csv:md5,01c0102909b6bad0a5ed6e1e109564c7",
-                "SAMPLE2_PE.pangolin.csv:md5,9031e156fe8de0f12a002848b5ebd705",
-                "SAMPLE3_SE.pangolin.csv:md5,7409b42e60dd83955ccfebf893b11aa3",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
                 "SAMPLE2_PE.variant_counts.log:md5,3e36a199838f298a5db0e86f360d394e",

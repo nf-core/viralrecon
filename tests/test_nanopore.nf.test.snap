@@ -112,7 +112,7 @@
                     "vcflib": "1.0.14"
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -952,10 +952,8 @@
                 "multiqc_fail_no_barcode_samples_table.yaml:md5,a2068fd5931030a8d949a29c63c3fadf",
                 "multiqc_kraken.yaml:md5,7396b17b46925e178581dd7c25bc1420",
                 "multiqc_nextclade_clade.yaml:md5,cf5a1379e07f4414d64414738dfd2b16",
-                "multiqc_pangolin.yaml:md5,c1781eec5eddaf8e19f3405ae668589f",
                 "multiqc_quast.yaml:md5,8e6b6c9a7dce604c50a970254877214c",
                 "multiqc_summary_variants_metrics_plot_table.yaml:md5,ca7b33bb0c3ada4c06dd087275632199",
-                "pangolin_run_table.yaml:md5,12225d6c9e85361496d1c2db9d17eda3",
                 "pycoqc_count_plot_Bases.yaml:md5,7d2db959e6f191000642d17d29326b1e",
                 "pycoqc_count_plot_Reads.yaml:md5,647ee3cee55375c44fffb6887e8a38a1",
                 "pycoqc_read_qual_plot_All_Reads.yaml:md5,ca731aa52ca76ea80002fc8cf2c55030",

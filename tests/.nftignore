@@ -44,6 +44,7 @@ fastp/*.fastp.html
 **/freyja/demix/**
 **/freyja/SARS-CoV-2/**
 **/freyja/variants/*.depth.tsv
+**/pangolin/*.pangolin.csv
 assembly/**/abacas/**
 assembly/**/bandage/*.{png,svg}
 assembly/**/blastn/**
@@ -77,5 +78,7 @@ minimap2/samtools_stats/*.mapped.sorted.bam.stats
 minimap2/snpeff/*.{vcf.gz,vcf.gz.tbi}
 minimap2/**/*.bcftools_stats.txt
 multiqc/multiqc_data/multiqc_samtools_flagstat.yaml
+multiqc/multiqc_data/multiqc_pangolin.yaml
+multiqc/multiqc_data/pangolin_run_table.yaml
 pycoqc/pycoqc.html
 pycoqc/pycoqc.json

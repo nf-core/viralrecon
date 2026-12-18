@@ -18,7 +18,7 @@ process SIERRALOCAL {
 
     output:
     tuple val(meta), path("*_resistance.json") , emit: json
-    tuple val("${task.process}"), val('sierra-local'), val('0.4.3'), emit: versions_sierralocal, topic: versions
+    tuple val("${task.process}"), val('sierra-local'), val('0.4.4'), emit: versions_sierralocal, topic: versions
 
     when:
     task.ext.when == null || task.ext.when

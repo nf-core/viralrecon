@@ -100,7 +100,7 @@
                     "vcflib": "1.0.14"
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -881,10 +881,8 @@
                 "multiqc_fail_mapped_samples_nanopore_table.yaml:md5,9a295684e48e5f13718765e768a90069",
                 "multiqc_kraken.yaml:md5,7396b17b46925e178581dd7c25bc1420",
                 "multiqc_nextclade_clade.yaml:md5,cf5a1379e07f4414d64414738dfd2b16",
-                "multiqc_pangolin.yaml:md5,c1781eec5eddaf8e19f3405ae668589f",
                 "multiqc_quast.yaml:md5,387401b7192f84523e5915423f492c3b",
                 "multiqc_summary_variants_metrics_plot_table.yaml:md5,37fd5bff249ce367ff4a6a1eead5641b",
-                "pangolin_run_table.yaml:md5,12225d6c9e85361496d1c2db9d17eda3",
                 "snpeff_variant_effects_class.yaml:md5,8cfbab9e218fafb203bdf718e312141b"
             ],
             {

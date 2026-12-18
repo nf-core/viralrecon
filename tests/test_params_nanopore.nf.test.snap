@@ -90,7 +90,7 @@
                     "vcflib": "1.0.14"
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -847,10 +847,8 @@
                 "multiqc_fail_no_barcode_samples_table.yaml:md5,a2068fd5931030a8d949a29c63c3fadf",
                 "multiqc_kraken.yaml:md5,7396b17b46925e178581dd7c25bc1420",
                 "multiqc_nextclade_clade.yaml:md5,cf5a1379e07f4414d64414738dfd2b16",
-                "multiqc_pangolin.yaml:md5,c1781eec5eddaf8e19f3405ae668589f",
                 "multiqc_quast.yaml:md5,9f30a1bb4ea99e285d47963f9c21924c",
                 "multiqc_summary_variants_metrics_plot_table.yaml:md5,289e7096c05dcaaea44a1c126adf5794",
-                "pangolin_run_table.yaml:md5,12225d6c9e85361496d1c2db9d17eda3",
                 "pycoqc_count_plot_Bases.yaml:md5,7d2db959e6f191000642d17d29326b1e",
                 "pycoqc_count_plot_Reads.yaml:md5,647ee3cee55375c44fffb6887e8a38a1",
                 "pycoqc_read_qual_plot_All_Reads.yaml:md5,ca731aa52ca76ea80002fc8cf2c55030",
@@ -1045,7 +1043,7 @@
                     "vcflib": "1.0.14"
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -1886,10 +1884,8 @@
                 "multiqc_fail_no_barcode_samples_table.yaml:md5,a2068fd5931030a8d949a29c63c3fadf",
                 "multiqc_kraken.yaml:md5,7396b17b46925e178581dd7c25bc1420",
                 "multiqc_nextclade_clade.yaml:md5,cf5a1379e07f4414d64414738dfd2b16",
-                "multiqc_pangolin.yaml:md5,c1781eec5eddaf8e19f3405ae668589f",
                 "multiqc_quast.yaml:md5,8e6b6c9a7dce604c50a970254877214c",
                 "multiqc_summary_variants_metrics_plot_table.yaml:md5,ca7b33bb0c3ada4c06dd087275632199",
-                "pangolin_run_table.yaml:md5,12225d6c9e85361496d1c2db9d17eda3",
                 "pycoqc_count_plot_Bases.yaml:md5,7d2db959e6f191000642d17d29326b1e",
                 "pycoqc_count_plot_Reads.yaml:md5,647ee3cee55375c44fffb6887e8a38a1",
                 "pycoqc_read_qual_plot_All_Reads.yaml:md5,ca731aa52ca76ea80002fc8cf2c55030",
@@ -2128,7 +2124,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -2923,15 +2919,6 @@
                 "SAMPLE_07.csv:md5,449841c367d7c1ec6f4983cbbd52a27c",
                 "SAMPLE_08.csv:md5,41efc30955ad7472277e42d8540bd0e1",
                 "SAMPLE_09.csv:md5,085d4aced7e0afacc7ad907b856c1362",
-                "SAMPLE_01.pangolin.csv:md5,5b5cfa2ed9405b9cbe078ad357d908fe",
-                "SAMPLE_02.pangolin.csv:md5,3d4d681d18c173916857712fddbb422b",
-                "SAMPLE_03.pangolin.csv:md5,8ad16d0e89741c6042a2da4beee6e7e1",
-                "SAMPLE_04.pangolin.csv:md5,f492cc4d5878ec8d8939dab875a3ffef",
-                "SAMPLE_05.pangolin.csv:md5,39f14f8d5d4a33af215d111ec6f37015",
-                "SAMPLE_06.pangolin.csv:md5,4f3c7ed81bb128c4f354164068f6e160",
-                "SAMPLE_07.pangolin.csv:md5,ae01198c214adf81cf68e8d5ea9af82e",
-                "SAMPLE_08.pangolin.csv:md5,9b5f18c41777968b2f1302ece297824d",
-                "SAMPLE_09.pangolin.csv:md5,d2b8dcf759e29b96f70f7bd107c5185c",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE_01.mapped.sorted.bam.flagstat:md5,4fda7e3abda43fe36695a922289e1eb5",
                 "SAMPLE_01.mapped.sorted.bam.idxstats:md5,3145636954916125cba9cf35add9d033",
@@ -2982,10 +2969,8 @@
                 "multiqc_fail_no_barcode_samples_table.yaml:md5,a2068fd5931030a8d949a29c63c3fadf",
                 "multiqc_kraken.yaml:md5,7396b17b46925e178581dd7c25bc1420",
                 "multiqc_nextclade_clade.yaml:md5,8b0b8147412035124a1f7c4e24216f57",
-                "multiqc_pangolin.yaml:md5,4240720b7e2477881024fb39a17e4a9e",
                 "multiqc_quast.yaml:md5,cbb65ec4520ac6b24743d323529e3703",
                 "multiqc_summary_variants_metrics_plot_table.yaml:md5,95ee8d2d5f1d4c0cff8517851d5aab75",
-                "pangolin_run_table.yaml:md5,24c9b5f4031f41fbaaf484da38cfd3db",
                 "pycoqc_count_plot_Bases.yaml:md5,7d2db959e6f191000642d17d29326b1e",
                 "pycoqc_count_plot_Reads.yaml:md5,647ee3cee55375c44fffb6887e8a38a1",
                 "pycoqc_read_qual_plot_All_Reads.yaml:md5,ca731aa52ca76ea80002fc8cf2c55030",
@@ -3070,7 +3055,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -3395,7 +3380,7 @@
                     "vcflib": "1.0.14"
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -4224,10 +4209,8 @@
                 "multiqc_fail_no_barcode_samples_table.yaml:md5,a2068fd5931030a8d949a29c63c3fadf",
                 "multiqc_kraken.yaml:md5,7396b17b46925e178581dd7c25bc1420",
                 "multiqc_nextclade_clade.yaml:md5,cf5a1379e07f4414d64414738dfd2b16",
-                "multiqc_pangolin.yaml:md5,c1781eec5eddaf8e19f3405ae668589f",
                 "multiqc_quast.yaml:md5,8e6b6c9a7dce604c50a970254877214c",
                 "multiqc_summary_variants_metrics_plot_table.yaml:md5,ca7b33bb0c3ada4c06dd087275632199",
-                "pangolin_run_table.yaml:md5,12225d6c9e85361496d1c2db9d17eda3",
                 "snpeff_variant_effects_class.yaml:md5,8cfbab9e218fafb203bdf718e312141b"
             ],
             {
@@ -4342,7 +4325,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
