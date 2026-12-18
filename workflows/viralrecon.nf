@@ -473,7 +473,7 @@ workflow VIRALRECON {
         //
         // SUBWORKFLOW: Mark duplicate reads
         //
-        if (!params.skip_variants && !params.skip_markduplicates) {
+        if (!params.skip_variants && params.run_markduplicates) {
             BAM_MARKDUPLICATES_PICARD (
                 ch_bam,
                 ch_reference_fasta_fai
@@ -536,7 +536,7 @@ workflow VIRALRECON {
             VARIANTS_IVAR (
                 ch_bam,
                 genome.fasta,
-                (params.trim_primers || !params.skip_markduplicates) ? genome.fai : [],
+                (params.trim_primers || params.run_markduplicates) ? genome.fai : [],
                 ch_genome_gff ? genome.gff : [],
                 genome.snpeff_db,
                 genome.snpeff_config,
@@ -571,11 +571,11 @@ workflow VIRALRECON {
         //
         // SUBWORKFLOW: Determine variants with Freyja
         //
-        if (!params.skip_variants && !params.skip_freyja) {
+        if (!params.skip_variants && params.run_freyja) {
             BAM_VARIANT_DEMIX_BOOT_FREYJA(
                 ch_bam,
                 ch_reference_fasta_fai,
-                params.skip_freyja_boot,
+                !params.run_freyja_boot,
                 params.freyja_repeats,
                 params.freyja_db_name,
                 params.freyja_barcodes,
@@ -1255,7 +1255,7 @@ workflow VIRALRECON {
         ch_pango_database = channel.empty()
         ch_pangolin_report = channel.empty()
 
-        if (!params.skip_pangolin) {
+        if (params.run_pangolin) {
             if (!params.pango_database) {
                 PANGOLIN_UPDATEDATA('pangolin_db')
                 ch_pango_database = PANGOLIN_UPDATEDATA.out.db
@@ -1315,11 +1315,11 @@ workflow VIRALRECON {
         //
         // SUBWORKFLOW: Determine variants with Freyja
         //
-        if (!params.skip_freyja) {
+        if (params.run_freyja) {
             BAM_VARIANT_DEMIX_BOOT_FREYJA(
                 ch_filtered_bam_nanopore,
                 ch_fasta_fai_nanopore,
-                params.skip_freyja_boot,
+                !params.run_freyja_boot,
                 params.freyja_repeats,
                 params.freyja_db_name,
                 params.freyja_barcodes,

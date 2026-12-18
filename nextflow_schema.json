@@ -255,15 +255,17 @@
                     "description": "Version tag of the dataset to download. A list of available datasets can be obtained using the 'nextclade dataset list' command.",
                     "fa_icon": "fas fa-project-diagram"
                 },
-                "skip_freyja": {
+                "run_freyja": {
                     "type": "boolean",
+                    "default": false,
                     "fa_icon": "fas fa-forward",
-                    "description": "Skip freyja deep SARS-CoV-2 variant analysis using a depth weighted approach."
+                    "description": "Perform freyja deep SARS-CoV-2 variant analysis using a depth weighted approach."
                 },
-                "skip_freyja_boot": {
+                "run_freyja_boot": {
                     "type": "boolean",
+                    "default": false,
                     "fa_icon": "fas fa-forward",
-                    "description": "Skip the bootstrapping  module of Freyja"
+                    "description": "Perform the bootstrapping  module of Freyja"
                 },
                 "freyja_db_name": {
                     "type": "string",
@@ -317,10 +319,11 @@
                     "fa_icon": "fas fa-fast-forward",
                     "description": "Skip genome-wide and amplicon coverage plot generation from mosdepth output."
                 },
-                "skip_pangolin": {
+                "run_pangolin": {
                     "type": "boolean",
+                    "default": false,
                     "fa_icon": "fas fa-fast-forward",
-                    "description": "Skip Pangolin lineage analysis for genome consensus sequence."
+                    "description": "Perform Pangolin lineage analysis for genome consensus sequence."
                 },
                 "skip_nextclade": {
                     "type": "boolean",
@@ -488,11 +491,11 @@
                     "fa_icon": "fas fa-fast-forward",
                     "description": "Skip iVar primer trimming. Not recommended for amplicon reads that still contain primer sequences."
                 },
-                "skip_markduplicates": {
+                "run_markduplicates": {
                     "type": "boolean",
-                    "default": true,
+                    "default": false,
                     "fa_icon": "fas fa-fast-forward",
-                    "description": "Skip picard MarkDuplicates step."
+                    "description": "Perform picard MarkDuplicates step."
                 },
                 "skip_picard_metrics": {
                     "type": "boolean",
@@ -584,11 +587,11 @@
                     "fa_icon": "fas fa-fast-forward",
                     "description": "Skip ABACAS process for assembly contiguation."
                 },
-                "skip_plasmidid": {
+                "run_plasmidid": {
                     "type": "boolean",
                     "fa_icon": "fas fa-fast-forward",
-                    "description": "Skip assembly report generation by PlasmidID.",
-                    "default": true
+                    "description": "Perform assembly report generation by PlasmidID.",
+                    "default": false
                 },
                 "skip_assembly_quast": {
                     "type": "boolean",
