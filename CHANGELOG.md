@@ -20,7 +20,7 @@ Special thanks to the following for their code contributions to the release:
 - [LilyAnderssonLee](https://github.com/LilyAnderssonLee)
 - [Víctor López](https://github.com/victor5lm)
 - [Stefano Boriero](https://github.com/stefanoboriero)
-- [CJ Jossart] (https://github.com/cjjossart)
+- [CJ Jossart](https://github.com/cjjossart)
 
 Thank you to everyone else that has contributed by reporting bugs, enhancements or in any other way, shape or form.
 
@@ -48,6 +48,7 @@ Thank you to everyone else that has contributed by reporting bugs, enhancements 
 - [[PR #649](https://github.com/nf-core/viralrecon/pull/649)] - Update `freyja/variants` module (now takes fasta + fai)
 - [[PR #650](https://github.com/nf-core/viralrecon/pull/650)] - Add `--no-same-owner` to `UNTAR_PANGODB`
 - [[PR #646](https://github.com/nf-core/viralrecon/pull/646)] - Fixed multiple issues (#598, #604, #642, #643, #598, #567).
+- [[PR #660](https://github.com/nf-core/viralrecon/pull/660)] - Replace all the skip_{software} that are true by default by run_{sofware} false.
 - [[PR #659](https://github.com/nf-core/viralrecon/pull/659)] - Update modules and fixed artic primer update
 
 ### Parameters
@@ -74,6 +75,11 @@ Thank you to everyone else that has contributed by reporting bugs, enhancements 
 |                            | `--min_allele_freq_consensus` |
 |                            | `--min_depth_consensus`       |
 |                            | `--split_hiv_fragments`       |
+| `--skip_pangolin`          | `--run_pangolin`              |
+| `--skip_freyja`            | `--run_freyja`                |
+| `--skip_freyja_boot`       | `--run_freyja_boot`           |
+| `--skip_markduplicates`    | `--run_markduplicates`        |
+| `--skip_plasmidid`         | `--run_plasmidid`             |
 
 > **NB:** Parameter has been **updated** if both old and new parameter information is present.
 > **NB:** Parameter has been **added** if just the new parameter information is present.
