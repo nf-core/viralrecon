@@ -55,9 +55,9 @@ include { BAM_TRIM_PRIMERS_IVAR   } from '../subworkflows/local/bam_trim_primers
 include { FASTQ_TRIM_FASTP_FASTQC } from '../subworkflows/local/fastq_trim_fastp_fastqc'
 include { SNPEFF_SNPSIFT          } from '../subworkflows/local/snpeff_snpsift'
 include { FILTER_BAM_SAMTOOLS     } from '../subworkflows/local/filter_bam_samtools'
-include { HIV_RESISTANCE          } from '../subworkflows/local/hiv_resitance_detection'
+include { HIV_RESISTANCE          } from '../subworkflows/local/hiv_resistance_detection'
 include { ARTIC_MINION_PROTOCOL   } from '../subworkflows/local/artic_minion_protocol'
-include { MINIMAP2_MAPPING         } from '../subworkflows/local/minimap2_mapping'
+include { MINIMAP2_MAPPING        } from '../subworkflows/local/minimap2_mapping'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

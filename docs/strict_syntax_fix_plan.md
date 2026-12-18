@@ -100,7 +100,7 @@ That leaves **31 errors** and ~75 warnings to fix across local files.
 
 - Across ~14 local subworkflow files
 - Mechanical: `{ it[1] }` → `{ v -> v[1] }`, `{ it }` → `{ v -> v }`, etc.
-- Files: `additional_annotation`, `assembly_qc`, `consensus_qc`, `filter_bam_samtools`, `hiv_resitance_detection`, `prepare_genome_illumina`, `prepare_genome_nanopore`, `variants_bcftools`, `variants_long_table`, `utils_nfcore_viralrecon_pipeline`
+- Files: `additional_annotation`, `assembly_qc`, `consensus_qc`, `filter_bam_samtools`, `hiv_resistance_detection`, `prepare_genome_illumina`, `prepare_genome_nanopore`, `variants_bcftools`, `variants_long_table`, `utils_nfcore_viralrecon_pipeline`
 
 ### 4b. Unused parameters → prefix with `_` (~23 warnings in local files)
 
