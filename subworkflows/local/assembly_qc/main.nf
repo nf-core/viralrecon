@@ -16,22 +16,23 @@ workflow ASSEMBLY_QC {
     blast_db              // channel: /path/to/blast_db/
     blast_header          // channel: /path/to/blast_header.txt
     blast_filtered_header // channel: /path/to/blast_filtered_header.txt
+    ch_taxidlist          // channel: /path/to/taxidlist.txt
 
     main:
-
-    ch_versions = Channel.empty()
 
     //
     // Run blastn on assembly scaffolds
     //
-    ch_blast_txt        = Channel.empty()
-    ch_blast_filter_txt = Channel.empty()
-    if (!params.skip_blast) {
+    ch_blast_txt        = channel.empty()
+    ch_blast_filter_txt = channel.empty()
+    if (!params.skip_blast && (params.fasta || params.blast_db)) {
         BLAST_BLASTN (
             scaffolds,
-            blast_db
+            blast_db,
+            ch_taxidlist,
+            [],
+            []
         )
-        ch_versions  = ch_versions.mix(BLAST_BLASTN.out.versions.first())
 
         FILTER_BLASTN (
             BLAST_BLASTN.out.txt,
@@ -40,55 +41,54 @@ workflow ASSEMBLY_QC {
         )
         ch_blast_txt = FILTER_BLASTN.out.blast
         ch_blast_filter_txt = FILTER_BLASTN.out.txt
-        ch_versions         = ch_versions.mix(FILTER_BLASTN.out.versions.first())
     }
 
     //
     // Assembly QC across all samples with QUAST
     //
-    ch_quast_results = Channel.empty()
-    ch_quast_tsv     = Channel.empty()
-    if (!params.skip_assembly_quast) {
+    ch_quast_results = channel.empty()
+    ch_quast_tsv     = channel.empty()
+    if (!params.skip_assembly_quast && params.fasta) {
         scaffolds
-            .collect{ it[1] }
+            .collect{ _meta, scaffolds_file -> scaffolds_file }
             .map { scaffolds_collect -> tuple([id: "quast"], scaffolds_collect) }
             .set { ch_to_quast }
 
         QUAST (
             ch_to_quast,
-            fasta.map { [ [:], it ] },
+            fasta.map { fasta_files ->
+                [ [:], fasta_files ] },
             gff
         )
         ch_quast_results = QUAST.out.results
         ch_quast_tsv     = QUAST.out.tsv
-        ch_versions      = ch_versions.mix(QUAST.out.versions)
     }
 
     //
     // Contiguate assembly with ABACAS
     //
-    ch_abacas_results = Channel.empty()
-    if (!params.skip_abacas) {
+    ch_abacas_results = channel.empty()
+    if (!params.skip_abacas && params.fasta) {
         ABACAS (
             scaffolds,
-            fasta.map { [ [:], it ] }
+            fasta.map { fasta_files ->
+                [ [:], fasta_files ] }
         )
         ch_abacas_results = ABACAS.out.results
-        ch_versions       = ch_versions.mix(ABACAS.out.versions.first())
     }
 
     //
     // Assembly report with PlasmidID
     //
-    ch_plasmidid_html     = Channel.empty()
-    ch_plasmidid_tab      = Channel.empty()
-    ch_plasmidid_images   = Channel.empty()
-    ch_plasmidid_logs     = Channel.empty()
-    ch_plasmidid_data     = Channel.empty()
-    ch_plasmidid_database = Channel.empty()
-    ch_plasmidid_fasta    = Channel.empty()
-    ch_plasmidid_kmer     = Channel.empty()
-    if (!params.skip_plasmidid) {
+    ch_plasmidid_html     = channel.empty()
+    ch_plasmidid_tab      = channel.empty()
+    ch_plasmidid_images   = channel.empty()
+    ch_plasmidid_logs     = channel.empty()
+    ch_plasmidid_data     = channel.empty()
+    ch_plasmidid_database = channel.empty()
+    ch_plasmidid_fasta    = channel.empty()
+    ch_plasmidid_kmer     = channel.empty()
+    if (params.run_plasmidid && params.fasta) {
         PLASMIDID (
             scaffolds,
             fasta
@@ -101,7 +101,6 @@ workflow ASSEMBLY_QC {
         ch_plasmidid_database = PLASMIDID.out.database
         ch_plasmidid_fasta    = PLASMIDID.out.fasta_files
         ch_plasmidid_kmer     = PLASMIDID.out.kmer
-        ch_versions           = ch_versions.mix(PLASMIDID.out.versions.first())
     }
 
     emit:
@@ -122,5 +121,4 @@ workflow ASSEMBLY_QC {
     plasmidid_fasta    = ch_plasmidid_fasta    // channel: [ val(meta), [ fasta_files/ ] ]
     plasmidid_kmer     = ch_plasmidid_kmer     // channel: [ val(meta), [ kmer/ ] ]
 
-    versions           = ch_versions           // channel: [ versions.yml ]
 }

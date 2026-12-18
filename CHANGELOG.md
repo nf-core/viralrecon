@@ -3,7 +3,130 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v3.1.0dev - [unreleased<!-- TODO nf-core: replace with date on release -->]
+
 <!-- Release names are chosen by a combination of Dog + Flower in Code Name Generator -->
+
+### Credits
+
+Special thanks to the following for their code contributions to the release:
+
+- [Sarai Varona](https://github.com/svarona)
+- [Anna Norén](https://github.com/AnnaNoren)
+- [Joon Klaps](https://github.com/Joon-Klaps)
+- [Sara Monzon](https://github.com/saramonzon)
+- [Magdalena Matito](https://github.com/magdasmat)
+- [Jordan Speizer](https://github.com/speizerj)
+- [LilyAnderssonLee](https://github.com/LilyAnderssonLee)
+- [Víctor López](https://github.com/victor5lm)
+- [Stefano Boriero](https://github.com/stefanoboriero)
+- [CJ Jossart](https://github.com/cjjossart)
+
+Thank you to everyone else that has contributed by reporting bugs, enhancements or in any other way, shape or form.
+
+### Enhancements & fixes
+
+- [[PR #605](https://github.com/nf-core/viralrecon/pull/605)] - Homogenize Nanopore normalized variant filenames
+- [[PR #589](https://github.com/nf-core/viralrecon/pull/589)] - Add strict syntax implementation plan, fix trivial errors
+- [[PR #585](https://github.com/nf-core/viralrecon/pull/585)] - Accept semver primer_set_version values (e.g. 5.3.2)
+- [[PR #546](https://github.com/nf-core/viralrecon/pull/546)] - Bumped dev branch version to development version
+- [[PR #562](https://github.com/nf-core/viralrecon/pull/562)] - Added pangolin-data database from test-datasets to test config
+- [[PR #541](https://github.com/nf-core/viralrecon/pull/541)] - Implement new blastn module with taxid filtering in pipeline
+- [[PR #572](https://github.com/nf-core/viralrecon/pull/572)] - Template update for nf-core/tools v3.5.1
+- [[PR #559](https://github.com/nf-core/viralrecon/pull/559)] - Added HIV resistance detection subworkflow
+- [[PR #580](https://github.com/nf-core/viralrecon/pull/580)] - Fix bug related to deprecated argument `--meta` in `Freyja` suite
+- [[PR #594](https://github.com/nf-core/viralrecon/pull/594)] - Added mapping/variant calling/consensus steps for nanpore data appart from ARTIC protocol
+- [[PR #596](https://github.com/nf-core/viralrecon/pull/596)] - Template update for nf-core/tools v4.0.2
+- [[PR #607](https://github.com/nf-core/viralrecon/pull/607)] - Updated the multiqc module and fixed nextlfow lingting warnings
+- [[PR #615](https://github.com/nf-core/viralrecon/pull/615)] - Fixed collapse_primer_bed.py to support 7-column primer BED files and updated docs
+- [[PR #620](https://github.com/nf-core/viralrecon/pull/620)] - Template and nf-core modules & subworkflows update
+- [[PR #622](https://github.com/nf-core/viralrecon/pull/622)] - Freyja version bump to 2.0.6
+- [[PR #626](https://github.com/nf-core/viralrecon/pull/626)] - Add `--no-same-owner` to nanopore `UNTAR` on Azure Batch
+- [[PR #625](https://github.com/nf-core/viralrecon/pull/625)] - Fix `.str` accessor crash on single-value `AD` in `make_variants_long_table.py`
+- [[PR #613](https://github.com/nf-core/viralrecon/pull/613)] - Addition of variant and consensus frequency and depth thresholds
+- [[PR #611](https://github.com/nf-core/viralrecon/pull/611)] - Improve the HIV drug resistance detection
+- [[PR #649](https://github.com/nf-core/viralrecon/pull/649)] - Update `freyja/variants` module (now takes fasta + fai)
+- [[PR #650](https://github.com/nf-core/viralrecon/pull/650)] - Add `--no-same-owner` to `UNTAR_PANGODB`
+- [[PR #646](https://github.com/nf-core/viralrecon/pull/646)] - Fixed multiple issues (#598, #604, #642, #643, #598, #567).
+- [[PR #660](https://github.com/nf-core/viralrecon/pull/660)] - Replace all the skip_{software} that are true by default by run_{sofware} false.
+- [[PR #659](https://github.com/nf-core/viralrecon/pull/659)] - Update modules and fixed artic primer update
+
+### Parameters
+
+| Old parameter              | New parameter                 |
+| -------------------------- | ----------------------------- |
+|                            | `--taxidlist`                 |
+|                            | `--perform_hiv_resistance`    |
+|                            | `--hivdb_xml`                 |
+|                            | `--apobec_drm`                |
+|                            | `--apobec_csv`                |
+|                            | `--unusual_csv`               |
+|                            | `--sdrms_csv`                 |
+|                            | `--mutation_csv`              |
+| `--freyja_lineages`        | `--freyja_lineages_meta`      |
+|                            | `--freyja_lineages_topology`  |
+| `--protocol`               | `--trim_primers`              |
+| `--artic_minion_model_dir` | `--clair3_model_dir`          |
+| `--artic_minion_model`     | `--clair3_model`              |
+|                            | `--mapper_nanopore`           |
+| `--skip_multiqc`           |                               |
+|                            | `--min_allele_freq_variants`  |
+|                            | `--min_depth_variants`        |
+|                            | `--min_allele_freq_consensus` |
+|                            | `--min_depth_consensus`       |
+|                            | `--split_hiv_fragments`       |
+| `--skip_pangolin`          | `--run_pangolin`              |
+| `--skip_freyja`            | `--run_freyja`                |
+| `--skip_freyja_boot`       | `--run_freyja_boot`           |
+| `--skip_markduplicates`    | `--run_markduplicates`        |
+| `--skip_plasmidid`         | `--run_plasmidid`             |
+
+> **NB:** Parameter has been **updated** if both old and new parameter information is present.
+> **NB:** Parameter has been **added** if just the new parameter information is present.
+> **NB:** Parameter has been **removed** if new parameter information isn't present.
+
+### Software dependencies
+
+Note, since the pipeline is now using Nextflow DSL2, each process will be run with its own [Biocontainer](https://biocontainers.pro/#/registry). This means that on occasion it is entirely possible for the pipeline to be using different versions of the same tool. However, the overall software dependency changes compared to the last release have been listed below for reference.
+
+| Dependency          | Old version | New version      |
+| ------------------- | ----------- | ---------------- |
+| `artic/aligntrim`   | 1.0.2       | 1.2.0            |
+| `artic/guppyplex`   | 1.6.2       | 1.12.1           |
+| `artic/minion`      | 1.6.2       | 1.12.1           |
+| `bcftools`          | 1.22        | 1.25             |
+| `blast`             | 2.16.0      | 2.17.0           |
+| `bowtie2`           | 2.5.4       | 2.5.5=*_2        |
+| `clair3`            |             | 2.0.5            |
+| `cutadapt`          | 5.0         | 5.2              |
+| `fastp`             | 1.0.1       | 1.4.0            |
+| `Freyja`            | 2.0.1       | 2.0.6            |
+| `htslib`            | 1.22        | 1.25             |
+| `kraken2`           | 2.1.6       | 2.17.2           |
+| `liftoff`           |             | 1.6.3            |
+| `minia`             | 3.2.6       | 3.2.6=h22625ea_6 |
+| `minimap2`          |             | 2.30             |
+| `mosdepth`          | 0.3.11      | 0.3.14           |
+| `multiqc`           | 1.34        | 1.35             |
+| `nanoplot`          | 1.46.1      | 1.48.0           |
+| `nextclade`         | 3.11.0      | 3.29.1           |
+| `pangolin`          | 4.3.1       | 4.4              |
+| `pangolin-data`     | 1.32        | 1.41             |
+| `parallel`          |             | 20210222         |
+| `picard`            | 3.4.0       | 3.5.0            |
+| `pysam`             |             | 0.23.3           |
+| `samtools`          | 1.22.1      | 1.25             |
+| `sierra-local`      |             | 0.4.3            |
+| `snakemake`         | 7.32.4      |                  |
+| `snakemake-minimal` |             | 9.21.1           |
+| `spades`            | 4.1.0       | 4.3.0            |
+| `tabix`             | 1.21        |                  |
+| `tar`               | 1.34        | 1.35             |
+| `xz`                |             | 5.8.3            |
+
+> **NB:** Dependency has been **updated** if both old and new version information is present.
+> **NB:** Dependency has been **added** if just the new version information is present.
+> **NB:** Dependency has been **removed** if new version information isn't present.
 
 ## [[3.0.0](https://github.com/nf-core/viralrecon/releases/tag/3.0.0)] Waterdog Hibiscus - 2025-10-21
 
@@ -18,7 +141,7 @@ Special thanks to the following for their code contributions to the release:
 - [Sara Monzon](https://github.com/saramonzon)
 - [Matthias Hörtenhuber](https://github.com/mashehu)
 - [Anna Norén](https://github.com/AnnaNoren)
-- [JC Jossart](https://github.com/cjjossart)
+- [CJ Jossart](https://github.com/cjjossart)
 - [Leo Caparica](https://github.com/CaparicaLeo)
 - [Michael L Heuer](https://github.com/heuermh)
 

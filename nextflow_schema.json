@@ -29,11 +29,10 @@
                     "description": "NGS platform used to sequence the samples.",
                     "enum": ["illumina", "nanopore"]
                 },
-                "protocol": {
-                    "type": "string",
-                    "description": "Specifies the type of protocol used for sequencing.",
-                    "fa_icon": "fas fa-vials",
-                    "enum": ["metagenomic", "amplicon"]
+                "trim_primers": {
+                    "type": "boolean",
+                    "fa_icon": "fas fa-scissors",
+                    "description": "Specify whether to trim amplicon primers from reads. Set to 'true' for amplicon data with primers to trim, or 'false' for metagenomics or pre-trimmed data."
                 },
                 "outdir": {
                     "type": "string",
@@ -74,13 +73,21 @@
                     "pattern": "^\\S+\\.fn?a(sta)?(\\.gz)?$",
                     "fa_icon": "fas fa-font",
                     "description": "Path to FASTA genome file.",
-                    "help_text": "If you have no genome reference available, the pipeline can build one using a FASTA file. This requires additional time and resources, so it's better to use a pre-build index if possible."
+                    "help_text": "Required for variant calling and reference-based analysis. It can be omitted for Illumina de novo assembly when using --skip_variants; reference-dependent assembly analyses will then be skipped. If no pre-built index is provided, the pipeline builds required indices from this FASTA."
                 },
                 "gff": {
-                    "type": "string",
-                    "format": "file-path",
-                    "mimetype": "text/plain",
-                    "pattern": "^\\S+\\.gff(\\.gz)?$",
+                    "oneOf": [
+                        {
+                            "type": "string",
+                            "format": "file-path",
+                            "mimetype": "text/plain",
+                            "pattern": "^\\S+\\.gff(\\.gz)?$"
+                        },
+                        {
+                            "type": "boolean",
+                            "const": false
+                        }
+                    ],
                     "description": "Full path to GFF annotation file.",
                     "fa_icon": "fas fa-file-invoice"
                 },
@@ -103,8 +110,8 @@
                     "format": "file-path",
                     "mimetype": "text/plain",
                     "pattern": "^\\S+\\.bed(\\.gz)?$",
-                    "description": "If the '--protocol amplicon' parameter is provided then iVar is used to trim primer sequences after read alignment and before variant calling.",
-                    "help_text": "iVar uses the primer positions relative to the viral genome supplied in this file to soft clip primer sequences from a coordinate sorted BAM file. The file must be in BED format as highlighted below:\n\n```\nMN908947.3 30 54 nCoV-2019_1_LEFT 60 -\nMN908947.3 385 410 nCoV-2019_1_RIGHT 60 +\nMN908947.3 320 342 nCoV-2019_2_LEFT 60 -\nMN908947.3 704 726 nCoV-2019_2_RIGHT 60 +\n```",
+                    "description": "When --trim_primers true, iVar uses this BED file to trim primer sequences after Illumina read alignment and before variant calling. For Nanopore data, this BED file is used by ARTIC minion (--mapper_nanopore artic) and by ARTIC align_trim when primer trimming is enabled in the minimap2 workflow (--mapper_nanopore minimap2).",
+                    "help_text": "For Illumina data, iVar uses the primer positions relative to the viral genome supplied in this file to soft clip primer sequences from a coordinate sorted BAM file. The same procedure is done by ARTIC's align_trim tool. When using iVar, the file can be in either BED6 or BED7 format, but it must be in BED7 format when running ARTIC minion with Nanopore data.\n\nBED6 (chrom, start, end, name, score, strand):\n\n```\nMN908947.3\t30\t54\tnCoV-2019_1_LEFT\t60\t-\nMN908947.3\t385\t410\tnCoV-2019_1_RIGHT\t60\t+\nMN908947.3\t320\t342\tnCoV-2019_2_LEFT\t60\t-\nMN908947.3\t704\t726\tnCoV-2019_2_RIGHT\t60\t+\n```\n\nBED7 (as above, plus a 7th column indicating the primer sequence):\n\n```\nMN908947.3\t30\t54\tnCoV-2019_1_LEFT\t60\t-\tACCAACCAACTTTCGATCTCTTGT\nMN908947.3\t385\t410\tnCoV-2019_1_RIGHT\t60\t+\tCATCTTTAAGATGTTGACGTGCCTC\nMN908947.3\t320\t342\tnCoV-2019_2_LEFT\t60\t-\tCTGTTTTACAGGTTCGCGACGT\nMN908947.3\t704\t726\tnCoV-2019_2_RIGHT\t60\t+\tTAAGGATCAGTGCCAAGCTCGT\n```",
                     "fa_icon": "fas fa-stream"
                 },
                 "primer_fasta": {
@@ -112,7 +119,7 @@
                     "format": "file-path",
                     "mimetype": "text/plain",
                     "pattern": "^\\S+\\.fn?a(sta)?(\\.gz)?$",
-                    "description": "If the '--protocol amplicon' parameter is provided then Cutadapt is used to trim primer sequences from FastQ files before de novo assembly.",
+                    "description": "When --trim_primers true, Cutadapt trims primer sequences from Illumina FASTQ files before de novo assembly.",
                     "help_text": "This file must contain amplicon primer sequences in Fasta format. An example is shown below:\n\n```\n>nCoV-2019_1_LEFT\nACCAACCAACTTTCGATCTCTTGT\n>nCoV-2019_1_RIGHT\nCATCTTTAAGATGTTGACGTGCCTC\n>nCoV-2019_2_LEFT\nCTGTTTTACAGGTTCGCGACGT\n>nCoV-2019_2_RIGHT\nTAAGGATCAGTGCCAAGCTCGT\n```",
                     "fa_icon": "fas fa-stream"
                 },
@@ -123,9 +130,9 @@
                     "help_text": "Where possible we are trying to collate links and settings for standard primer sets to make it easier to run the pipeline with standard keys. See https://github.com/nf-core/configs/blob/master/conf/pipeline/viralrecon/genomes.config"
                 },
                 "primer_set_version": {
-                    "type": "number",
+                    "type": ["number", "string"],
                     "fa_icon": "fas fa-code-branch",
-                    "description": "Version of the primer set e.g. '--primer_set artic --primer_set_version 3'.",
+                    "description": "Version of the primer set e.g. '--primer_set artic --primer_set_version 3' or '--primer_set_version 5.3.2'.",
                     "help_text": "Where possible we are trying to collate links and settings for standard primer sets to make it easier to run the pipeline with standard keys. See https://github.com/nf-core/configs/blob/master/conf/pipeline/viralrecon/genomes.config"
                 },
                 "primer_left_suffix": {
@@ -157,15 +164,23 @@
                 "fastq_dir": {
                     "type": "string",
                     "format": "directory-path",
-                    "description": "Path to a folder containing fastq files from the Nanopore run.",
+                    "description": "Path to a folder containing barcodeXX sub-directories with fastq files from the Nanopore run. Required only for samples defined via the 'barcode' column of --input; not needed if FastQ paths are provided in the 'fastq_1' column.",
                     "help_text": "e.g. '--fastq_dir ./20191023_1522_MC-110615_0_FAO93606_12bf9b4f/fastq_pass/'.",
                     "fa_icon": "fas fa-folder-open"
                 },
                 "sequencing_summary": {
-                    "type": "string",
-                    "format": "file-path",
-                    "mimetype": "text/plain",
-                    "pattern": "^\\S+\\.txt$",
+                    "oneOf": [
+                        {
+                            "type": "string",
+                            "format": "file-path",
+                            "mimetype": "text/plain",
+                            "pattern": "^\\S+\\.txt$"
+                        },
+                        {
+                            "type": "boolean",
+                            "const": false
+                        }
+                    ],
                     "description": "Sequencing summary file generated after Nanopore run completion.",
                     "help_text": " e.g. '--sequencing_summary ./20191023_1522_MC-110615_0_FAO93606_12bf9b4f/sequencing_summary.txt'.",
                     "fa_icon": "fas fa-file"
@@ -188,17 +203,24 @@
                     "help_text": "e.g. '--artic_scheme ncov-2019'. See https://artic.readthedocs.io/en/latest/primer-schemes/ and https://github.com/artic-network/primer-schemes/blob/master/schemes_manifest.json.",
                     "fa_icon": "fas fa-stream"
                 },
-                "artic_minion_model_dir": {
+                "clair3_model_dir": {
                     "type": "string",
                     "description": "Path containing clair3 models. Defaults to models packaged with conda installation",
                     "help_text": "See https://artic.readthedocs.io/en/latest/commands/#usage-example_1",
                     "fa_icon": "fas fa-train"
                 },
-                "artic_minion_model": {
+                "clair3_model": {
                     "type": "string",
                     "description": "Clair3 model to use. If not provided the pipeline will attempt to determine the appropriate model based on the basecall_model_version_id field in the input FASTQ header (recommended)",
                     "help_text": "See https://artic.readthedocs.io/en/latest/commands/#usage-example_1",
                     "fa_icon": "fas fa-train"
+                },
+                "mapper_nanopore": {
+                    "type": "string",
+                    "default": "artic",
+                    "description": "Specify which mapping software you would like to use. Available options are 'artic' for the ARTIC protocol and 'minimap2' that performs variant calling with Clair3 and consensus caller with bcftools",
+                    "fa_icon": "fas fa-random",
+                    "enum": ["artic", "minimap2"]
                 },
                 "skip_pycoqc": {
                     "type": "boolean",
@@ -233,21 +255,23 @@
                     "description": "Version tag of the dataset to download. A list of available datasets can be obtained using the 'nextclade dataset list' command.",
                     "fa_icon": "fas fa-project-diagram"
                 },
-                "skip_freyja": {
+                "run_freyja": {
                     "type": "boolean",
+                    "default": false,
                     "fa_icon": "fas fa-forward",
-                    "description": "Skip freyja deep SARS-CoV-2 variant analysis using a depth weighted approach."
+                    "description": "Perform freyja deep SARS-CoV-2 variant analysis using a depth weighted approach."
                 },
-                "skip_freyja_boot": {
+                "run_freyja_boot": {
                     "type": "boolean",
+                    "default": false,
                     "fa_icon": "fas fa-forward",
-                    "description": "Skip the bootstrapping  module of Freyja"
+                    "description": "Perform the bootstrapping  module of Freyja"
                 },
                 "freyja_db_name": {
                     "type": "string",
-                    "default": "freyja_db",
+                    "default": "SARS-CoV-2",
                     "fa_icon": "fas fa-folder-open",
-                    "description": "Specify the name where to store UShER database (default: 'freyja_db')."
+                    "description": "Specify the name where to store UShER database (default: 'SARS-CoV-2')."
                 },
                 "freyja_depthcutoff": {
                     "type": "integer",
@@ -270,11 +294,17 @@
                     "fa_icon": "fas fa-file",
                     "description": "Lineage defining barcodes, default is most recent from UShER database."
                 },
-                "freyja_lineages": {
+                "freyja_lineages_meta": {
                     "type": "string",
                     "format": "path",
                     "fa_icon": "fas fa-file",
                     "description": "Metadata of lineages that match barcode, default is most recent from UShER database."
+                },
+                "freyja_lineages_topology": {
+                    "type": "string",
+                    "format": "path",
+                    "fa_icon": "fas fa-file",
+                    "description": "Topological information of lineages that match barcode, default is most recent from UShER database."
                 },
                 "max_multiqc_email_size": {
                     "type": "string",
@@ -289,10 +319,11 @@
                     "fa_icon": "fas fa-fast-forward",
                     "description": "Skip genome-wide and amplicon coverage plot generation from mosdepth output."
                 },
-                "skip_pangolin": {
+                "run_pangolin": {
                     "type": "boolean",
+                    "default": false,
                     "fa_icon": "fas fa-fast-forward",
-                    "description": "Skip Pangolin lineage analysis for genome consensus sequence."
+                    "description": "Perform Pangolin lineage analysis for genome consensus sequence."
                 },
                 "skip_nextclade": {
                     "type": "boolean",
@@ -308,11 +339,6 @@
                     "type": "boolean",
                     "fa_icon": "fas fa-fast-forward",
                     "description": "Skip long table generation for reporting variants."
-                },
-                "skip_multiqc": {
-                    "type": "boolean",
-                    "fa_icon": "fas fa-fast-forward",
-                    "description": "Skip MultiQC."
                 }
             },
             "fa_icon": "fas fa-retweet"
@@ -370,7 +396,7 @@
                 },
                 "skip_cutadapt": {
                     "type": "boolean",
-                    "description": "Skip the amplicon trimming step with Cutadapt when using --protocol amplicon.",
+                    "description": "Skip primer trimming with Cutadapt before de novo assembly when --trim_primers true.",
                     "fa_icon": "fas fa-fast-forward"
                 }
             },
@@ -385,7 +411,7 @@
                 "variant_caller": {
                     "type": "string",
                     "fa_icon": "fas fa-phone-volume",
-                    "description": "Specify which variant calling algorithm you would like to use. Available options are 'ivar' (default for '--protocol amplicon') and 'bcftools' (default for '--protocol metagenomic').",
+                    "description": "Specify which variant calling algorithm to use: 'ivar' or 'bcftools'. When unspecified, the workflow selects 'ivar' if --trim_primers true, otherwise 'bcftools'.",
                     "enum": ["ivar", "bcftools"]
                 },
                 "consensus_caller": {
@@ -396,9 +422,37 @@
                     "enum": ["ivar", "bcftools"]
                 },
                 "min_mapped_reads": {
+                    "type": ["integer", "null"],
+                    "default": null,
+                    "description": "Minimum number of mapped reads below which samples are removed from further processing. If unset, an estimate is calculated per sample from the reference length, mean read length, and minimum consensus depth.",
+                    "fa_icon": "fas fa-hand-paper"
+                },
+                "min_depth_variants": {
                     "type": "integer",
-                    "default": 1000,
-                    "description": "Minimum number of mapped reads below which samples are removed from further processing. Some downstream steps in the pipeline will fail if this threshold is too low.",
+                    "default": 10,
+                    "description": "Minimum depth of coverage required to call a variant. Used in the ivar variants subworkflow in the ivar variants module for the '-m' flag and in the bcftools variants subworkflow in the bcftools mpileup module to filter out variants with depth less than the specified value.",
+                    "fa_icon": "fas fa-hand-paper"
+                },
+                "min_depth_consensus": {
+                    "type": "integer",
+                    "default": 10,
+                    "description": "Minimum depth of coverage required to call a base in the consensus sequence. Used by the ivar consensus subworkflow in the ivar consensus module with the '-m' flag and in the bcftools consensus subworkflow in the make bed mask module for samtools mpileup to mask bases with depth less than the specified value.",
+                    "fa_icon": "fas fa-hand-paper"
+                },
+                "min_allele_freq_variants": {
+                    "type": "number",
+                    "default": 0.25,
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Minimum allele frequency required to call a variant. Used in the ivar variants subworkflow in the ivar variants module for the '-t' flag.",
+                    "fa_icon": "fas fa-hand-paper"
+                },
+                "min_allele_freq_consensus": {
+                    "type": "number",
+                    "default": 0.75,
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Minimum allele frequency threshold used for consensus sequence generation with both iVar and BCFtools. However, these tools handle the minimum allele frequency threshold differently when determining which bases or variants are incorporated into the consensus sequence. This threshold is used in the ivar consensus subworkflow in the ivar consensus module with the '-t' flag: a base that meets this threshold will be called directly. If a single base does not meet this threshold on its own, an ambiguous base representing all bases that collectively meet the threshold will be called instead. This is also used in the bcftools consensus subworkflow in the bcftools filter module to filter out variants with allele frequency less than the specified value. Carefully review the documentation of both tools before setting this parameter, as the same threshold value may lead to different consensus calling behaviour depending on the software used. The default value is intended for use with BCFtools and may not be appropriate for iVar.",
                     "fa_icon": "fas fa-hand-paper"
                 },
                 "ivar_trim_noprimer": {
@@ -429,20 +483,19 @@
                 },
                 "pango_database": {
                     "type": "string",
-                    "format": "directory-path",
                     "fa_icon": "fas fa-folder-open",
-                    "description": "Path to pangolin datadir."
+                    "description": "Path to pangolin datadir, either a folder or a compressed file with the DB (tar.gz)."
                 },
                 "skip_ivar_trim": {
                     "type": "boolean",
                     "fa_icon": "fas fa-fast-forward",
-                    "description": "Skip iVar primer trimming step. Not recommended for --protocol amplicon."
+                    "description": "Skip iVar primer trimming. Not recommended for amplicon reads that still contain primer sequences."
                 },
-                "skip_markduplicates": {
+                "run_markduplicates": {
                     "type": "boolean",
-                    "default": true,
+                    "default": false,
                     "fa_icon": "fas fa-fast-forward",
-                    "description": "Skip picard MarkDuplicates step."
+                    "description": "Perform picard MarkDuplicates step."
                 },
                 "skip_picard_metrics": {
                     "type": "boolean",
@@ -511,7 +564,13 @@
                     "type": "string",
                     "format": "path",
                     "fa_icon": "fas fa-database",
-                    "description": "Path to directory or tar.gz archive for pre-built BLAST database."
+                    "description": "Path to directory or tar.gz archive for pre-built BLAST database. For usage with -taxidlist in blastn it has to be built with -taxid_map and include the files taxdb.bt[di]."
+                },
+                "taxidlist": {
+                    "type": "string",
+                    "format": "file-path",
+                    "fa-icon": "fas fa-file-alt",
+                    "description": "Path to file containing list of tax ids, one per line, for filtering the blast database. Cannot be used with make_blastdb."
                 },
                 "skip_bandage": {
                     "type": "boolean",
@@ -528,11 +587,11 @@
                     "fa_icon": "fas fa-fast-forward",
                     "description": "Skip ABACAS process for assembly contiguation."
                 },
-                "skip_plasmidid": {
+                "run_plasmidid": {
                     "type": "boolean",
                     "fa_icon": "fas fa-fast-forward",
-                    "description": "Skip assembly report generation by PlasmidID.",
-                    "default": true
+                    "description": "Perform assembly report generation by PlasmidID.",
+                    "default": false
                 },
                 "skip_assembly_quast": {
                     "type": "boolean",
@@ -570,6 +629,78 @@
                 }
             },
             "fa_icon": "fas fa-random"
+        },
+        "hiv_resistance_options": {
+            "title": "HIV resistance options",
+            "type": "object",
+            "description": "Options used during the detection of HIV resistance",
+            "default": "",
+            "properties": {
+                "hivdb_xml": {
+                    "type": "string",
+                    "format": "file-path",
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.xml$",
+                    "fa_icon": "fas fa-file",
+                    "description": "Path to HIVdb ASI2 XML file (default: HIVDB_9.4.xml)",
+                    "help_text": "This file is used by sierra-local software. If not provided, the XML file comming with the software will be used."
+                },
+                "apobec_drm": {
+                    "type": "string",
+                    "format": "file-path",
+                    "mimetype": "text/plain",
+                    "pattern": "^\\S+\\.json$",
+                    "fa_icon": "fas fa-file",
+                    "description": "Path to JSON HIVdb APOBEC DRM file",
+                    "help_text": "This file is used by sierra-local software. If not provided, the JSON file comming with the software will be used."
+                },
+                "apobec_csv": {
+                    "type": "string",
+                    "format": "file-path",
+                    "mimetype": "text/csv",
+                    "pattern": "^\\S+\\.csv$",
+                    "fa_icon": "fas fa-file",
+                    "description": " Path to CSV APOBEC csv file (default: apobecs.csv)",
+                    "help_text": "This file is used by sierra-local software. If not provided, the CSV file comming with the software will be used."
+                },
+                "unusual_csv": {
+                    "type": "string",
+                    "format": "file-path",
+                    "mimetype": "text/csv",
+                    "pattern": "^\\S+\\.csv$",
+                    "fa_icon": "fas fa-file",
+                    "description": "Path to CSV file to determine if is unusual (default: rx-all_subtype-all.csv)",
+                    "help_text": "This file is used by sierra-local software. If not provided, the CSV file comming with the software will be used."
+                },
+                "sdrms_csv": {
+                    "type": "string",
+                    "format": "file-path",
+                    "mimetype": "text/csv",
+                    "pattern": "^\\S+\\.csv$",
+                    "fa_icon": "fas fa-file",
+                    "description": "Path to CSV file to determine SDRM mutations (default: sdrms_hiv1.csv)",
+                    "help_text": "This file is used by sierra-local software. If not provided, the CSV file comming with the software will be used."
+                },
+                "mutation_csv": {
+                    "type": "string",
+                    "format": "file-path",
+                    "mimetype": "text/csv",
+                    "pattern": "^\\S+\\.csv$",
+                    "fa_icon": "fas fa-file",
+                    "description": "Path to CSV file to determine mutation type (default: mutation-type-pairs_hiv1.csv",
+                    "help_text": "This file is used by sierra-local software. If not provided, the CSV file comming with the software will be used."
+                },
+                "perform_hiv_resistance": {
+                    "type": "boolean",
+                    "fa_icon": "fas fa-fast-forward",
+                    "description": "Whether to perform sierra local HIV resistance analysis."
+                },
+                "split_hiv_fragments": {
+                    "type": "boolean",
+                    "fa_icon": "fas fa-fast-forward",
+                    "description": "Split HIV consensus genome into the different pol fragments."
+                }
+            }
         },
         "generic_options": {
             "title": "Generic options",
@@ -615,13 +746,6 @@
                     "hidden": true,
                     "help_text": "Set to disable colourful command line output and live life in monochrome."
                 },
-                "hook_url": {
-                    "type": "string",
-                    "description": "Incoming hook URL for messaging service",
-                    "fa_icon": "fas fa-people-group",
-                    "help_text": "Incoming hook URL for messaging service. Currently, only MS Teams is supported.",
-                    "hidden": true
-                },
                 "multiqc_config": {
                     "type": "string",
                     "format": "file-path",
@@ -656,7 +780,7 @@
                 },
                 "trace_report_suffix": {
                     "type": "string",
-                    "fa_icon": "far calendar",
+                    "fa_icon": "far fa-calendar",
                     "description": "Suffix to add to the trace report filename. Default is the date and time in the format yyyy-MM-dd_HH-mm-ss.",
                     "hidden": true
                 },
@@ -745,6 +869,9 @@
         },
         {
             "$ref": "#/$defs/illumina_de_novo_assembly_options"
+        },
+        {
+            "$ref": "#/$defs/hiv_resistance_options"
         },
         {
             "$ref": "#/$defs/generic_options"

@@ -4,9 +4,14 @@ lint:
     - assets/email_template.txt
     - .github/workflows/branch.yml
     - .github/workflows/linting.yml
+    - assets/nf-core-viralrecon_logo_light.png
+    - docs/images/nf-core-viralrecon_logo_light.png
+    - docs/images/nf-core-viralrecon_logo_dark.png
   files_exist:
     - .github/workflows/linting_comment.yml
-nf_core_version: 3.4.1
+  template_strings:
+    - assets/hiv_template_report.html
+nf_core_version: 4.2.2
 repository_type: pipeline
 template:
   author: Patel H, Varona S and Monzon S
@@ -18,4 +23,4 @@ template:
   outdir: .
   skip_features:
     - igenomes
-  version: 3.0.0
+  version: 3.1.0dev
