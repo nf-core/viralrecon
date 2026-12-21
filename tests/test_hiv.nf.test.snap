@@ -111,7 +111,7 @@
                     "samtools": 1.25
                 },
                 "SIERRALOCAL": {
-                    "sierra-local": "0.4.3"
+                    "sierra-local": "0.4.4"
                 },
                 "SNPEFF_ANN": {
                     "snpeff": "5.0e"
@@ -759,7 +759,7 @@
                     "samtools": 1.25
                 },
                 "SIERRALOCAL": {
-                    "sierra-local": "0.4.3"
+                    "sierra-local": "0.4.4"
                 },
                 "SNPEFF_ANN": {
                     "snpeff": "5.0e"
@@ -1387,7 +1387,7 @@
                     "samtools": 1.25
                 },
                 "SIERRALOCAL": {
-                    "sierra-local": "0.4.3"
+                    "sierra-local": "0.4.4"
                 },
                 "SNPEFF_ANN": {
                     "snpeff": "5.0e"
