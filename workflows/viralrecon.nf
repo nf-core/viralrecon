@@ -996,8 +996,8 @@ workflow VIRALRECON {
             KRAKEN2_KRAKEN2 (
                 ch_variants_fastq,
                 genome.kraken2_db.map { db -> tuple([:], db) },
-                params.kraken2_variants_host_filter || params.kraken2_assembly_host_filter,
-                params.kraken2_variants_host_filter || params.kraken2_assembly_host_filter
+                params.kraken2_variants_host_filter,
+                params.kraken2_variants_host_filter
             )
             ch_multiqc_files =  ch_multiqc_files.mix(KRAKEN2_KRAKEN2.out.report.collect{_meta, report -> report}.ifEmpty([]))
 
@@ -1005,9 +1005,6 @@ workflow VIRALRECON {
                 ch_variants_fastq = KRAKEN2_KRAKEN2.out.unclassified_reads_fastq
             }
 
-            if (params.kraken2_assembly_host_filter) {
-                ch_assembly_fastq = KRAKEN2_KRAKEN2.out.unclassified_reads_fastq
-            }
         }
 
         //
