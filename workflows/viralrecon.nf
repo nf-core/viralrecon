@@ -985,10 +985,12 @@ workflow VIRALRECON {
         //
         // MODULE: Run Kraken2 for removal of host reads
         //
-        ch_variants_fastq = ARTIC_GUPPYPLEX.out.fastq.map { meta, fastq ->
-                    meta += [single_end: true]
-                    return [meta, fastq]
-                }
+        ch_variants_fastq = ARTIC_GUPPYPLEX.out.fastq
+            .filter { _meta, fastq -> fastq.countFastq() > min_guppyplex_reads }
+            .map { meta, fastq ->
+                meta += [single_end: true]
+                return [meta, fastq]
+            }
         ch_assembly_fastq  = ch_variants_fastq
         if (!params.skip_kraken2) {
             KRAKEN2_KRAKEN2 (
@@ -1058,20 +1060,18 @@ workflow VIRALRECON {
         if (params.mapper_nanopore == 'artic') {
 
             if (params.min_mapped_reads == null) {
-                ch_min_mapped_reads_nanopore = ARTIC_GUPPYPLEX.out.fastq
-                    .filter { _meta, fastq -> fastq.countFastq() > min_guppyplex_reads }
+                ch_min_mapped_reads_nanopore = ch_variants_fastq
                     .combine(genome.fai)
                     .map { meta, reads, fai ->
                         tuple(meta, estimateMinMappedReads(getMeanReadLength(reads), fai, params.min_depth_consensus))
                     }
             } else {
-                ch_min_mapped_reads_nanopore = ARTIC_GUPPYPLEX.out.fastq
-                    .filter { _meta, fastq -> fastq.countFastq() > min_guppyplex_reads }
+                ch_min_mapped_reads_nanopore = ch_variants_fastq
                     .map { meta, _reads -> tuple(meta, params.min_mapped_reads) }
             }
 
             ARTIC_MINION_PROTOCOL (
-                ARTIC_GUPPYPLEX.out.fastq.filter { _meta, fastq -> fastq.countFastq() > min_guppyplex_reads },
+                ch_variants_fastq,
                 ch_clair3_model,
                 ch_fasta_primer_bed_nanopore
             )
@@ -1090,21 +1090,18 @@ workflow VIRALRECON {
         } else if (params.mapper_nanopore == 'minimap2') {
 
             if (params.min_mapped_reads == null) {
-                ch_min_mapped_reads_nanopore = ARTIC_GUPPYPLEX.out.fastq
-                    .filter { _meta, fastq -> fastq.countFastq() > min_guppyplex_reads }
+                ch_min_mapped_reads_nanopore = ch_variants_fastq
                     .combine(genome.fai)
                     .map { meta, reads, fai ->
                         tuple(meta, estimateMinMappedReads(getMeanReadLength(reads), fai, params.min_depth_consensus))
                     }
             } else {
-                ch_min_mapped_reads_nanopore = ARTIC_GUPPYPLEX.out.fastq
-                    .filter { _meta, fastq -> fastq.countFastq() > min_guppyplex_reads }
+                ch_min_mapped_reads_nanopore = ch_variants_fastq
                     .map { meta, _reads -> tuple(meta, params.min_mapped_reads) }
             }
 
             MINIMAP2_MAPPING(
-                ARTIC_GUPPYPLEX.out.fastq.filter { _meta, fastq ->
-                    fastq.countFastq() > min_guppyplex_reads },
+                ch_variants_fastq,
                 genome.fasta,
                 genome.fai,
                 genome.primer_bed
