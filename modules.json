@@ -135,7 +135,8 @@
                     "freyja/boot": {
                         "branch": "master",
                         "git_sha": "0109b3e4901c5f6c88bb260abd1f42e891964f33",
-                        "installed_by": ["bam_variant_demix_boot_freyja"]
+                        "installed_by": ["bam_variant_demix_boot_freyja"],
+                        "patch": "modules/nf-core/freyja/boot/freyja-boot.diff"
                     },
                     "freyja/demix": {
                         "branch": "master",
