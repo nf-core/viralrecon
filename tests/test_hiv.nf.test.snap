@@ -616,7 +616,6 @@
                 "SRR4071760.consensus.base_counts.tsv:md5,a340da5aa0085bc07c5eec663d342dec",
                 "SRR6937100.consensus.N_run.tsv:md5,1e1ecc21e732db3289e1b41b857a10f3",
                 "SRR6937100.consensus.base_counts.tsv:md5,42b33f68b1dc03687bcb531c769056ed",
-                "NC_001802.1.gff:md5,cb425dcb875444e1b56592808e7de471",
                 "NC_001802.1.unmapped.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "liftoff_variants_long_table.csv:md5,c4ee2cb0f6c12c364fd54bd656ff164d",
                 "DRR030302_mutation_table.csv:md5,2f9d8f4a2761370e4f478c57e31f76f0",
