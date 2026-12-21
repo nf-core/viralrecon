@@ -232,7 +232,8 @@
                     "pangolin/run": {
                         "branch": "master",
                         "git_sha": "b1a9f042af295eb2ed0712b6d8fc682cde3ba6c1",
-                        "installed_by": ["modules"]
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/pangolin/run/pangolin-run.diff"
                     },
                     "pangolin/updatedata": {
                         "branch": "master",
