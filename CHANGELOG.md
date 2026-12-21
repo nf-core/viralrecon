@@ -118,7 +118,7 @@ Note, since the pipeline is now using Nextflow DSL2, each process will be run wi
 | `picard`            | 3.4.0       | 3.5.0            |
 | `pysam`             |             | 0.23.3           |
 | `samtools`          | 1.22.1      | 1.25             |
-| `sierra-local`      |             | 0.4.3            |
+| `sierra-local`      |             | 0.4.4            |
 | `snakemake`         | 7.32.4      |                  |
 | `snakemake-minimal` |             | 9.21.1           |
 | `spades`            | 4.1.0       | 4.3.0            |
