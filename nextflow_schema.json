@@ -197,12 +197,6 @@
                     "description": "Minimum number of reads required after the artic guppyplex process per sample/barcode in order to be considered for the downstream processing steps.",
                     "fa_icon": "fas fa-hand-paper"
                 },
-                "artic_scheme": {
-                    "type": "string",
-                    "description": "Primer scheme recognised by the artic minion command.",
-                    "help_text": "e.g. '--artic_scheme ncov-2019'. See https://artic.readthedocs.io/en/latest/primer-schemes/ and https://github.com/artic-network/primer-schemes/blob/master/schemes_manifest.json.",
-                    "fa_icon": "fas fa-stream"
-                },
                 "clair3_model_dir": {
                     "type": "string",
                     "description": "Path containing clair3 models. Defaults to models packaged with conda installation",
@@ -569,7 +563,7 @@
                 "taxidlist": {
                     "type": "string",
                     "format": "file-path",
-                    "fa-icon": "fas fa-file-alt",
+                    "fa_icon": "fas fa-file-alt",
                     "description": "Path to file containing list of tax ids, one per line, for filtering the blast database. Cannot be used with make_blastdb."
                 },
                 "skip_bandage": {

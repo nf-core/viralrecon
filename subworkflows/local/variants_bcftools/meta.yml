@@ -10,6 +10,8 @@ components:
   - bcftools/norm
   - vcf_bgzip_tabix_stats
   - variants_qc
+  - getnumvariantsfrombcftoolsstats
+
 input:
   - bam:
       description: |

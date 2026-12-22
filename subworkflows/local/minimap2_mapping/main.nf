@@ -1,5 +1,5 @@
 //
-// Run snpEff, bgzip, tabix, stats and SnpSift commands
+// Align Nanopore reads with minimap2, trim primers, call variants with Clair3 and generate consensus sequences with BCFtools
 //
 include { MINIMAP2_INDEX                               } from '../../../modules/nf-core/minimap2/index/main'
 include { MINIMAP2_ALIGN                               } from '../../../modules/nf-core/minimap2/align/main'

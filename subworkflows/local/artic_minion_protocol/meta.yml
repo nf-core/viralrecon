@@ -11,27 +11,20 @@ components:
   - artic/minion
   - vcflib/vcfuniq
   - tabix/tabix
+  - bcftools/index
 input:
   - reads:
       description: |
-        Read files for de novo assembly
+        Nanopore read files for mapping
         Structure: [ val(meta), [ reads ] ]
-  - model_dir:
-      description: |
-        Directory of the Clair3 model
-        Structure: [ path(model_dir) ]
   - model:
       description: |
-        Name of the model file to be used
-        Structure: [ va(model) ]
-  - fasta:
+        Clair3 model directory and model name
+        Structure: [ val(meta), path(model_dir), val(model) ]
+  - fasta_bed:
       description: |
-        Reference genome fasta file
-        Structure: [ path(fasta) ]
-  - bed:
-      description: |
-        BED file with amplicon primer positions
-        Structure: [ path(bed) ]
+        Reference genome fasta and BED file with amplicon primer positions
+        Structure: [ val(meta), path(fasta), path(bed) ]
 output:
   - bam:
       type: file

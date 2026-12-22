@@ -14,7 +14,8 @@ components:
   - gff2json
   - liftoff
   - resistance/report
-  - extract_consensus_regions
+  - resistance/tables
+  - extract/consensus/regions
   - nextclade/run
 input:
   - consensus:

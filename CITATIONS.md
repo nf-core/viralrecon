@@ -60,6 +60,10 @@
 
   > Chikhi R, Rizk G. Space-efficient and exact de Bruijn graph representation based on a Bloom filter. Algorithms Mol Biol. 2013 Sep 16;8(1):22. doi: 10.1186/1748-7188-8-22. PubMed PMID: 24040893; PubMed Central PMCID: PMC3848682.
 
+- [minimap2](https://doi.org/10.1093/bioinformatics/bty191)
+
+  > Li H. Minimap2: pairwise alignment for nucleotide sequences. Bioinformatics. 2018 Sep;34(18):3094-3100. doi: 10.1093/bioinformatics/bty191.
+
 - [mosdepth](https://www.ncbi.nlm.nih.gov/pubmed/29096012)
 
   > Pedersen BS, Quinlan AR. Mosdepth: Quick Coverage Calculation for Genomes and Exomes. Bioinformatics. 2018 Mar 1;34(5):867-868. doi: 10.1093/bioinformatics/btx699. PMID: 29096012 PMCID: PMC6030888.
@@ -97,6 +101,10 @@
 - [SAMtools](https://www.ncbi.nlm.nih.gov/pubmed/19505943/)
 
   > Li H, Handsaker B, Wysoker A, Fennell T, Ruan J, Homer N, Marth G, Abecasis G, Durbin R; 1000 Genome Project Data Processing Subgroup. The Sequence Alignment/Map format and SAMtools. Bioinformatics. 2009 Aug 15;25(16):2078-9. doi: 10.1093/bioinformatics/btp352. Epub 2009 Jun 8. PubMed PMID: 19505943; PubMed Central PMCID: PMC2723002.
+
+- [sierra-local](https://doi.org/10.21105/joss.01186)
+
+  > Ho JC, Ng GT, Renaud M, Poon AFY. sierra-local: A lightweight standalone application for drug resistance prediction. J Open Source Softw. 2019;4(33):1186. doi: 10.21105/joss.01186.
 
 - [SnpEff](https://www.ncbi.nlm.nih.gov/pubmed/22728672/)
 

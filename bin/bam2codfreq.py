@@ -183,9 +183,6 @@ def iter_poscodons(samfile: str, fragment_intervals: List[FragmentInterval], sit
             poscodons_all.extend(poscodons)
     return poscodons_all
 
-def expand_ambiguous_na(na: int) -> bytes:
-    return AMBIGUOUS_NAS.get(na, bytes([na]))
-
 def translate_codon(nas: bytes) -> str:
     """Translate a nucleotide sequence (A/T/C/G only) to amino acids.
     - Do not translate if contains '-' (deletion) or if the length is not a multiple of 3.

@@ -11,6 +11,8 @@ components:
   - bcftools/sort
   - vcf_bgzip_tabix_stats
   - variants_qc
+  - getnumlinesinfile
+
 input:
   - bam:
       description: |

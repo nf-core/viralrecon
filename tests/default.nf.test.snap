@@ -190,7 +190,7 @@
                     "untar": 1.35
                 },
                 "Workflow": {
-                    "nf-core/viralrecon": "v3.1.0dev"
+                    "nf-core/viralrecon": "v4.0.0"
                 }
             },
             [
@@ -1002,10 +1002,8 @@
                 "multiqc_ivar_variants.yaml:md5,22a1b3904671b16aace3b5f73a907614",
                 "multiqc_kraken.yaml:md5,7b5c5eae926f38e7326941d1e38db40b",
                 "multiqc_nextclade_clade.yaml:md5,15ccc4848ada72c96c9b39606517a9bb",
-                "multiqc_pangolin.yaml:md5,80ec53d2b634af916c6f4dcce4edc5b3",
                 "multiqc_quast_quast_spades.yaml:md5,cb9b2122a8d6fd4aef51da97bdc5180d",
                 "multiqc_quast_quast_variants.yaml:md5,7adb7443101e88b33ebe329651b6ff15",
-                "pangolin_run_table.yaml:md5,c5b59f3fca5464dbc95b15ffcf59e4a7",
                 "snpeff_variant_effects_class.yaml:md5,5f31369f0e087d4fe7eddc14d908f11f",
                 "SAMPLE1_PE.bowtie2.log:md5,20e68f8b6b41da0dffeccbb49e867be2",
                 "SAMPLE1_PE.ivar_trim.ivar.log:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -1059,9 +1057,6 @@
                 "SAMPLE1_PE.csv:md5,1e0bfe06c4a75b8b964fdae7c02dce78",
                 "SAMPLE2_PE.csv:md5,2a7f3e0fda6dbb7e927a61f239a4a06d",
                 "SAMPLE3_SE.csv:md5,5208a92c30cfb23996cf6689cbb0a4ab",
-                "SAMPLE1_PE.pangolin.csv:md5,01c0102909b6bad0a5ed6e1e109564c7",
-                "SAMPLE2_PE.pangolin.csv:md5,9031e156fe8de0f12a002848b5ebd705",
-                "SAMPLE3_SE.pangolin.csv:md5,7409b42e60dd83955ccfebf893b11aa3",
                 "gc.icarus.txt:md5,f18a506ebd4e3630c7bb4cef61d30f21",
                 "SAMPLE1_PE.variant_counts.log:md5,dca67b678c8fb1ff819c6e2549bd526d",
                 "SAMPLE2_PE.variant_counts.log:md5,3e36a199838f298a5db0e86f360d394e",

@@ -1,5 +1,5 @@
 //
-// Run snpEff, bgzip, tabix, stats and SnpSift commands
+// Align Nanopore reads, trim primers, call variants and generate consensus sequences with artic minion protocol
 //
 
 include { ARTIC_MINION   } from '../../../modules/nf-core/artic/minion/main'
