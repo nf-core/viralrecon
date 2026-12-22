@@ -134,15 +134,13 @@
                     },
                     "freyja/boot": {
                         "branch": "master",
-                        "git_sha": "0109b3e4901c5f6c88bb260abd1f42e891964f33",
-                        "installed_by": ["bam_variant_demix_boot_freyja"],
-                        "patch": "modules/nf-core/freyja/boot/freyja-boot.diff"
+                        "git_sha": "8d243921ba0cf88f1218b7f025f79607b9902d55",
+                        "installed_by": ["bam_variant_demix_boot_freyja"]
                     },
                     "freyja/demix": {
                         "branch": "master",
-                        "git_sha": "0109b3e4901c5f6c88bb260abd1f42e891964f33",
-                        "installed_by": ["bam_variant_demix_boot_freyja"],
-                        "patch": "modules/nf-core/freyja/demix/freyja-demix.diff"
+                        "git_sha": "8d243921ba0cf88f1218b7f025f79607b9902d55",
+                        "installed_by": ["bam_variant_demix_boot_freyja"]
                     },
                     "freyja/update": {
                         "branch": "master",
@@ -233,9 +231,8 @@
                     },
                     "pangolin/run": {
                         "branch": "master",
-                        "git_sha": "b1a9f042af295eb2ed0712b6d8fc682cde3ba6c1",
-                        "installed_by": ["modules"],
-                        "patch": "modules/nf-core/pangolin/run/pangolin-run.diff"
+                        "git_sha": "c1e3787d5aace79fc7beee3c508f2c587db2c7d0",
+                        "installed_by": ["modules"]
                     },
                     "pangolin/updatedata": {
                         "branch": "master",
