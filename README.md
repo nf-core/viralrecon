@@ -209,40 +209,47 @@ For more details about the output files and reports, please refer to the
 
 ## Credits
 
-These scripts were originally written by [Sarai Varona](https://github.com/svarona), [Miguel Juliá](https://github.com/MiguelJulia), [Erika Kvalem](https://github.com/ErikaKvalem) and [Sara Monzon](https://github.com/saramonzon) from [BU-ISCIII](https://github.com/BU-ISCIII) and co-ordinated by Isabel Cuesta for the [Institute of Health Carlos III](https://eng.isciii.es/eng.isciii.es/Paginas/Inicio.html), Spain. Through collaboration with the nf-core community the pipeline has now been updated substantially to include additional processing steps, to standardise inputs/outputs and to improve pipeline reporting; implemented and maintained primarily by Harshil Patel ([@drpatelh](https://github.com/drpatelh)) from [Seqera Labs, Spain](https://seqera.io/).
+These scripts were originally written by [Sarai Varona](https://github.com/svarona), [Miguel Juliá](https://github.com/MiguelJulia), [Erika Kvalem](https://github.com/ErikaKvalem) and [Sara Monzon](https://github.com/saramonzon) from [BU-ISCIII](https://github.com/BU-ISCIII) and co-ordinated by Isabel Cuesta for the [Institute of Health Carlos III](https://eng.isciii.es/eng.isciii.es/Paginas/Inicio.html), Spain. Through collaboration with the nf-core community the pipeline has now been updated substantially to include additional processing steps, to standardise inputs/outputs and to improve pipeline reporting; implemented and maintained primarily by Harshil Patel ([@drpatelh](https://github.com/drpatelh)) from [Seqera, Spain](https://seqera.io/).
 
 The ARTIC Nanopore implementation of the pipeline is carried out using the [ARTIC Network's field bioinformatics pipeline](https://github.com/artic-network/fieldbioinformatics) and was inspired by the amazing work carried out by contributors to the [connor-lab/ncov2019-artic-nf pipeline](https://github.com/connor-lab/ncov2019-artic-nf) originally written by [Matt Bull](https://github.com/m-bull) for use by the [COG-UK](https://github.com/COG-UK) project. The alternative Nanopore mapping workflow uses [minimap2](https://github.com/lh3/minimap2), [Clair3](https://github.com/HKU-BAL/Clair3) and [BCFtools](https://github.com/samtools/bcftools). Thank you for all of your incredible efforts during this pandemic!
 
 Many thanks to others who have helped out and contributed along the way too, including (but not limited to)\*:
 
-| Name                                                      | Affiliation                                                                           |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| [Aengus Stewart](https://github.com/stewarta)             | [The Francis Crick Institute, UK](https://www.crick.ac.uk/)                           |
-| [Alexander Peltzer](https://github.com/apeltzer)          | [Boehringer Ingelheim, Germany](https://www.boehringer-ingelheim.de/)                 |
-| [Alison Meynert](https://github.com/ameynert)             | [University of Edinburgh, Scotland](https://www.ed.ac.uk/)                            |
-| [Anthony Underwood](https://github.com/antunderwood)      | [Centre for Genomic Pathogen Surveillance](https://www.pathogensurveillance.net)      |
-| [Anton Korobeynikov](https://github.com/asl)              | [Saint Petersburg State University, Russia](https://english.spbu.ru/)                 |
-| [Artem Babaian](https://github.com/ababaian)              | [University of British Columbia, Canada](https://www.ubc.ca/)                         |
-| [Dmitry Meleshko](https://github.com/1dayac)              | [Saint Petersburg State University, Russia](https://english.spbu.ru/)                 |
-| [Edgar Garriga Nogales](https://github.com/edgano)        | [Centre for Genomic Regulation, Spain](https://www.crg.eu/)                           |
-| [Erik Garrison](https://github.com/ekg)                   | [UCSC, USA](https://www.ucsc.edu/)                                                    |
-| [Gisela Gabernet](https://github.com/ggabernet)           | [QBiC, University of Tübingen, Germany](https://portal.qbic.uni-tuebingen.de/portal/) |
-| [Joao Curado](https://github.com/jcurado-flomics)         | [Flomics Biotech, Spain](https://www.flomics.com/)                                    |
-| [Jerome Nicod](https://github.com/Jeromics)               | [The Francis Crick Institute, UK](https://www.crick.ac.uk)                            |
-| [Jose Espinosa-Carrasco](https://github.com/JoseEspinosa) | [Centre for Genomic Regulation, Spain](https://www.crg.eu/)                           |
-| [Katrin Sameith](https://github.com/ktrns)                | [DRESDEN-concept Genome Center, Germany](https://genomecenter.tu-dresden.de)          |
-| [Kevin Menden](https://github.com/KevinMenden)            | [QBiC, University of Tübingen, Germany](https://portal.qbic.uni-tuebingen.de/portal/) |
-| [Lluc Cabus](https://github.com/lcabus-flomics)           | [Flomics Biotech, Spain](https://www.flomics.com/)                                    |
-| [Magdalena Matito](https://github.com/magdasmat)          | [BU-ISCIII, Spain](https://github.com/BU-ISCIII)                                      |
-| [Marta Pozuelo](https://github.com/mpozuelo-flomics)      | [Flomics Biotech, Spain](https://www.flomics.com/)                                    |
-| [Maxime Garcia](https://github.com/maxulysse)             | [Seqera Labs, Spain](https://seqera.io/)                                              |
-| [Michael Heuer](https://github.com/heuermh)               | [Network.bio, USA](https://network.bio/)                                              |
-| [Phil Ewels](https://github.com/ewels)                    | [SciLifeLab, Sweden](https://www.scilifelab.se/)                                      |
-| [Richard Mitter](https://github.com/rjmitter)             | [The Francis Crick Institute, UK](https://www.crick.ac.uk/)                           |
-| [Robert Goldstone](https://github.com/rjgoldstone)        | [The Francis Crick Institute, UK](https://www.crick.ac.uk/)                           |
-| [Simon Heumos](https://github.com/subwaystation)          | [QBiC, University of Tübingen, Germany](https://portal.qbic.uni-tuebingen.de/portal/) |
-| [Stephen Kelly](https://github.com/stevekm)               | [Memorial Sloan Kettering Cancer Center, USA](https://www.mskcc.org/)                 |
-| [Thanh Le Viet](https://github.com/thanhleviet)           | [Quadram Institute, UK](https://quadram.ac.uk/)                                       |
+| Name                                                       | Affiliation                                                                                |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [Aengus Stewart](https://github.com/stewarta)              | [The Francis Crick Institute, UK](https://www.crick.ac.uk/)                                |
+| [Alexander Peltzer](https://github.com/apeltzer)           | [Boehringer Ingelheim, Germany](https://www.boehringer-ingelheim.de/)                      |
+| [Alison Meynert](https://github.com/ameynert)              | [University of Edinburgh, Scotland](https://www.ed.ac.uk/)                                 |
+| [Anna Norén](https://github.com/AnnaNoren)                 | Karolinska University Hospital, Sweden                                                     |
+| [Anthony Underwood](https://github.com/antunderwood)       | [Centre for Genomic Pathogen Surveillance](https://www.pathogensurveillance.net)           |
+| [Anton Korobeynikov](https://github.com/asl)               | [Saint Petersburg State University, Russia](https://english.spbu.ru/)                      |
+| [Artem Babaian](https://github.com/ababaian)               | [University of British Columbia, Canada](https://www.ubc.ca/)                              |
+| [CJ Jossart](https://github.com/cjjossart)                 | Wisconsin State Laboratory of Hygiene                                                      |
+| [Dmitry Meleshko](https://github.com/1dayac)               | [Saint Petersburg State University, Russia](https://english.spbu.ru/)                      |
+| [Edgar Garriga Nogales](https://github.com/edgano)         | [Centre for Genomic Regulation, Spain](https://www.crg.eu/)                                |
+| [Erik Garrison](https://github.com/ekg)                    | [UCSC, USA](https://www.ucsc.edu/)                                                         |
+| [Friederike Hanssen](https://github.com/FriederikeHanssen) | Seqera                                                                                     |
+| [Gisela Gabernet](https://github.com/ggabernet)            | [QBiC, University of Tübingen, Germany](https://portal.qbic.uni-tuebingen.de/portal/)      |
+| [Hugo Tavares](https://github.com/tavareshugo)             | University of Cambridge                                                                    |
+| [James A. Fellows Yates](https://github.com/jfy133)        | Department of Archaeogenetics, Max Planck Institute for Evolutionary Anthropology, Leipzig |
+| [Joao Curado](https://github.com/jcurado-flomics)          | [Flomics Biotech, Spain](https://www.flomics.com/)                                         |
+| [Jerome Nicod](https://github.com/Jeromics)                | [The Francis Crick Institute, UK](https://www.crick.ac.uk)                                 |
+| [Jose Espinosa-Carrasco](https://github.com/JoseEspinosa)  | [Centre for Genomic Regulation, Spain](https://www.crg.eu/)                                |
+| [Joon Klaps](https://github.com/Joon-Klaps)                | KU Leuven, Rega Institute for Medical Research                                             |
+| [Katrin Sameith](https://github.com/ktrns)                 | [DRESDEN-concept Genome Center, Germany](https://genomecenter.tu-dresden.de)               |
+| [Kevin Menden](https://github.com/KevinMenden)             | [QBiC, University of Tübingen, Germany](https://portal.qbic.uni-tuebingen.de/portal/)      |
+| [Lluc Cabus](https://github.com/lcabus-flomics)            | [Flomics Biotech, Spain](https://www.flomics.com/)                                         |
+| [Lili Andersson-Li](https://github.com/LilyAnderssonLee)   | Karolinska Institutet, Sweden                                                              |
+| [Magdalena Matito](https://github.com/magdasmat)           | [BU-ISCIII, Spain](https://github.com/BU-ISCIII)                                           |
+| [Marta Pozuelo](https://github.com/mpozuelo-flomics)       | [Flomics Biotech, Spain](https://www.flomics.com/)                                         |
+| [Maxime Garcia](https://github.com/maxulysse)              | [NGI, Sweden](https://ngisweden.scilifelab.se/)                                            |
+| [Michael Heuer](https://github.com/heuermh)                | [Network Bio, USA](https://network.bio/)                                                   |
+| [Phil Ewels](https://github.com/ewels)                     | [Seqera, Sweden](https://seqera.io/)                                                       |
+| [Richard Mitter](https://github.com/rjmitter)              | [The Francis Crick Institute, UK](https://www.crick.ac.uk/)                                |
+| [Robert Goldstone](https://github.com/rjgoldstone)         | [The Francis Crick Institute, UK](https://www.crick.ac.uk/)                                |
+| [Simon Heumos](https://github.com/subwaystation)           | [QBiC, University of Tübingen, Germany](https://portal.qbic.uni-tuebingen.de/portal/)      |
+| [Stephen Kelly](https://github.com/stevekm)                | [Memorial Sloan Kettering Cancer Center, USA](https://www.mskcc.org/)                      |
+| [Thanh Le Viet](https://github.com/thanhleviet)            | [Quadram Institute, UK](https://quadram.ac.uk/)                                            |
 
 > \* Listed in alphabetical order
 

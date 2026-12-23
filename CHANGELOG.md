@@ -21,6 +21,9 @@ Special thanks to the following for their code contributions to the release:
 - [Víctor López](https://github.com/victor5lm)
 - [Stefano Boriero](https://github.com/stefanoboriero)
 - [CJ Jossart](https://github.com/cjjossart)
+- [Friederike Hanssen](https://github.com/FriederikeHanssen)
+- [Michael L Heuer](https://github.com/heuermh)
+- [Maxime Garcia](https://github.com/maxulysse)
 
 Thank you to everyone else that has contributed by reporting bugs, enhancements or in any other way, shape or form.
 
@@ -51,6 +54,7 @@ Thank you to everyone else that has contributed by reporting bugs, enhancements 
 - [[PR #646](https://github.com/nf-core/viralrecon/pull/646)] - Fixed multiple issues (#598, #604, #642, #643, #598, #567).
 - [[PR #660](https://github.com/nf-core/viralrecon/pull/660)] - Replace all the skip_{software} that are true by default by run_{sofware} false.
 - [[PR #659](https://github.com/nf-core/viralrecon/pull/659)] - Update modules and fixed artic primer update
+- [[PR #670](https://github.com/nf-core/viralrecon/pull/670)] - Update contributor affiliations and typo
 
 ### Parameters
 
