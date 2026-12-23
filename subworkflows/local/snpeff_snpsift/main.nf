@@ -16,15 +16,12 @@ workflow SNPEFF_SNPSIFT {
 
     main:
 
-    ch_versions = Channel.empty()
-
     SNPEFF_ANN (
         vcf,
         db,
         config,
         fasta
     )
-    ch_versions = ch_versions.mix(SNPEFF_ANN.out.versions.first())
 
     VCF_BGZIP_TABIX_STATS (
         SNPEFF_ANN.out.vcf,
@@ -32,12 +29,10 @@ workflow SNPEFF_SNPSIFT {
         [ [:], [] ],
         [ [:], [] ]
     )
-    ch_versions = ch_versions.mix(VCF_BGZIP_TABIX_STATS.out.versions)
 
     SNPSIFT_EXTRACTFIELDS (
         VCF_BGZIP_TABIX_STATS.out.vcf
     )
-    ch_versions = ch_versions.mix(SNPSIFT_EXTRACTFIELDS.out.versions.first())
 
     emit:
     csv         = SNPEFF_ANN.out.csv              // channel: [ val(meta), [ csv ] ]
@@ -46,10 +41,7 @@ workflow SNPEFF_SNPSIFT {
 
     vcf         = VCF_BGZIP_TABIX_STATS.out.vcf   // channel: [ val(meta), [ vcf.gz ] ]
     tbi         = VCF_BGZIP_TABIX_STATS.out.tbi   // channel: [ val(meta), [ tbi ] ]
-    csi         = VCF_BGZIP_TABIX_STATS.out.csi   // channel: [ val(meta), [ csi ] ]
     stats       = VCF_BGZIP_TABIX_STATS.out.stats // channel: [ val(meta), [ txt ] ]
 
     snpsift_txt = SNPSIFT_EXTRACTFIELDS.out.txt   // channel: [ val(meta), [ txt ] ]
-
-    versions    = ch_versions                     // channel: [ versions.yml ]
 }

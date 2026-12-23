@@ -14,26 +14,20 @@ workflow VARIANTS_LONG_TABLE {
 
     main:
 
-    ch_versions = Channel.empty()
-
     BCFTOOLS_QUERY (
         vcf.join(tbi, by: [0]),
         [],
         [],
         []
     )
-    ch_versions = ch_versions.mix(BCFTOOLS_QUERY.out.versions.first())
 
     MAKE_VARIANTS_LONG_TABLE (
-        BCFTOOLS_QUERY.out.output.collect{it[1]},
-        snpsift.collect{it[1]}.ifEmpty([]),
-        pangolin.collect{it[1]}.ifEmpty([])
+        BCFTOOLS_QUERY.out.output.collect{_meta, output -> output},
+        snpsift.collect{_meta, txt -> txt}.ifEmpty([]),
+        pangolin.collect{_meta, csv -> csv}.ifEmpty([])
     )
-    ch_versions = ch_versions.mix(MAKE_VARIANTS_LONG_TABLE.out.versions)
 
     emit:
     query_table = BCFTOOLS_QUERY.out.output        // channel: [ val(meta), [ txt ] ]
     long_table  = MAKE_VARIANTS_LONG_TABLE.out.csv // channel: [ val(meta), [ csv ] ]
-
-    versions    = ch_versions    // channel: [ versions.yml ]
 }

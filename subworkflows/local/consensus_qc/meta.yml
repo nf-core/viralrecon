@@ -11,6 +11,7 @@ components:
   - pangolin/run
   - nextclade/run
   - plot/base/density
+  - untar
 input:
   - consensus:
       description: |

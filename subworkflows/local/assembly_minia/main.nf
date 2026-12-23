@@ -2,7 +2,8 @@
 // Assembly and downstream processing for minia scaffolds
 //
 
-include { MINIA       } from '../../../modules/nf-core/minia/main'
+include { MINIA                    } from '../../../modules/nf-core/minia/main'
+include { GUNZIP as GUNZIP_CONTIGS } from '../../../modules/nf-core/gunzip/main'
 
 include { ASSEMBLY_QC } from '../assembly_qc'
 
@@ -14,10 +15,9 @@ workflow ASSEMBLY_MINIA {
     blast_db              // channel: /path/to/blast_db/
     blast_header          // channel: /path/to/blast_header.txt
     blast_filtered_header // channel: /path/to/blast_filtered_header.txt
+    ch_taxidlist          // channel: /path/to/taxidlist.txt
 
     main:
-
-    ch_versions = Channel.empty()
 
     //
     // Assemble reads with minia
@@ -25,15 +25,21 @@ workflow ASSEMBLY_MINIA {
     MINIA (
         reads
     )
-    ch_versions = ch_versions.mix(MINIA.out.versions.first())
+
+    //
+    // Unzip contigs file
+    //
+    GUNZIP_CONTIGS (
+        MINIA.out.contigs
+    )
 
     //
     // Filter for empty contig files
     //
-    MINIA
+    GUNZIP_CONTIGS
         .out
-        .contigs
-        .filter { meta, contig -> contig.size() > 0 }
+        .gunzip
+        .filter { _meta, contig -> contig.size() > 0 }
         .set { ch_contigs }
 
     //
@@ -45,9 +51,9 @@ workflow ASSEMBLY_MINIA {
         gff,
         blast_db,
         blast_header,
-        blast_filtered_header
+        blast_filtered_header,
+        ch_taxidlist
     )
-    ch_versions = ch_versions.mix(ASSEMBLY_QC.out.versions)
 
     emit:
     contigs            = MINIA.out.contigs                  // channel: [ val(meta), [ contigs ] ]
@@ -70,6 +76,4 @@ workflow ASSEMBLY_MINIA {
     plasmidid_database = ASSEMBLY_QC.out.plasmidid_database // channel: [ val(meta), [ database/ ] ]
     plasmidid_fasta    = ASSEMBLY_QC.out.plasmidid_fasta    // channel: [ val(meta), [ fasta_files/ ] ]
     plasmidid_kmer     = ASSEMBLY_QC.out.plasmidid_kmer     // channel: [ val(meta), [ kmer/ ] ]
-
-    versions           = ch_versions                        // channel: [ versions.yml ]
 }

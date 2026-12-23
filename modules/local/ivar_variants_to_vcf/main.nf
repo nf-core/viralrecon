@@ -15,13 +15,14 @@ process IVAR_VARIANTS_TO_VCF {
     tuple val(meta), path("*.vcf"), emit: vcf
     tuple val(meta), path("*.log"), emit: log
     tuple val(meta), path("*.tsv"), emit: tsv
-    path "versions.yml"           , emit: versions
+    tuple val("${task.process}"), val('python'), eval('python --version | sed "s/Python //g"'), emit: versions_python, topic: versions
 
     when:
     task.ext.when == null || task.ext.when
 
     script:  // This script is bundled with the pipeline, in nf-core/viralrecon/bin/
     def args = task.ext.args ?: ''
+    def args2 = task.ext.args2 ?: ''
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
     ivar_variants_to_vcf.py \\
@@ -29,13 +30,9 @@ process IVAR_VARIANTS_TO_VCF {
         ${prefix}.vcf \\
         --fasta $fasta \\
         $args \\
+        $args2 \\
         > ${prefix}.variant_counts.log
 
     cat $header ${prefix}.variant_counts.log > ${prefix}.variant_counts_mqc.tsv
-
-    cat <<-END_VERSIONS > versions.yml
-    "${task.process}":
-        python: \$(python --version | sed 's/Python //g')
-    END_VERSIONS
     """
 }
