@@ -238,7 +238,7 @@ Many thanks to others who have helped out and contributed along the way too, inc
 | [Marta Pozuelo](https://github.com/mpozuelo-flomics)      | [Flomics Biotech, Spain](https://www.flomics.com/)                                    |
 | [Maxime Garcia](https://github.com/maxulysse)             | [NGI, Sweden](https://ngisweden.scilifelab.se/)                                       |
 | [Michael Heuer](https://github.com/heuermh)               | [Network Bio, USA](https://network.bio/)                                              |
-| [Phil Ewels](https://github.com/ewels)                    | [SciLifeLab, Sweden](https://www.scilifelab.se/)                                      |
+| [Phil Ewels](https://github.com/ewels)                    | [Seqera, Sweden](https://seqera.io/)                                                  |
 | [Richard Mitter](https://github.com/rjmitter)             | [The Francis Crick Institute, UK](https://www.crick.ac.uk/)                           |
 | [Robert Goldstone](https://github.com/rjgoldstone)        | [The Francis Crick Institute, UK](https://www.crick.ac.uk/)                           |
 | [Simon Heumos](https://github.com/subwaystation)          | [QBiC, University of Tübingen, Germany](https://portal.qbic.uni-tuebingen.de/portal/) |
