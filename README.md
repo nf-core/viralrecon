@@ -236,7 +236,7 @@ Many thanks to others who have helped out and contributed along the way too, inc
 | [Lili Andersson-Li](https://github.com/LilyAnderssonLee)  | Karolinska Institutet, Sweden                                                         |
 | [Magdalena Matito](https://github.com/magdasmat)          | [BU-ISCIII, Spain](https://github.com/BU-ISCIII)                                      |
 | [Marta Pozuelo](https://github.com/mpozuelo-flomics)      | [Flomics Biotech, Spain](https://www.flomics.com/)                                    |
-| [Maxime Garcia](https://github.com/maxulysse)             | [Seqera Labs, Spain](https://seqera.io/)                                              |
+| [Maxime Garcia](https://github.com/maxulysse)             | [NGI, Sweden](https://ngisweden.scilifelab.se/)                                       |
 | [Michael Heuer](https://github.com/heuermh)               | [Network Bio, USA](https://network.bio/)                                              |
 | [Phil Ewels](https://github.com/ewels)                    | [SciLifeLab, Sweden](https://www.scilifelab.se/)                                      |
 | [Richard Mitter](https://github.com/rjmitter)             | [The Francis Crick Institute, UK](https://www.crick.ac.uk/)                           |
