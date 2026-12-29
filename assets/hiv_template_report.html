@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HIV Drug Resistance and Mutation Report</title>
+    <style>
+      {{ css_content | safe }}
+    </style>
+  </head>
+  <body>
+    {# Collapsible FASTA viewer with a button that copies its sequence text #} {% macro fasta_block(summary, fasta) %}
+    <div class="content-block">
+      <details>
+        <summary>
+          {{ summary }}
+          <button type="button" class="copy-button" onclick="copyFasta(this)">Copy to clipboard</button>
+        </summary>
+        <pre>{{ fasta }}</pre>
+      </details>
+    </div>
+    {% endmacro %} {# Boolean columns of the mutation tables: (header, key in the mutation CSV) #} {% set flag_columns =
+    [ ("Insertion", "isInsertion"), ("Deletion", "isDeletion"), ("APOBEC Mutation", "isApobecMutation"), ("APOBEC DRM",
+    "isApobecDRM"), ("Unusual", "isUnusual"), ("SDRM", "isSDRM"), ("Has Stop", "hasStop"), ("INDEL>5%", "INDEL>5%"), ]
+    %}
+
+    <!-- TITLE -->
+    <div class="report-title">
+      <span>HIV Drug Resistance and Mutation Report</span>
+      <span class="report-date"><strong>Generated:</strong> {{ date }}</span>
+    </div>
+
+    <!-- HEADER -->
+    <div class="sample-strip">{{ sample.sample_name }}</div>
+
+    <details class="report-details metadata-details" open>
+      <summary>Settings</summary>
+      <div class="metadata-grid settings-grid">
+        {% for setting in sample.settings %}
+        <div><span class="meta-label">{{ setting.label }}:</span> {{ setting.value }}</div>
+        {% endfor %}
+      </div>
+    </details>
+
+    <details class="report-details overview-details" open>
+      <summary>Sample Overview</summary>
+
+      <!-- QUALITY CHECK -->
+      <div class="summary-title">
+        <h2>Quality Check</h2>
+      </div>
+      <div class="sequence-summary-info">
+        <ul class="quality-check-list">
+          {% for subtype in sample.subtypes %}
+          <li class="subtype-line">
+            <span class="meta-label">Subtype ({{ subtype.region | replace("_", "-") }}):</span>
+            <span
+              class="{{ 'subtype-difference' if sample.subtypes_differ else '' }}"
+              title="{{ 'PR–RT and IN subtypes differ' if sample.subtypes_differ else '' }}"
+              >{{ subtype.subtype }}</span
+            >
+          </li>
+          {% endfor %}
+          <li class="mixed-site-line">
+            <span class="meta-label">% pol polymorphisms (ambiguous sites):</span>
+            <span
+              class="help-icon"
+              title="Percentage of ambiguous sites across pol gene. Mutation detection threshold (MDT) ≥10%. Values above 5% are highlighted for potential contamination."
+              aria-label="Explanation of pol polymorphism proportion"
+              tabindex="0"
+              >?</span
+            >
+            <span class="{{ 'mixed-site-value-high' if sample.ambiguous_site_percent > 5 else '' }}"
+              >{{ "%.2f" | format(sample.ambiguous_site_percent) }}%</span
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- SEQUENCE SUMMARY -->
+      <div class="summary-title">
+        <h2>Sequence Summary</h2>
+      </div>
+      <div class="sequence-summary-info">
+        <ul>
+          {% for coverage in sample.gene_coverage %}
+          <li>
+            <span class="meta-label">Sequence includes {{ coverage.gene }}:</span>
+            codons {{ coverage.first_codon }} - {{ coverage.last_codon }} {%- if coverage.missing %}
+            <span class="missing-codons">(missing: {{ coverage.missing }})</span>
+            {%- endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% if sample.sequence_warnings or sample.gene_stop_codons or sample.gene_apobec_drms %}
+        <div class="sequence-warning-box" role="note" aria-label="Sequence warnings">
+          <strong>Warnings</strong>
+          <ul>
+            {% if sample.gene_stop_codons %}
+            <li>Stop codon(s) have been detected in this sample.</li>
+            {% endif %} {% if sample.gene_apobec_drms %}
+            <li>APOBEC DRM(s) have been detected in this sample.</li>
+            {% endif %} {% for warning in sample.sequence_warnings %}
+            <li>{{ warning }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+    </details>
+
+    {% for gene in genes %} {% set gene_mutations = sample.mutation_data | selectattr("Gene_name", "equalto", gene) |
+    list %} {% set gene_resistances = sample.resistance_data | selectattr("Gene_name", "equalto", gene) | list %} {% set
+    gene_stop_codons = sample.gene_stop_codons.get(gene, []) %} {% if gene_mutations or gene_resistances or
+    gene_stop_codons %}
+    <details class="report-details" open>
+      <summary>Drug resistance interpretation: {{ gene }}</summary>
+      <div class="color-legend">
+        <div class="legend-items">
+          <strong>Color legend</strong>
+          <span class="legend-badge legend-sdrm">SDRM</span>
+          <span class="legend-badge legend-unusual">Unusual</span>
+          <span class="legend-badge legend-combined">SDRM + Unusual</span>
+        </div>
+        <div class="coverage-note">
+          <strong>Notes</strong>
+          <p>
+            Mutations at the first/last sequenced codon with coverage ≤ Minimum read depth (default 50) may arise from
+            partial codon coverage.
+          </p>
+          <p>Unusual means rare amino acid changes in HIV sequences that may require further investigation.</p>
+          <p>APOBEC-mediated G-to-A hypermutation may reflect sequencing artifacts.</p>
+        </div>
+        {% set gene_apobec_drms = sample.gene_apobec_drms.get(gene, []) %} {% if gene_apobec_drms or gene_stop_codons %}
+        <div class="gene-warnings">
+          <strong>Warnings</strong>
+          {% if gene_stop_codons %}
+          <div class="gene-warning-line"><strong>Stop codons:</strong> {{ gene_stop_codons | join('; ') }}.</div>
+          {% endif %} {% if gene_apobec_drms %}
+          <div class="gene-warning-line"><strong>APOBEC DRMs:</strong> {{ gene_apobec_drms | join('; ') }}.</div>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+      <div class="content-block">
+        <!-- MUTATIONS -->
+        {% for mut_type, mut_label in mutation_sections[gene] %} {% set mut_list = gene_mutations |
+        selectattr("Mutations_type", "equalto", mut_type) | list %}
+        <p><strong>{{ mut_label }}:</strong> {% if not mut_list %}None{% endif %}</p>
+
+        {% if mut_list %}
+        <button type="button" class="expand-btn" onclick="toggleMutationTable(this)">Expand</button>
+        <div class="table-container">
+          <div class="table-scroll">
+            <table class="mutation-table">
+              <thead>
+                <tr>
+                  <th>Mutation</th>
+                  <th>AF (%)</th>
+                  <th>Coverage</th>
+                  <th>Mutation_Type</th>
+                  <th>Comments</th>
+                  {% for header, _ in flag_columns %}
+                  <th>{{ header }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in mut_list %}
+                <tr
+                  class="{% if not row.unchanged_aa %}{% if row.isSDRM %}sdrm-row{% endif %} {% if row.isUnusual %}unusual-row{% endif %}{% endif %}"
+                >
+                  <td>{{ row.Mutations }}</td>
+                  <td>{{ (row.Mutation_AF | float * 100) | round(2) }}</td>
+                  <td>{{ row.Coverage }}</td>
+                  {% if row.unchanged_aa %} {% for _ in range(2 + flag_columns | length) %}
+                  <td></td>
+                  {% endfor %} {% else %}
+                  <td>{{ row.Mutations_type }}</td>
+                  <td>
+                    {{ row.Mutations_comments if row.Mutations_comments and row.Mutations_comments | string | lower not
+                    in ["nan", "none", ""] else "-" }}
+                  </td>
+                  {% for _, key in flag_columns %}
+                  <td>{{ "Yes" if row[key] else "No" }}</td>
+                  {% endfor %} {% endif %}
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        {% endif %} {% endfor %}
+
+        <!-- RESISTANCE -->
+        {% for drug_class, class_label in drug_classes %} {% set class_drugs = gene_resistances |
+        selectattr("Drug_class", "equalto", drug_class) | list %} {% if class_drugs %}
+        <h3>{{ class_label }}</h3>
+        <hr />
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Drug Name</th>
+                <th>Drug Abbreviation</th>
+                <th>Resistance Status</th>
+                <th>Resistance Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in class_drugs %}
+              <tr>
+                <td>{{ row.Drug_name }}</td>
+                <td>{{ row.Drug_abbr }}</td>
+                <td>{{ row.Res_status }}</td>
+                <td>{{ row.Total_score }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %} {% endfor %}
+      </div>
+
+      <!-- COMMENTS -->
+      {% set comment_groups = sample.mutation_comments.get(gene, {}) %} {% if comment_groups %}
+      <div class="mutation-comments">
+        <strong>{{ gene }} comments</strong>
+        {% for group, comments in comment_groups | dictsort %}
+        <h4>{{ group }}</h4>
+        <ul>
+          {% for comment in comments %} {% set mutation, separator, text = comment.partition(" ") %}
+          <li><b>{{ mutation }}</b>{{ separator }}{{ text }}</li>
+          {% endfor %}
+        </ul>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </details>
+    {% endif %}
+
+    <!-- MUTATION SCORING -->
+    {% set gene_scores = sample.mutation_scores.get(gene) %} {% if gene_scores %}
+    <details class="report-details" open>
+      <summary>Mutation scoring: {{ gene }}</summary>
+
+      <div class="content-block">
+        {% for drug_class, class_label in drug_classes %} {% set table = gene_scores.get(drug_class) %} {% if table %}
+        <h3>{{ class_label }}</h3>
+        <hr />
+        <div class="table-scroll">
+          <table class="mutation-scoring">
+            <thead>
+              <tr>
+                <th>Mutation</th>
+                {% for drug in table.drugs %}
+                <th>{{ drug }}</th>
+                {% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in table.rows %}
+              <tr>
+                <td>{{ row.mutation }}</td>
+                {% for drug in table.drugs %}
+                <td>{{ row.scores.get(drug, "-") }}</td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %} {% endfor %}
+      </div>
+    </details>
+    {% endif %} {% endfor %}
+
+    <!-- Buttons to external resources -->
+    <div class="external-buttons">
+      <a href="https://hivdb.stanford.edu/hivdb/" target="_blank" rel="noopener noreferrer" class="link-button"
+        >Go to HIVdb</a
+      >
+      <a href="https://clades.nextstrain.org/" target="_blank" rel="noopener noreferrer" class="link-button"
+        >Go to Nextclade</a
+      >
+    </div>
+
+    <!-- CONSENSUS GENOME -->
+    <details class="report-details" open>
+      <summary>Consensus Genome</summary>
+      {% if sample.consensus_genome %} {{ fasta_block("Show full consensus genome", sample.consensus_genome) }} {% else
+      %}
+      <p>No consensus genome available</p>
+      {% endif %}
+    </details>
+
+    <!-- REGIONAL CONSENSUS SEQUENCES -->
+    {% if sample.regional_consensus_sequences %}
+    <details class="report-details" open>
+      <summary>Regional Consensus Sequences</summary>
+      {% for regional_consensus in sample.regional_consensus_sequences %} {{ fasta_block("Gene(s): " ~
+      regional_consensus.genes | join(", "), regional_consensus.fasta) }} {% endfor %}
+    </details>
+    {% endif %}
+
+    <details class="report-details metadata-details" open>
+      <summary>Versions</summary>
+      <div class="metadata-grid">
+        <div class="metadata-full-row"><span class="meta-label">nf-core/viralrecon:</span> {{ pipeline_version }}</div>
+        <div><span class="meta-label">HIVDB:</span> {{ hivdb_version.db_version }}</div>
+        <div><span class="meta-label">HIVDB publish date:</span> {{ hivdb_version.publish_date }}</div>
+        <div><span class="meta-label">nextclade_dataset_name:</span> {{ nextclade_dataset_name }}</div>
+        <div><span class="meta-label">nextclade_dataset_tag:</span> {{ nextclade_dataset_tag }}</div>
+      </div>
+    </details>
+
+    <p class="disclaimer">
+      ⚠️ Disclaimer: This report is
+      <strong
+        >not generated with
+        <a href="https://hivdb.stanford.edu/hivdb/" target="_blank" rel="noopener noreferrer">HIVdb</a></strong
+      >, but it is inspired by it.
+    </p>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-logo">
+        <img src="data:image/png;base64,{{ logo_b64 }}" alt="nf-core/viralrecon logo" />
+      </div>
+      <p>
+        Generated automatically from <a href="https://github.com/nf-core/viralrecon">nf-core/viralrecon</a> using data
+        obtained from <a href="https://github.com/PoonLab/sierra-local">sierra-local</a> and a modified version of
+        <a href="https://github.com/hivdb/codfreq">codfreq</a>. This report was created during a collaboration between
+        the
+        <a href="https://www.isciii.es/ub/unidad">Bioinformatics Unit of Instituto de Salud Carlos III (BU-ISCIII)</a>
+        and both <a href="https://ki.se/">Karolinska Institutet (KI)</a> and
+        <a href="https://www.karolinska.se/lab">Karolinska University Laboratory (KUL)</a>.
+      </p>
+    </div>
+
+    <script>
+      function copyFasta(button) {
+        navigator.clipboard.writeText(button.closest("details").querySelector("pre").textContent);
+      }
+
+      function toggleMutationTable(button) {
+        const table = button.nextElementSibling.querySelector("table");
+        table.classList.toggle("expand");
+        button.textContent = table.classList.contains("expand") ? "Collapse" : "Expand";
+      }
+
+      function makeMutationScoringSortable() {
+        document.querySelectorAll("table.mutation-scoring").forEach((table) => {
+          const headers = table.querySelectorAll("th");
+
+          headers.forEach((th, index) => {
+            // Skip first column ("Mutation")
+            if (index === 0) return;
+
+            th.classList.add("sortable");
+
+            th.addEventListener("click", () => {
+              const tbody = table.querySelector("tbody");
+              const isAsc = th.classList.contains("sorted-asc");
+
+              const sortedRows = Array.from(tbody.querySelectorAll("tr")).sort((a, b) => {
+                const cellA = a.children[index].innerText.trim();
+                const cellB = b.children[index].innerText.trim();
+                const numA = parseFloat(cellA.replace(",", "."));
+                const numB = parseFloat(cellB.replace(",", "."));
+
+                if (!isNaN(numA) && !isNaN(numB)) {
+                  return isAsc ? numA - numB : numB - numA;
+                }
+                return isAsc ? cellA.localeCompare(cellB) : cellB.localeCompare(cellA);
+              });
+
+              headers.forEach((h) => h.classList.remove("sorted-asc", "sorted-desc"));
+              th.classList.add(isAsc ? "sorted-desc" : "sorted-asc");
+              tbody.append(...sortedRows);
+            });
+          });
+        });
+      }
+
+      makeMutationScoringSortable();
+    </script>
+  </body>
+</html>

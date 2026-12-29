@@ -8,6 +8,7 @@ keywords:
 components:
   - minia
   - assembly_qc
+  - gunzip
 input:
   - reads:
       description: |
